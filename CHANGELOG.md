@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.6.0-draft – 2026-12-13
+
+- v0.5.0 als Entwicklungsbaseline freigegeben; Linux-Adapter mit openat2 und SO_PEERCRED ergänzt.
+- Experimenteller Worker mit strikt vorbereiteter Bubblewrap-/cgroup-v2-Konfiguration, begrenzter Ausgabe und fail-closed Cleanup.
+- Neue Linux-Negativtests, optionale VM-Prüfungen und Gentoo-Provisionierungsvertrag. Keine produktive Ausführung oder Installation.
+
 ## v0.5.0-draft – 2026-12-13
 
 - v0.4.0 als Entwicklungsbaseline freigegeben (GitHub develop 0ece1c9).

@@ -1,1 +1,1 @@
-"""Sofia Agent: domain, application and simulated security core; no production runner."""
+"""Sofia Agent: domain, application, security and experimental Linux adapters."""

@@ -2,11 +2,17 @@
 
 Gentoo Remote Development and Administration System
 
-## Stand v0.5.0-draft (Security Engine)
+## Stand v0.6.0-draft (Linux Infrastructure)
 
 KI-gestützte, kontrollierte Softwareentwicklung und Systemanalyse unter Linux. Der Agent soll mit einem separaten, unprivilegierten Benutzerkonto arbeiten. Ausführung erfolgt nur innerhalb autorisierter Grenzen und einer technisch erzwungenen Isolation.
 
-Die Anforderungs- und Architekturphase sind als Entwurf dokumentiert. Das Domain Model v0.3.0 ist als Entwicklungsbaseline freigegeben. Der Application Core implementiert Use-Cases, Ports, Freigaben, Orchestrierung und Recovery mit rein simulierten Adaptern. Keine produktive Ausführung, kein echter Modellaufruf und keine Serverinstallation. v0.4.0 ist als Entwicklungsbaseline freigegeben. Die Security Engine v0.5.0 ergänzt projektbezogene Rollen, Payload-Allowlisting, einen Authentifizierungsvertrag und Kontextfilter. Nur die strikte Test-Komposition `compose_secure_for_tests` nutzt diese Regeln vollständig; kein produktiver Startpfad. Freigabe v0.5.0 steht aus.
+Die Anforderungs- und Architekturphase sind als Entwurf dokumentiert. Das Domain Model v0.3.0 ist als Entwicklungsbaseline freigegeben. Der Application Core implementiert Use-Cases, Ports, Freigaben, Orchestrierung und Recovery mit rein simulierten Adaptern. Keine produktive Ausführung, kein echter Modellaufruf und keine Serverinstallation. v0.4.0 ist als Entwicklungsbaseline freigegeben. Die Security Engine v0.5.0 ergänzt projektbezogene Rollen, Payload-Allowlisting, einen Authentifizierungsvertrag und Kontextfilter. Nur die strikte Test-Komposition `compose_secure_for_tests` nutzt diese Regeln vollständig; kein produktiver Startpfad. v0.5.0 wurde als Entwicklungsbaseline freigegeben. v0.6.0 ergänzt Linux-Primitiven und einen experimentellen, nicht produktiv verdrahteten Worker. Keine Serverinstallation oder produktive Ausführung; die Live-Isolationsabnahme steht aus.
+
+- [Linux Infrastructure v0.6.0 (PDF)](docs/releases/v0.6.0/Linux-Infrastructure.pdf)
+- [Editierbare Linux-Dokumentation](docs/linux/v0.6.0/Linux-Infrastructure.md)
+- [Testbericht](docs/linux/v0.6.0/Testbericht.txt)
+- [Gentoo-Provisionierungsvertrag](deployment/gentoo/README.md)
+- Read-only Preflight: `PYTHONPATH=src python -m sofia.infrastructure.linux`.
 
 - [Security Engine v0.5.0 (PDF)](docs/releases/v0.5.0/Security-Engine.pdf)
 - [Editierbare Security-Dokumentation](docs/security/v0.5.0/Security-Engine.md)
