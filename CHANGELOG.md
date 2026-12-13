@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.11.7-draft – 2026-12-13
+
+- v0.11.6 als Entwicklungsbaseline genehmigt; 19 GitHub-Blobs und 17 bisherige PDF-Prüfsummen identisch bzw. gültig.
+- Separates synthetisches Root/Nicht-Root-SCM_RIGHTS-Protokoll mit Ticket, Challenge, festem Plan, drei versiegelten Images und vollständiger FD-Prüfung; keine allgemeine privilegierte Route.
+- Standardmäßig gesperrter VM-Provisioner: kooperativer exklusiver Lock, atomare Loop-Konfiguration mit zusätzlicher Nummernprüfung, Namespace-/Mount-/Baumprüfung, Cleanup in umgekehrter Reihenfolge.
+- Exklusives fsync-Journal und unabhängiger externer Dispositionsvertrag; keine automatische Wiederaufnahme und kein Hypervisor-Aufruf.
+- 1276 Standardtests, 16 Skips; 13 UID-/Root-Harness-Fälle separat bestanden (97 neue unterschiedliche Fälle). Reale Root/Nicht-Root-IPC und Lock/Journale in temporären Verzeichnissen; Mount/Loop nur simuliert.
+
 ## v0.11.6-draft – 2026-12-13
 
 - v0.11.5 einschließlich Testfix als Entwicklungsbaseline freigegeben; produktive Ausführung gesperrt.

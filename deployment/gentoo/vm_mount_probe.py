@@ -141,8 +141,8 @@ def _open_loop(image_fd, size, digest):
             configured=LoopHandle(-1,path,device)
             ro=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC)
             try:
-                checked,_=inspect.verify_loop_fd(ro,image_fd,size,digest)
-                if checked!=device:
+                checked,mapping=inspect.verify_loop_fd(ro,image_fd,size,digest)
+                if checked!=device or mapping.number!=number:
                     raise IsolationError('Loop identity changed')
                 return LoopHandle(ro,path,device)
             except BaseException:

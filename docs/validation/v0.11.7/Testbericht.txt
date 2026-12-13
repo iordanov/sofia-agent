@@ -1,0 +1,223 @@
+SA-VAL-0117 – Testbericht, 13.12.2026
+GitHub-Basis: aae334e2df1a5bffb8828bdc9ca8a69728b45b5c; 19/19 Blobs identisch, 17/17 alte PDF-SHA256 gültig.
+Python 3.13.5, pytest 9.0.2, coverage.py 7.13.3, Linux 6.18.64, SQLite 3.46.1.
+Standardlauf nobody: 1276 passed, 16 skipped. 95 neue Standardfälle; 13 separate UID-/Root-Fälle (11 Regression, 2 neu).
+1289 unterschiedliche erfolgreiche Fälle; 97 neu. Drei opt-in Live-Sandbox-Tests nicht ausgeführt. Keine VM, Mount/Loop-Konfiguration, echte API oder produktive Worker-Ausführung.
+Root-Harness: ausschließlich lokale temporäre Verzeichnisse, UID-Abgabe und simulierte Mount-Callbacks.
+systemd-analyze verify: Exit 0. Die vollständige Referenzsuite vor Paketierung Exit 0.
+
+=== target3.log ===
+........................................................................ [ 74%]
+....s...........s........                                                [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/security/test_vm_provisioning.py:242: Separate root harness: real root/nonroot credentials, no mounts
+SKIPPED [1] tests/security/test_vm_provisioning.py:311: Separate root journal/lock harness, temporary directories only
+95 passed, 2 skipped in 0.32s
+
+=== full-final.log ===
+........................................................................ [  5%]
+...............................ss....................................... [ 11%]
+........................................................................ [ 16%]
+......................ssss..s..s........................................ [ 22%]
+..........s........s.................................................... [ 27%]
+...........s............................................................ [ 33%]
+........................................................................ [ 39%]
+.....sss................................................................ [ 44%]
+........................................................................ [ 50%]
+........................................................................ [ 55%]
+........................................................................ [ 61%]
+........................................................................ [ 66%]
+..........................................s...........s................. [ 72%]
+........................................................................ [ 78%]
+........................................................................ [ 83%]
+........................................................................ [ 89%]
+........................................................................ [ 94%]
+....................................................................     [100%]
+=========================== short test summary info ============================
+SKIPPED [2] tests/integration/test_fence_coordinator.py:243: three-UID harness needs root to drop privileges
+SKIPPED [1] tests/integration/test_system_integration.py:101: root-specific rejection
+SKIPPED [1] tests/integration/test_system_integration.py:189: separate UID harness needs root to drop privileges; services never root
+SKIPPED [1] tests/integration/test_system_integration.py:211: separate UID harness needs root to drop privileges; services never root
+SKIPPED [1] tests/integration/test_system_integration.py:225: separate UID harness needs root to drop privileges; services never root
+SKIPPED [1] tests/integration/test_system_integration.py:267: separate UID harness needs root to drop privileges; services never root
+SKIPPED [1] tests/integration/test_system_integration.py:379: separate UID harness needs root to drop privileges; services never root
+SKIPPED [1] tests/integration/test_worker_jobs.py:186: root rejection harness
+SKIPPED [1] tests/integration/test_worker_jobs.py:201: distinct UID harness needs privilege drop
+SKIPPED [1] tests/security/test_fd_handoff.py:283: distinct-UID harness requires privilege drop
+SKIPPED [1] tests/security/test_live_worker.py:35: Live sandbox requires explicitly provisioned disposable VM
+SKIPPED [1] tests/security/test_live_worker.py:39: Live sandbox requires explicitly provisioned disposable VM
+SKIPPED [1] tests/security/test_live_worker.py:46: Live sandbox requires explicitly provisioned disposable VM
+SKIPPED [1] tests/security/test_vm_provisioning.py:242: Separate root harness: real root/nonroot credentials, no mounts
+SKIPPED [1] tests/security/test_vm_provisioning.py:311: Separate root journal/lock harness, temporary directories only
+1276 passed, 16 skipped in 21.47s
+
+=== coverage-final.log ===
+Name                                                   Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------------------
+src/sofia/__init__.py                                      0      0      0      0   100%
+src/sofia/adapters/__init__.py                             0      0      0      0   100%
+src/sofia/adapters/inbound/__init__.py                     0      0      0      0   100%
+src/sofia/adapters/inbound/unix_peer.py                   15      1      4      1    89%   20
+src/sofia/adapters/outbound/__init__.py                    0      0      0      0   100%
+src/sofia/adapters/outbound/development/__init__.py        4      0      0      0   100%
+src/sofia/adapters/outbound/development/engine.py        112      6     48      6    92%   47, 81, 97, 106, 126, 134
+src/sofia/adapters/outbound/development/manifest.py       96      7     36      7    89%   30, 63, 66, 97, 100, 106, 120
+src/sofia/adapters/outbound/development/workspace.py     109      7     42      7    91%   29, 37, 42, 67, 90, 126, 134
+src/sofia/adapters/outbound/fakes.py                     259     13     66     13    92%   48, 56, 115, 120, 135, 180, 182, 209, 212, 252, 254, 279, 282
+src/sofia/adapters/outbound/linux.py                     110      8     44      8    90%   31, 37, 80, 86, 99, 109, 120, 144
+src/sofia/adapters/outbound/model/__init__.py              3      0      0      0   100%
+src/sofia/adapters/outbound/model/contracts.py            93      0     12      0   100%
+src/sofia/adapters/outbound/model/openai.py               91      0     20      0   100%
+src/sofia/adapters/outbound/model/provider.py             64      0      6      0   100%
+src/sofia/adapters/outbound/storage/__init__.py            2      0      0      0   100%
+src/sofia/adapters/outbound/storage/codec.py              54      3     36      5    91%   35, 39->exit, 44->exit, 48->exit, 56-57
+src/sofia/adapters/outbound/storage/schema.py             30      0     14      2    95%   63->66, 64->66
+src/sofia/adapters/outbound/storage/sqlite.py            361      8    128     22    93%   25->exit, 29->exit, 35->exit, 70->exit, 79->exit, 83->exit, 99->exit, 116->exit, 120->exit, 134->exit, 146, 171, 177->exit, 181->exit, 185->exit, 202->exit, 215->exit, 245->exit, 274->277, 308->exit, 312, 335->exit, 338, 360->exit, 382-385
+src/sofia/application/__init__.py                          3      0      0      0   100%
+src/sofia/application/dto.py                              55      0      0      0   100%
+src/sofia/application/errors.py                           22      0      0      0   100%
+src/sofia/application/ports/__init__.py                   50      0      0      0   100%
+src/sofia/application/security/__init__.py                 3      0      0      0   100%
+src/sofia/application/security/context.py                 14      0      6      0   100%
+src/sofia/application/security/gateway.py                 85      2      8      1    97%   139-140
+src/sofia/application/security/rules.py                  121      0     24      0   100%
+src/sofia/application/services/__init__.py                 8      0      0      0   100%
+src/sofia/application/services/approval.py                55      6     12      6    82%   18, 26, 33, 48, 50, 59
+src/sofia/application/services/common.py                  35      2      8      3    88%   21, 41
+src/sofia/application/services/development.py             12      0      0      0   100%
+src/sofia/application/services/orchestration.py           88      5     40      5    92%   33, 54, 77, 90, 102
+src/sofia/application/services/planning.py                67      4     16      3    92%   27, 30, 38, 49
+src/sofia/application/services/projects.py                20      0      2      0   100%
+src/sofia/application/services/recovery.py                75      8     28      6    86%   17, 20, 27, 31-32, 39, 78, 86
+src/sofia/application/services/security.py                46      2     22      2    94%   12, 18
+src/sofia/application/services/tasks.py                   48      0      6      0   100%
+src/sofia/application/use_cases/__init__.py               14      0      0      0   100%
+src/sofia/bootstrap/__init__.py                           22      1      4      1    92%   12
+src/sofia/domain/__init__.py                               5      0      0      0   100%
+src/sofia/domain/entities.py                             147      0     18      0   100%
+src/sofia/domain/errors.py                                26      0      0      0   100%
+src/sofia/domain/policies.py                              55      0     10      0   100%
+src/sofia/domain/task.py                                 143      0     50      0   100%
+src/sofia/domain/values.py                                89      0      8      0   100%
+src/sofia/infrastructure/__init__.py                       0      0      0      0   100%
+src/sofia/infrastructure/linux/__init__.py                 0      0      0      0   100%
+src/sofia/infrastructure/linux/__main__.py                22      7      2      1    67%   18-19, 23-33, 36
+src/sofia/infrastructure/linux/fd_transport.py            80     12     32      6    82%   36-39, 45, 53, 57, 66-67, 69, 75, 95
+src/sofia/infrastructure/linux/filesystem.py              68      3     24      4    92%   40, 74, 84->89, 93
+src/sofia/infrastructure/linux/mount_inspection.py       299     27    112     11    90%   44, 61->70, 135, 141, 205-207, 211-213, 286, 289, 313, 327, 330, 346, 359, 374, 379-388
+src/sofia/infrastructure/linux/mount_sources.py           97      5     22      5    92%   27, 48, 58, 63->exit, 96, 104
+src/sofia/infrastructure/linux/peer.py                    59      6     18      5    86%   27, 49, 64, 68, 77->82, 79-80
+src/sofia/infrastructure/linux/preflight.py               39     10     12      3    63%   20, 26-31, 47-50
+src/sofia/infrastructure/linux/romfs_image.py            146     10     52      6    92%   60, 67, 110, 122, 124-126, 136, 165, 179
+src/sofia/infrastructure/linux/romfs_verify.py           124     15     64     13    85%   33, 36, 43, 53, 59, 62, 67, 70-71, 73, 80, 94, 104, 113, 125
+src/sofia/infrastructure/linux/sandbox.py                196     95     78      5    45%   120, 146-147, 154-155, 163-205, 211, 217, 220-232, 236-278
+src/sofia/infrastructure/linux/sealed_tree.py            278     11     88      9    95%   46, 140, 143, 210, 214, 225, 237, 242, 321, 363-365
+src/sofia/integration/__init__.py                          0      0      0      0   100%
+src/sofia/integration/__main__.py                         48      1     14      1    97%   57
+src/sofia/integration/composition.py                     142      9     36      9    90%   64, 65->67, 74, 77, 108, 144, 151, 154, 158, 185
+src/sofia/integration/config.py                          110      4     40      3    95%   89, 95-96, 117
+src/sofia/integration/fd_handoff.py                       91      5     22      6    90%   30, 52, 57, 62, 70, 74->76
+src/sofia/integration/fence_ipc.py                        73     13     24      1    81%   19, 43-44, 49-57, 90-91
+src/sofia/integration/fence_operator.py                   29      1      8      1    95%   34
+src/sofia/integration/fence_sync.py                      339     35    124     29    86%   25, 59, 88, 121, 131, 157, 168, 179, 216, 222, 256, 258, 276, 291, 299, 303, 311-315, 360, 363, 384, 386, 392, 394, 396, 402, 405, 409, 427, 435, 442, 448
+src/sofia/integration/handoff_journal.py                  83      6     22      6    89%   26, 48, 61, 83, 92, 110
+src/sofia/integration/handoff_watchdog.py                 32      6      6      3    76%   18, 20, 24->42, 33-34, 37-38
+src/sofia/integration/image_contract.py                   90      4     30      5    92%   43, 93->exit, 107, 110, 117
+src/sofia/integration/job_contract.py                    101      9     36      9    87%   30, 37, 43, 89, 104, 111, 116, 127, 129
+src/sofia/integration/job_ipc.py                          79     11     22      1    86%   40-41, 46-53, 96
+src/sofia/integration/job_ledger.py                      189     10     66     10    92%   29, 49, 52, 88, 94, 171, 197, 200, 212, 229
+src/sofia/integration/materialization.py                  90      2     32      0    98%   148-149
+src/sofia/integration/mount_contract.py                   14      0      4      0   100%
+src/sofia/integration/mount_provisioner.py                93      3     38      3    95%   66, 96, 132
+src/sofia/integration/policy_binding.py                   14      0      4      0   100%
+src/sofia/integration/protocol.py                        127      3     52      3    97%   97, 112, 138
+src/sofia/integration/replay.py                           23      0      6      0   100%
+src/sofia/integration/rpc.py                             149     28     58      3    83%   83, 89-90, 116, 163-164, 166-167, 171-180, 187-196
+src/sofia/integration/vm_provisioning.py                 138     16     28      3    87%   79, 83, 89, 133-145
+src/sofia/integration/vm_provisioning_journal.py          84     39     26      3    53%   22->exit, 33->exit, 48->exit, 59-71, 76-86, 92-108
+src/sofia/integration/worker_ipc.py                       39     14     12      3    63%   17, 23-24, 28-36, 42, 46
+--------------------------------------------------------------------------------------------------
+TOTAL                                                   6296    503   1932    268    90%
+
+=== uid-root.log ===
+..                                                                       [100%]
+2 passed in 0.15s
+EXIT=0
+
+=== uid-cli.log ===
+.                                                                        [100%]
+1 passed in 15.68s
+EXIT=0
+
+=== uid-rpc.log ===
+.                                                                        [100%]
+1 passed in 10.46s
+EXIT=0
+
+=== uid-worker.log ===
+.                                                                        [100%]
+1 passed in 4.85s
+EXIT=0
+
+=== uid-job.log ===
+.                                                                        [100%]
+1 passed in 9.88s
+EXIT=0
+
+=== uid-replay.log ===
+.                                                                        [100%]
+1 passed in 6.79s
+EXIT=0
+
+=== uid-restart.log ===
+.                                                                        [100%]
+1 passed in 19.33s
+EXIT=0
+
+=== uid-legacy.log ===
+.                                                                        [100%]
+1 passed in 15.66s
+EXIT=0
+
+=== uid-new.log ===
+.                                                                        [100%]
+1 passed in 2.23s
+EXIT=0
+
+=== uid-image.log ===
+.                                                                        [100%]
+1 passed in 17.71s
+EXIT=0
+
+=== uid-new2.log ===
+..                                                                       [100%]
+2 passed in 1.06s
+
+=== probe.log ===
+{"execution_enabled": false, "image_fds_verified": 3, "mount_performed": false, "plan": "28ada8c88eeafa60638f63ddeee3f4967bc2749c47c461ac46760b5282da139e", "root_interface_enabled": false, "synthetic_plan_verified": true}
+
+=== preflight.log ===
+{
+  "architecture": "x86_64",
+  "bubblewrap": false,
+  "cgroup_v2": true,
+  "cpu_count": 5,
+  "execution_enabled": false,
+  "kernel": "6.18.64",
+  "namespace_handles": {
+    "cgroup": true,
+    "ipc": true,
+    "mnt": true,
+    "net": true,
+    "pid": true,
+    "user": true,
+    "uts": true
+  },
+  "nonroot": true,
+  "openat2": true,
+  "python": "3.13.5",
+  "system": "Linux",
+  "systemd_runtime": false
+}
+
+=== systemd.log ===

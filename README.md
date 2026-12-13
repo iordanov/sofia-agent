@@ -2,7 +2,7 @@
 
 Gentoo Remote Development and Administration System
 
-## Stand v0.11.5-draft (Sicherer Mount-Provisioner)
+## Stand v0.11.7-draft (Privilegierte Provisioner-Integration)
 
 KI-gestützte, kontrollierte Softwareentwicklung und Systemanalyse unter Linux. Der Agent soll mit einem separaten, unprivilegierten Benutzerkonto arbeiten. Ausführung erfolgt nur innerhalb autorisierter Grenzen und einer technisch erzwungenen Isolation.
 
@@ -110,3 +110,13 @@ Die v0.11.4-Baseline ist freigegeben, nicht für produktive API-/Worker-Ausführ
 ## v0.11.6 – Offline-FD-Übergabe
 
 Getrennter Nicht-Root-Empfänger, genau drei versiegelte ROMFS-Image-FDs, aktuelle Worker-Gesamtfreigabe und unabhängiger Plan. Watchdog und exklusives fsync-Journal erkennen unterbrochene Sitzungen. Keine neue RPC-/CLI-Route, keine systemd-Installation, keine Kopplung an den privilegierten VM-Harness. Siehe `deployment/gentoo/VM-ABNAHME-v0.11.6.md`.
+
+## v0.11.7 – Privilegierte Provisioner-Integration (synthetische Referenz)
+
+v0.11.6 ist ausschließlich als Entwicklungsbaseline freigegeben. Ein separat gesperrter VM-Harness verbindet authentifizierten SCM_RIGHTS-Transport mit der vorbereiteten Mount-Grenze. Er akzeptiert ausschließlich unabhängig regenerierte inerte Referenzbilder, ein lokal root-provisioniertes Ticket und eine vorab verbundene Unix-Verbindung. Keine allgemeine Root-RPC-Route, kein Produktions-Worker, keine frei wählbaren Mount-Pfade oder Befehle. Exklusiver kooperativer Gast-Lock, einmaliges fsync-Journal, atomare Loop-Konfiguration, Namespace- und Baumprüfung, Cleanup und externer Dispositionsvertrag. Reale Root/Nicht-Root-IPC geprüft, Mount- und Loop-Syscalls nur simuliert; der externe VM-Launcher und Live-Watchdog sind noch nicht implementiert. Keine Host-Mounts oder produktive Ausführung.
+
+- [Privilegierte Provisioner-Integration v0.11.7 (PDF)](docs/releases/v0.11.7/Privilegierte-Provisioner-Integration.pdf)
+- [Editierbarer Bericht](docs/validation/v0.11.7/Privilegierte-Provisioner-Integration.md)
+- [Testbericht](docs/validation/v0.11.7/Testbericht.txt)
+- [VM-Abnahmeplan](deployment/gentoo/VM-ABNAHME-v0.11.7.md)
+- [Roadmap bis v1.0.0](docs/validation/v0.11.7/Roadmap-v1.0.0.md)

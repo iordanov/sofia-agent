@@ -41,3 +41,7 @@ v0.11.3: `tests/integration/test_fence_coordinator.py` und `tests/security/test_
 ### v0.11.6
 
 `python -m pytest -v tests/security/test_fd_handoff.py`: 57 Standardfälle, ein opt-in UID-Harness-Skip als Nicht-Root. Der bestehende Image-End-to-End-Harness wurde um einen vierten getrennten Empfänger erweitert. Gesamtlauf 1181 passed, 14 skipped; 11 UID-Harness-Fälle separat bestanden. Live-Sandbox-Tests nicht aktiviert. Auf anderen Kerneln kann der SO_PASSPIDFD-Test mangels Unterstützung zusätzlich übersprungen werden.
+
+### v0.11.7
+
+`python -m pytest -v tests/security/test_vm_provisioning.py`: 95 Standardfälle, zwei Root-Harness-Skips. Standardregression 1276 passed, 16 skipped. 13 UID-/Root-Harness-Fälle separat in der isolierten Referenzumgebung bestanden. Die neue reale Root/Nicht-Root-IPC benutzt ausschließlich einen simulierten Mount-Callback; die neue Root-Journal-/Lock-Prüfung verwendet temporäre Verzeichnisse. Keine Loop-Konfiguration, kein unshare oder mount in Tests. Nicht mit sudo auf tron/monix ausführen. Live-Mount- und Sandbox-Abnahme bleiben offen.

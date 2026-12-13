@@ -96,3 +96,7 @@ across process boundaries and deployment remain separate acceptance work.
 ### v0.11.6
 
 Neue Offline-FD-/Watchdog-Tests als normaler Benutzer ausführen. Die privilegierte synthetische Mount-Abnahme bleibt separat und erfordert eine ausdrücklich freigegebene Wegwerf-VM. Siehe `VM-ABNAHME-v0.11.6.md`; kein sudo für Standardtests, keine Host-Mounts.
+
+### v0.11.7
+
+Der neue `offline_provisioner_probe.py` prüft ausschließlich synthetische Image-FDs als Nicht-Root. Der privilegierte `vm_provisioner_probe.py` ist nur eine separat zu genehmigende Wegwerf-VM-Referenz und noch nicht live ausgeführt. Er erfordert zwei ausdrückliche VM-Opt-ins, externen Launcher, verbundenen Unix-Socket, root-eigenes Ticket und eine externe Überwachung. Nicht auf tron/monix starten; keine Host-Mounts. Siehe `VM-ABNAHME-v0.11.7.md`.

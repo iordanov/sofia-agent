@@ -1,1 +1,1 @@
-"""Sofia Agent: authenticated offline FD handoff; live API and worker disabled."""
+"""Sofia Agent: synthetic-only VM provisioner reference; live API and worker disabled."""

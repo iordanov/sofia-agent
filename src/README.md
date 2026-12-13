@@ -32,3 +32,7 @@ v0.11.3: `integration/fence_sync.py` enthält den Offline-FenceCoordinator und W
 ### v0.11.6
 
 `infrastructure/linux/fd_transport.py` kapselt Unix-Sequenced-Packet-Transport. `integration/fd_handoff.py` bindet Worker-Gesamtfreigabe, lokalen Mount-Plan, Challenge und vollständige Image-Prüfung. `handoff_journal.py` und `handoff_watchdog.py` verwalten Offline-Recovery. Nicht in die Standardkomposition oder den privilegierten VM-Harness eingebunden.
+
+### v0.11.7
+
+`integration/vm_provisioning.py`: ausschließlich synthetischer Root/Nicht-Root-FD-Vertrag, unabhängige Fixture-Regeneration, Ticket und Cleanup-Receipt, reine externe Dispositionsfunktion. `integration/vm_provisioning_journal.py`: privater Root-Gast-Lock, Ticketdatei und einmaliges fsync-Journal, keine Wiederaufnahme. Privilegierte Systemaufrufe bleiben ausschließlich in `deployment/gentoo/vm_provisioner_probe.py` und dem bereits getrennten `vm_mount_probe.py`. Keine neue normale RPC-, CLI- oder systemd-Route; Agent-Schema v6 und Worker-Schema v4 unverändert.
