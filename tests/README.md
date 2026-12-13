@@ -24,3 +24,5 @@ Als normaler Nicht-Root-Benutzer mit Nicht-Root-GID: `python -m pytest -q` (Refe
 ## v0.11.1
 
 `tests/integration/test_worker_jobs.py` prüft kanonische Job-Bindung, Eingabemanifeste, separate SQLite-Grants/Claims, Fence-Widerruf, Ablauf, Replay, Rollback, Konkurrenz, Empfangsprotokoll und Receipt-Validierung. `test_pending_job_full_binding` prüft den realen SQLite-Agenten-Intent. Normaler Lauf: 784 passed, 11 skipped (Linux mit geeigneten Kernelfunktionen). Acht ergänzende UID-Harness-Fälle nur in isolierter Testumgebung; nicht mit sudo auf dem Gameserver. Drei opt-in Live-Sandbox-Tests bleiben offen.
+
+v0.11.2: tests/security/test_sealed_materialization.py prüft tatsächliche Linux-FDs, memfd-Seals, Inhalts- und Metadatenintegrität, Export und physische Review. Alle Daten werden in temporären Verzeichnissen erzeugt; keine Sandbox, kein API-Aufruf, keine Tool-Ausführung. Linux openat2 und MFD_NOEXEC_SEAL (Kernel >= 6.3) erforderlich.

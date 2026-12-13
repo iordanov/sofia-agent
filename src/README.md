@@ -17,3 +17,5 @@
 - v0.11.0: `sofia.integration.replay.RpcReplayGuard` und Schema v5 für persistente Offline-RPC-Claims; striktere Protokollgrenzen. Kein produktiver Startpfad für API oder Worker.
 
 - v0.11.1: `sofia.integration.job_contract`, `job_ledger`, `job_ipc` sind separat testbare Offline-Job-Zulassungsgrenzen. Kein Import in den produktiven oder bisherigen Offline-Composition-Root; keine Sandbox- oder API-Ausführung.
+
+v0.11.2: infrastructure/linux/sealed_tree.py enthält die reine Linux-Erfassung, memfd-Seals und den Offline-Export. integration/materialization.py verbindet physische Inventare mit JobBinding und einer separat zu genehmigenden PhysicalReview. Lokale Registrierung im AdmissionLedger Schema 2; keine Ausführung oder RPC-Route.

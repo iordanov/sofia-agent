@@ -1,0 +1,136 @@
+SOFIA AGENT v0.11.2 – Referenztestbericht
+13.12.2026
+GitHub-Baseline 93f817a1d93d940d2697a023811d3adc4d2f0cd9
+17/17 Commit-Blobs abgeglichen; rekonstruierte Archivbasis.
+Python 3.13.5; SQLite 3.46.1; pytest 9.0.2; Coverage.py 7.13.3; Linux x86_64.
+Baseline: 784 passed, 11 skipped.
+Final: 866 passed, 11 skipped + 8 separate UID-Fälle = 874 unterschiedliche bestandene Fälle; 82 neu.
+Drei echte Live-VM-Tests offen; kein API-/Sandbox-Job.
+
+--- Standardlauf als nobody ---
+........................................................................ [  8%]
+........................................................................ [ 16%]
+........................................................................ [ 24%]
+.......ssss..s..s..................................................s.... [ 32%]
+....s................................................................... [ 41%]
+.........................sss............................................ [ 49%]
+........................................................................ [ 57%]
+........................................................................ [ 65%]
+........................................................................ [ 73%]
+........................................................................ [ 82%]
+........................................................................ [ 90%]
+........................................................................ [ 98%]
+.............                                                            [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/integration/test_system_integration.py:101: root-specific rejection
+SKIPPED [1] tests/integration/test_system_integration.py:189: separate UID harness needs root to drop privileges; services never root
+SKIPPED [1] tests/integration/test_system_integration.py:211: separate UID harness needs root to drop privileges; services never root
+SKIPPED [1] tests/integration/test_system_integration.py:225: separate UID harness needs root to drop privileges; services never root
+SKIPPED [1] tests/integration/test_system_integration.py:267: separate UID harness needs root to drop privileges; services never root
+SKIPPED [1] tests/integration/test_system_integration.py:379: separate UID harness needs root to drop privileges; services never root
+SKIPPED [1] tests/integration/test_worker_jobs.py:186: root rejection harness
+SKIPPED [1] tests/integration/test_worker_jobs.py:201: distinct UID harness needs privilege drop
+SKIPPED [1] tests/security/test_live_worker.py:35: Live sandbox requires explicitly provisioned disposable VM
+SKIPPED [1] tests/security/test_live_worker.py:39: Live sandbox requires explicitly provisioned disposable VM
+SKIPPED [1] tests/security/test_live_worker.py:46: Live sandbox requires explicitly provisioned disposable VM
+866 passed, 11 skipped in 11.54s
+
+--- Coverage (kombiniert) ---
+Name                                                   Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------------------
+src/sofia/__init__.py                                      0      0      0      0   100%
+src/sofia/adapters/__init__.py                             0      0      0      0   100%
+src/sofia/adapters/inbound/__init__.py                     0      0      0      0   100%
+src/sofia/adapters/inbound/unix_peer.py                   15      1      4      1    89%   20
+src/sofia/adapters/outbound/__init__.py                    0      0      0      0   100%
+src/sofia/adapters/outbound/development/__init__.py        4      0      0      0   100%
+src/sofia/adapters/outbound/development/engine.py        112      6     48      6    92%   47, 81, 97, 106, 126, 134
+src/sofia/adapters/outbound/development/manifest.py       96      7     36      7    89%   30, 63, 66, 97, 100, 106, 120
+src/sofia/adapters/outbound/development/workspace.py     109      7     42      7    91%   29, 37, 42, 67, 90, 126, 134
+src/sofia/adapters/outbound/fakes.py                     259     13     66     13    92%   48, 56, 115, 120, 135, 180, 182, 209, 212, 252, 254, 279, 282
+src/sofia/adapters/outbound/linux.py                     110      8     44      8    90%   31, 37, 80, 86, 99, 109, 120, 144
+src/sofia/adapters/outbound/model/__init__.py              3      0      0      0   100%
+src/sofia/adapters/outbound/model/contracts.py            93      0     12      0   100%
+src/sofia/adapters/outbound/model/openai.py               91      0     20      0   100%
+src/sofia/adapters/outbound/model/provider.py             64      0      6      0   100%
+src/sofia/adapters/outbound/storage/__init__.py            2      0      0      0   100%
+src/sofia/adapters/outbound/storage/codec.py              54      3     36      5    91%   35, 39->exit, 44->exit, 48->exit, 56-57
+src/sofia/adapters/outbound/storage/schema.py             30      0     14      2    95%   61->64, 62->64
+src/sofia/adapters/outbound/storage/sqlite.py            361      8    128     22    93%   25->exit, 29->exit, 35->exit, 70->exit, 79->exit, 83->exit, 99->exit, 116->exit, 120->exit, 134->exit, 146, 171, 177->exit, 181->exit, 185->exit, 202->exit, 215->exit, 245->exit, 274->277, 308->exit, 312, 335->exit, 338, 360->exit, 382-385
+src/sofia/application/__init__.py                          3      0      0      0   100%
+src/sofia/application/dto.py                              55      0      0      0   100%
+src/sofia/application/errors.py                           22      0      0      0   100%
+src/sofia/application/ports/__init__.py                   50      0      0      0   100%
+src/sofia/application/security/__init__.py                 3      0      0      0   100%
+src/sofia/application/security/context.py                 14      0      6      0   100%
+src/sofia/application/security/gateway.py                 85      2      8      1    97%   139-140
+src/sofia/application/security/rules.py                  121      0     24      0   100%
+src/sofia/application/services/__init__.py                 8      0      0      0   100%
+src/sofia/application/services/approval.py                55      6     12      6    82%   18, 26, 33, 48, 50, 59
+src/sofia/application/services/common.py                  35      2      8      3    88%   21, 41
+src/sofia/application/services/development.py             12      0      0      0   100%
+src/sofia/application/services/orchestration.py           88      5     40      5    92%   33, 54, 77, 90, 102
+src/sofia/application/services/planning.py                67      4     16      3    92%   27, 30, 38, 49
+src/sofia/application/services/projects.py                20      0      2      0   100%
+src/sofia/application/services/recovery.py                75      8     28      6    86%   17, 20, 27, 31-32, 39, 78, 86
+src/sofia/application/services/security.py                46      2     22      2    94%   12, 18
+src/sofia/application/services/tasks.py                   48      0      6      0   100%
+src/sofia/application/use_cases/__init__.py               14      0      0      0   100%
+src/sofia/bootstrap/__init__.py                           22      1      4      1    92%   12
+src/sofia/domain/__init__.py                               5      0      0      0   100%
+src/sofia/domain/entities.py                             147      0     18      0   100%
+src/sofia/domain/errors.py                                26      0      0      0   100%
+src/sofia/domain/policies.py                              55      0     10      0   100%
+src/sofia/domain/task.py                                 143      0     50      0   100%
+src/sofia/domain/values.py                                89      0      8      0   100%
+src/sofia/infrastructure/__init__.py                       0      0      0      0   100%
+src/sofia/infrastructure/linux/__init__.py                 0      0      0      0   100%
+src/sofia/infrastructure/linux/__main__.py                22      7      2      1    67%   18-19, 23-33, 36
+src/sofia/infrastructure/linux/filesystem.py              68      3     24      4    92%   40, 74, 84->89, 93
+src/sofia/infrastructure/linux/peer.py                    59      6     18      5    86%   27, 49, 64, 68, 77->82, 79-80
+src/sofia/infrastructure/linux/preflight.py               39     10     12      3    63%   20, 26-31, 47-50
+src/sofia/infrastructure/linux/sandbox.py                196     95     78      5    45%   120, 146-147, 154-155, 163-205, 211, 217, 220-232, 236-278
+src/sofia/infrastructure/linux/sealed_tree.py            278     11     88      9    95%   46, 140, 143, 210, 214, 225, 237, 242, 321, 363-365
+src/sofia/integration/__init__.py                          0      0      0      0   100%
+src/sofia/integration/__main__.py                         48      1     14      1    97%   57
+src/sofia/integration/composition.py                     142      9     36      9    90%   64, 65->67, 74, 77, 108, 144, 151, 154, 158, 185
+src/sofia/integration/config.py                          110      4     40      3    95%   89, 95-96, 117
+src/sofia/integration/job_contract.py                    101      9     36      9    87%   30, 37, 43, 89, 104, 111, 116, 127, 129
+src/sofia/integration/job_ipc.py                          79     11     22      1    86%   40-41, 46-53, 96
+src/sofia/integration/job_ledger.py                      152     10     52     10    90%   29, 47, 50, 62, 68, 143, 164, 167, 174, 187
+src/sofia/integration/materialization.py                  80      0     32      0   100%
+src/sofia/integration/policy_binding.py                   14      0      4      0   100%
+src/sofia/integration/protocol.py                        127      3     52      3    97%   97, 112, 138
+src/sofia/integration/replay.py                           23      0      6      0   100%
+src/sofia/integration/rpc.py                             149     28     58      3    83%   83, 89-90, 116, 163-164, 166-167, 171-180, 187-196
+src/sofia/integration/worker_ipc.py                       39     14     12      3    63%   17, 23-24, 28-36, 42, 46
+--------------------------------------------------------------------------------------------------
+TOTAL                                                   4437    304   1304    167    91%
+
+--- Separate UID-Läufe ---
+--- test_root_refused
+.                                                                        [100%]
+1 passed in 0.13s
+exit=0
+--- test_cli_real_two_uid_end_to_end
+.                                                                        [100%]
+1 passed in 16.07s
+exit=0
+--- test_rpc_negatives
+.                                                                        [100%]
+1 passed in 9.91s
+exit=0
+--- test_worker_real_distinct_uid
+.                                                                        [100%]
+1 passed in 4.08s
+.                                                                        [100%]
+1 passed in 18.90s
+.                                                                        [100%]
+1 passed in 5.90s
+..                                                                       [100%]
+2 passed in 9.06s
+
+Der kombinierte Tool-Aufruf für die ersten vier Fälle erreichte das Zeitlimit nach dem 1-passed-Ergebnis des vierten Falls. Alle acht Einzelfälle haben abgeschlossene pytest-Ergebnisse.
+
+--- systemd-analyze verify ---
+Exit 0. Keine Dienstinstallation.

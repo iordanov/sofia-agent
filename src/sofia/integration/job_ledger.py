@@ -36,20 +36,28 @@ class AdmissionLedger:
         if initialize is True:
             os.close(_file(self.path,exclusive=True))
             with self._transaction(check=False) as c:
-                c.execute(f'PRAGMA application_id={APP_ID}'); c.execute('PRAGMA user_version=1')
+                c.execute(f'PRAGMA application_id={APP_ID}'); c.execute('PRAGMA user_version=2')
                 c.execute('CREATE TABLE binding(id INTEGER PRIMARY KEY CHECK(id=1), digest TEXT NOT NULL)')
                 c.execute('INSERT INTO binding VALUES(1,?)',(self.binding,))
                 c.execute('CREATE TABLE fences(project TEXT PRIMARY KEY, token INTEGER NOT NULL CHECK(token>0), job TEXT) WITHOUT ROWID')
                 c.execute('CREATE TABLE grants(action TEXT PRIMARY KEY, project TEXT NOT NULL REFERENCES fences(project), token INTEGER NOT NULL, job TEXT NOT NULL UNIQUE, approval TEXT NOT NULL UNIQUE, UNIQUE(project,token)) WITHOUT ROWID')
                 c.execute('CREATE TABLE claims(action TEXT PRIMARY KEY REFERENCES grants(action), project TEXT NOT NULL REFERENCES fences(project), token INTEGER NOT NULL, job TEXT NOT NULL UNIQUE, approval TEXT NOT NULL UNIQUE, admitted INTEGER NOT NULL, receipt TEXT NOT NULL, UNIQUE(project,token)) WITHOUT ROWID')
+                self._create_physical_table(c)
         elif initialize is not False:
             raise ProtocolError('Explicit initialization required')
-        with self._transaction() as c:
+        with self._transaction(allow_migration=True) as c:
             if c.execute('PRAGMA quick_check').fetchall()!=[('ok',)] or c.execute('PRAGMA foreign_key_check').fetchone():
                 raise ProtocolError('Worker ledger integrity failure')
+            if c.execute('PRAGMA user_version').fetchone()==(1,):
+                self._create_physical_table(c)
+                c.execute('PRAGMA user_version=2')
+
+    @staticmethod
+    def _create_physical_table(c):
+        c.execute('CREATE TABLE physical_reviews(action TEXT PRIMARY KEY REFERENCES grants(action), digest TEXT NOT NULL UNIQUE, record BLOB NOT NULL CHECK(length(record)<=131072)) WITHOUT ROWID')
 
     @contextmanager
-    def _transaction(self, *, check=True):
+    def _transaction(self, *, check=True, allow_migration=False):
         if os.getuid()!=self.worker_uid or os.geteuid()!=self.worker_uid or self.worker_uid==0:
             raise ProtocolError('Wrong worker identity')
         _private_dir(self.directory); os.close(_file(self.path,create=False))
@@ -60,7 +68,7 @@ class AdmissionLedger:
                 raise ProtocolError('Unsafe journal')
             c.execute('PRAGMA synchronous=FULL'); c.execute('BEGIN IMMEDIATE')
             if check and (c.execute('PRAGMA application_id').fetchone()!=(APP_ID,) or
-                    c.execute('PRAGMA user_version').fetchone()!=(1,) or
+                    c.execute('PRAGMA user_version').fetchone() not in (((1,),(2,)) if allow_migration else ((2,),)) or
                     c.execute('SELECT digest FROM binding WHERE id=1').fetchone()!=(self.binding,)):
                 raise ProtocolError('Worker ledger binding mismatch')
             yield c
@@ -93,6 +101,9 @@ class AdmissionLedger:
         approved_digest is the independently reviewed *whole* JobBinding, not
         a self-asserted approval or cryptographic human signature.
         """
+        self._provision(job,approved_digest,snapshot,toolchain,sandbox)
+
+    def _provision(self, job, approved_digest, snapshot, toolchain, sandbox, review=None):
         if type(job) is not JobBinding or type(approved_digest) is not Digest or approved_digest!=job.digest:
             raise ProtocolError('Whole-job approval required')
         verify_inputs(job,snapshot,toolchain,sandbox)
@@ -107,6 +118,36 @@ class AdmissionLedger:
                 raise ProtocolError('Grant quota reached')
             self._advance(c,o['project'],o['fence'],job.digest.value)
             c.execute('INSERT INTO grants VALUES(?,?,?,?,?)',(o['action'],o['project'],o['fence'],job.digest.value,o['approval']))
+            if review is not None:
+                c.execute('INSERT INTO physical_reviews VALUES(?,?,?)',(o['action'],review.digest.value,review.raw))
+
+    def _review(self, approved_review, job, snapshot_bytes, snapshot, rootfs, launchers, toolchain, sandbox, config):
+        from .materialization import verify_approved_review
+        from sofia.infrastructure.linux.sandbox import WorkerConfig
+        if (type(config) is not WorkerConfig or config.agent_uid!=self.agent_uid or
+                config.worker_uid!=self.worker_uid or config.worker_gid!=os.getegid()):
+            raise ProtocolError('Physical review identity mismatch')
+        return verify_approved_review(approved_review,job,snapshot_bytes,snapshot,rootfs,launchers,toolchain,sandbox,config)
+
+    def provision_physical(self, job_approval, review_approval, job, snapshot_bytes, snapshot, rootfs, launchers, toolchain, sandbox, config):
+        """Atomically register BOTH trusted offline approvals; no RPC or execution."""
+        review=self._review(review_approval,job,snapshot_bytes,snapshot,rootfs,launchers,toolchain,sandbox,config)
+        self._provision(job,job_approval,snapshot_bytes,toolchain,sandbox,review)
+        return review
+
+    def verify_physical_current(self, review_approval, job, snapshot_bytes, snapshot, rootfs, launchers, toolchain, sandbox, config):
+        """Recompute the current registered physical review, not a live execution lease."""
+        review=self._review(review_approval,job,snapshot_bytes,snapshot,rootfs,launchers,toolchain,sandbox,config)
+        o=job.data
+        if o['epoch']!=self.epoch:
+            raise ProtocolError('Worker epoch mismatch')
+        with self._transaction() as c:
+            self._check_time(o)
+            if (self._current(c,o['project'])!=(o['fence'],job.digest.value) or
+                    c.execute('SELECT digest,record FROM physical_reviews WHERE action=?',(o['action'],)).fetchone()!=(review.digest.value,review.raw)):
+                raise ProtocolError('Physical review not current or not registered')
+        return review
+
 
     def invalidate(self, project, token, *, existing_only=False):
         """Advance and revoke without granting another job; remote calls cannot add projects."""

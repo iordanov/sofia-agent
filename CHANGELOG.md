@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.11.2-draft – 2026-12-13
+
+- v0.11.1 als Entwicklungsbaseline freigegeben; produktive API-/Worker-Ausführung gesperrt.
+- Vollständige begrenzte Verzeichnis-/Dateiinventare, FD-basierte Erfassung mit openat2, Kernel-memfd-Seals einschließlich Noexec, read-only Offline-Export mit Rückprüfung.
+- Physische Toolchain-/Snapshot- und Launcher-Manifeste, separat digestgebundene PhysicalReview der exakten geplanten Sandbox-Konfiguration.
+- Separates Worker-Ledger Schema 2: atomare Registrierung beider Freigaben, Recheck des aktuellen Fence und der Review; Migration v1 ohne Aufwertung alter Claims.
+- 866 unprivilegierte Standardtests und 8 ergänzende UID-Fälle bestanden; 82 neue Tests, 3 Live-Sandbox-Tests nicht ausgeführt. Kein echter Build, kein Live-Mount, keine produktive Freigabe.
+
 ## v0.11.1-draft – 2026-12-13
 
 - Separater JobBinding-Vertrag: Aktionsprofil, Intent, konsumierte fachliche Freigabe, Snapshot und Revision, Toolchain- und Sandbox-Deskriptoren, Ressourcen, Epoch und Fence.

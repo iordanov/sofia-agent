@@ -2,7 +2,7 @@
 
 Gentoo Remote Development and Administration System
 
-## Stand v0.11.1-draft (Worker-Zulassung und Fencing)
+## Stand v0.11.2-draft (Sichere Materialisierung)
 
 KI-gestützte, kontrollierte Softwareentwicklung und Systemanalyse unter Linux. Der Agent soll mit einem separaten, unprivilegierten Benutzerkonto arbeiten. Ausführung erfolgt nur innerhalb autorisierter Grenzen und einer technisch erzwungenen Isolation.
 
@@ -19,6 +19,12 @@ v0.9.0 ist als Entwicklungsbaseline freigegeben, nicht für produktive API- oder
 v0.10.0 ist als Entwicklungsbaseline freigegeben, ausdrücklich ohne produktive API- oder Worker-Ausführung. v0.11.0 ergänzt dauerhafte RPC-Änderungsansprüche (SQLite v5), strengere JSON- und Socket-Pfadvalidierung, Architektur- und CLI-/Health-Tests sowie eine vollständige Zuordnung der ursprünglichen 35 Anforderungen, 15 Use-Cases und 15 Sicherheitspositionen. Die Nachweise beziehen sich auf das Offline-System; reale Builds, Git, API und Sandbox-Abnahme bleiben offen. **Kein Go für einen produktiven v1.0.0-Release nach der ursprünglichen SRS.**
 
 v0.11.0 ist als Entwicklungsbaseline freigegeben, ausdrücklich ohne produktive API- oder Worker-Ausführung. v0.11.1 ergänzt ein separat testbares Job-Zulassungsprotokoll mit SO_PEERCRED, vollständigem kanonischem Job-Digest, unabhängiger lokaler Gesamtfreigabe und persistenter Worker-Fencing-Datenbank. Eine Zulassung ist keine Ausführung, kein Build-Erfolg und kein Live-Isolationsnachweis. Der produktive Composition Root, die Health-IPC und das Hauptschema v5 bleiben unverändert. Kein automatischer Job-Dispatch; kein produktiver Release.
+
+v0.11.1 ist als Entwicklungsbaseline freigegeben, ausdrücklich ohne produktive API-/Worker-Ausführung. v0.11.2 ergänzt vollständige kanonische Datei- und Verzeichnisinventare, Linux-memfd-Seals, FD-basierte Erfassung ohne Symlink-/Mount-Ausbruch, verifizierten Export in private neue Staging-Verzeichnisse und eine separat digestgebundene physische Sandbox-Review. Atomare physische Review-Registrierung im separaten Worker-Ledger Schema v2, mit Migration bestehender v1-Claims ohne implizite Aufwertung. Keine Änderung der Live-Launcher, keine Produktionsfreigabe. Die versiegelten Bytes sind unveränderlich; die exportierten Pfade sind es gegenüber ihrem Eigentümer nicht.
+
+- [Sichere Materialisierung v0.11.2 (PDF)](docs/releases/v0.11.2/Sichere-Materialisierung.pdf)
+- [Editierbare Dokumentation](docs/validation/v0.11.2/Sichere-Materialisierung.md)
+- [Testbericht](docs/validation/v0.11.2/Testbericht.txt)
 
 - [Worker-Zulassung und Fencing v0.11.1 (PDF)](docs/releases/v0.11.1/Worker-Zulassung-Fencing.pdf)
 - [Editierbare Dokumentation](docs/validation/v0.11.1/Worker-Zulassung-Fencing.md)
