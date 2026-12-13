@@ -1,1 +1,1 @@
-"""Sofia Agent: verified offline filesystem images; live API and worker disabled."""
+"""Sofia Agent: read-only mount inspection; live API and worker disabled."""

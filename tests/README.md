@@ -33,3 +33,7 @@ v0.11.3: `tests/integration/test_fence_coordinator.py` und `tests/security/test_
 ### v0.11.4 – Verified Images
 
 `python -m pytest -q tests/security/test_verified_images.py` prüft echte Linux-Seals, ROMFS-Builder, unabhängigen Parser, vollständige Baumgleichheit, Imageaustausch, Review, Migration und Pinning. Keine Mounts oder echten Build-Befehle. Der Drei-UID-Test `test_real_three_uid_sync_end_to_end[verified-images]` gehört ausschließlich in die isolierte Referenz-Harness/VM mit Privilege Drop; auf dem Gaming-Server als normaler Benutzer testen. Die drei Live-Sandbox-Tests bleiben deaktiviert.
+
+## v0.11.5
+
+`tests/security/test_mount_inspection.py` und `test_vm_mount_probe.py`: 122 Standardfälle. Echte Kernel-FD-/Seal-/Dateibaum-Prüfungen sowie ausdrücklich simulierte Loop-, Mount- und privilegierte Cleanup-Pfade. Standardlauf unter Nicht-Root: 1124 passed, 13 skipped. Zehn UID-Harness-Regressionen separat in der isolierten Referenzumgebung bestanden. Der neue privilegierte VM-Harness wird in keinem Test ausgeführt. Kein sudo auf monix oder tron.

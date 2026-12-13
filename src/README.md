@@ -26,3 +26,5 @@ v0.11.3: `integration/fence_sync.py` enthält den Offline-FenceCoordinator und W
 ### v0.11.4: Offline-Dateisystem-Images
 
 `infrastructure/linux/romfs_image.py` erzeugt und versiegelt ROMFS-Format-Bytes, `romfs_verify.py` verifiziert unabhängig die vollständige kanonische Verzeichnisstruktur und alle Dateiinhalte. `integration/image_contract.py` bindet drei Image-Nachweise an die PhysicalReview. `WorkerFenceService.register_project(..., require_images=True)` registriert ein neues Imagepflicht-Projekt; `stage_physical(..., images=...)` bindet den Nachweis, `pin_approved_images(...)` prüft die aktuelle unabhängige Freigabe und hält read-only FDs. Keine neuen RPC-Ausführungsrouten; kein Mount oder produktiver Job. Agent-Schema v6 unverändert, Worker-Schema v4.
+
+- v0.11.5: `infrastructure/linux/mount_inspection.py` liest Kernel-FD-, Namespace-, Block- und Baum-Nachweise; `integration/mount_provisioner.py` bindet diese an die exakte aktuelle unabhängige Image-Freigabe. Kein Mount-Syscall oder Job-Start im Softwarekern.

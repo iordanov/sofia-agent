@@ -88,3 +88,7 @@ across process boundaries and deployment remain separate acceptance work.
 ## Ergänzung v0.10.0
 
 [Offline-Integrationsvertrag und statische systemd-Entwürfe](systemd/README.md). Der neue Health-Worker besitzt ausschließlich eine lokale Status-IPC. Die experimentelle Sandbox von v0.6.0 bleibt vollständig getrennt und nicht produktiv verdrahtet. Die ursprüngliche Provisionierungs- und Live-Isolationsabnahme bleibt offen.
+
+## v0.11.5 – Mount-Abnahme
+
+`PYTHONPATH=src python deployment/gentoo/offline_mount_probe.py` ist die sichere Nicht-Root-Diagnose ohne Mounts. Der getrennte `vm_mount_probe.py` ist ausschließlich für eine später separat genehmigte Wegwerf-VM gedacht, standardmäßig gesperrt und nicht live getestet. Nicht auf dem Gentoo-Host ausführen. Siehe [VM-Abnahmeplan](VM-ABNAHME-v0.11.5.md).

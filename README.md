@@ -2,7 +2,7 @@
 
 Gentoo Remote Development and Administration System
 
-## Stand v0.11.4-draft (Verifizierte unveränderliche Images)
+## Stand v0.11.5-draft (Sicherer Mount-Provisioner)
 
 KI-gestützte, kontrollierte Softwareentwicklung und Systemanalyse unter Linux. Der Agent soll mit einem separaten, unprivilegierten Benutzerkonto arbeiten. Ausführung erfolgt nur innerhalb autorisierter Grenzen und einer technisch erzwungenen Isolation.
 
@@ -102,3 +102,7 @@ v0.11.3 ist ausschließlich als Entwicklungsbaseline freigegeben. Der Offline-RO
 - [Editierbare Dokumentation](docs/validation/v0.11.4/Verifizierte-Images.md)
 - [Testbericht](docs/validation/v0.11.4/Testbericht.txt)
 - [VM-Abnahmeplan](deployment/gentoo/VM-ABNAHME-v0.11.4.md)
+
+### v0.11.5-draft
+
+Die v0.11.4-Baseline ist freigegeben, nicht für produktive API-/Worker-Ausführung. Der neue lokale Mount-Inspektionsvertrag bindet die drei Image-Rollen an eine kanonische Review, prüft aktuelle unabhängige Freigabe und Fence vor und nach der Inspektion, validiert Mount-Namespace, FD-/Block-/Backing-Inode-Identität, VFS-Flags und vollständige sichtbare Bäume. Er konfiguriert keine Geräte und mountet nicht. Ein strikt getrennter, standardmäßig gesperrter synthetischer VM-Harness implementiert Namespace-/Loop-/Mount- und Cleanup-Operationen für eine spätere separate Abnahme. Sein privilegierter Pfad wurde nicht ausgeführt. Kein neuer CLI-/RPC-/systemd-Ausführungspfad und keine Schemaänderung. [VM-Abnahmeplan](deployment/gentoo/VM-ABNAHME-v0.11.5.md).

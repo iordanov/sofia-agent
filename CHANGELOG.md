@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.11.5-draft – 2026-12-13
+
+- v0.11.4 als Entwicklungsbaseline freigegeben; produktive Ausführung gesperrt.
+- Kanonischer Mount-Plan aus Image-Review, feste VM-Ziele, read-only FD-Pinning, aktuelle Freigabeprüfung vor und nach Inspektion.
+- Read-only Kernel-Inspektion von Namespace, mountinfo, fdinfo, Loop-Status, Blockbytes, VFS-Flags und vollständigem sichtbarem Baum.
+- Getrennter synthetischer Wegwerf-VM-Harness mit expliziter Sperre, privatem Namespace, atomarem Loop-Setup, read-only/noexec-Mount und umgekehrtem Cleanup; privilegierter Pfad noch nicht ausgeführt.
+- 1124 Standardtests, 13 Skips; 10 zusätzliche UID-Regressionsfälle separat bestanden. 122 neue Standardtests; produktive Abnahme bleibt NO-GO.
+
 ## v0.11.4-draft – 2026-12-13
 
 - v0.11.3 als Entwicklungsbaseline freigegeben; produktive API-/Worker-Ausführung gesperrt.
