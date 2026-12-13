@@ -1,0 +1,25 @@
+SA-VAL-0118 / Sofia Agent v0.11.8-draft / 2026-12-13
+Baseline: 3ed1aa26ec543131792aa131e422b9a4816da0f8 (v0.11.7, develop)
+20/20 previously fetched GitHub blob IDs match reconstructed archive; current develop SHA identical.
+18 previous release PDF SHA256 checks: all OK.
+User-reported Gentoo v0.11.7 acceptance: 1276 passed, 16 skipped; local EDDSA verification successful.
+
+Reference: Linux 6.18.64 x86_64; Python 3.13.5; SQLite 3.46.1; pytest 9.0.2; coverage 7.13.3.
+Nonroot (nobody) targeted: 142 passed, 2 skipped in 4.09s.
+Nonroot final coverage run: 1418 passed, 18 skipped in 26.41s.
+Total statement+branch coverage: 90%; 6743 statements, 528 missed; 2120 branches, 297 partial.
+vm_acceptance.py: 92%; vm_controller.py: 91%; vm_initramfs.py: 91%.
+Coverage excludes deployment scripts and separately executed root-specific tests.
+
+Separate previous UID/root harness: 13 passed (root rejection x2, CLI, RPC negatives, worker, job channel, replay, restart, legacy three-UID sync, verified-images four-UID handoff, FD handoff, prior root/nonroot provisioner, prior root journal/lock).
+Image harness printed 1 passed in 17.72s before combined command timeout; no failing test output.
+New root/nonroot guest IPC: 2 passed in 2.96s (normal with simulated mount callback, disconnect before release with real socket and no mount callback).
+15 separate harness cases total; 1433 distinct passed = 1418 standard + 15 separate. 144 new = 142 standard + 2 separate.
+Remaining standard skips: 15 UID/root harness cases plus 3 opt-in live-sandbox cases. Actual VM mount/loop acceptance separately not run.
+
+Real tests: sealed memfd boot bytes; descriptor integrity and installed root-owned reference executable hash; inert direct subprocess pidfd timeout/kill, output overflow, EOF while running; true distinct root/nonroot guest IPC and root journal in temporary directories. The QEMU process adapter was exercised only through a mock Popen. Guest-launcher spawn/readiness and mount/crash hooks were mocked. No QEMU process was launched. No mount, loop configuration, VM boot, productive API or worker command.
+
+Offline probe: 88 source files; deterministic newc overlay SHA256 06d41500330f3a4c4f468d923bd0082441c85f1c1a606d49ad754380722d7ecb; source_overlay_verified=true; boot_fd_binding_verified=true; boot_assets_real=false; qemu_present=false; vm_started=false; mount_performed=false; live_enabled=false; execution_enabled=false.
+Python compileall OK. systemd-analyze verify of existing two unit definitions exit 0. No installation.
+
+Known limits: no QEMU or /dev/loop-control in reference, no bootable runtime assets. Host QEMU binary verifier is not full loader/library/firmware attestation. External watchdog covers one trusted direct child, not controller crash or descendant containment. Whole-VM destruction confirmation is simulated; guest evidence not independent. Same-UID/root journal manipulation and full rollback are out of scope. Both live gates hard-disabled; separate approval, runtime build, independent host watchdog and real C01-C10 still needed.

@@ -100,3 +100,7 @@ Neue Offline-FD-/Watchdog-Tests als normaler Benutzer ausführen. Die privilegie
 ### v0.11.7
 
 Der neue `offline_provisioner_probe.py` prüft ausschließlich synthetische Image-FDs als Nicht-Root. Der privilegierte `vm_provisioner_probe.py` ist nur eine separat zu genehmigende Wegwerf-VM-Referenz und noch nicht live ausgeführt. Er erfordert zwei ausdrückliche VM-Opt-ins, externen Launcher, verbundenen Unix-Socket, root-eigenes Ticket und eine externe Überwachung. Nicht auf tron/monix starten; keine Host-Mounts. Siehe `VM-ABNAHME-v0.11.7.md`.
+
+## v0.11.8 – VM acceptance preparation only
+
+Read-only/offline: `PYTHONPATH=src python deployment/gentoo/offline_vm_acceptance_probe.py`. Builds and verifies a deterministic source overlay, checks pinned inert boot bytes and the QEMU launch profile. Both live gates are hard-disabled. The guest launcher is not a host tool. No QEMU start or mounts on tron/monix; use the [acceptance plan](VM-ABNAHME-v0.11.8.md) and [runtime requirements](VM-RUNTIME-v0.11.8.md) before separately authorized isolated VM tests.

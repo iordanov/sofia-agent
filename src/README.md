@@ -36,3 +36,7 @@ v0.11.3: `integration/fence_sync.py` enthält den Offline-FenceCoordinator und W
 ### v0.11.7
 
 `integration/vm_provisioning.py`: ausschließlich synthetischer Root/Nicht-Root-FD-Vertrag, unabhängige Fixture-Regeneration, Ticket und Cleanup-Receipt, reine externe Dispositionsfunktion. `integration/vm_provisioning_journal.py`: privater Root-Gast-Lock, Ticketdatei und einmaliges fsync-Journal, keine Wiederaufnahme. Privilegierte Systemaufrufe bleiben ausschließlich in `deployment/gentoo/vm_provisioner_probe.py` und dem bereits getrennten `vm_mount_probe.py`. Keine neue normale RPC-, CLI- oder systemd-Route; Agent-Schema v6 und Worker-Schema v4 unverändert.
+
+### v0.11.8
+
+`integration/vm_acceptance.py`: kanonischer VM-Vertrag, versiegelte Boot-FDs, fester QEMU-Startadapter (hart gesperrt), Gast-Evidenzprüfung und externer pidfd-Kindprozess-Watchdog. `vm_initramfs.py`: deterministischer newc-Quellcode-Overlay, unabhängiger Parser mit kanonischer Rekonstruktion. `vm_controller.py`: ausschließlich simulierte One-Shot-Orchestrierung mit exklusivem Host-Journal, separatem seriellen Capture und lesender Recovery. Kein produktiver Composition Root oder neues DB-Schema.

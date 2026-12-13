@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.11.8-draft – 2026-12-13
+
+- v0.11.7 als Entwicklungsbaseline genehmigt; 20 GitHub-Blobs und 18 bisherige PDF-Prüfsummen bestätigt.
+- Kanonischer externer VM-Vertrag, deterministischer newc-Overlay mit separatem Parser, versiegelte Kernel-/Initrd-FDs, festes QEMU-TCG-Profil und hart gesperrter Prozessadapter.
+- Gast-Launcher mit echten getrennten Root-/Nicht-Root-IPC-Prüfungen, vier festgelegte synthetische Szenarien und vorbereitete Crash-Hooks; Live-Gaststart hart gesperrt.
+- Host-seitiger pidfd-Watchdog mit begrenzter Ausgabe; externe Disposition und exklusives fsync-Journal einschließlich separater serieller Evidenz, ausschließlich simulierte Controller-Integration. Kein automatischer Retry.
+- 1418 Standardtests, 18 Skips; 15 UID-/Root-Harness-Fälle separat bestanden (144 neue unterschiedliche Fälle). Kein QEMU-/VM-Start, keine Host-Mounts oder produktive Ausführung.
+
 ## v0.11.7-draft – 2026-12-13
 
 - v0.11.6 als Entwicklungsbaseline genehmigt; 19 GitHub-Blobs und 17 bisherige PDF-Prüfsummen identisch bzw. gültig.

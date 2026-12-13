@@ -2,7 +2,7 @@
 
 Gentoo Remote Development and Administration System
 
-## Stand v0.11.7-draft (Privilegierte Provisioner-Integration)
+## Stand v0.11.8-draft (Vorbereitung isolierter VM-Sicherheitsabnahme)
 
 KI-gestützte, kontrollierte Softwareentwicklung und Systemanalyse unter Linux. Der Agent soll mit einem separaten, unprivilegierten Benutzerkonto arbeiten. Ausführung erfolgt nur innerhalb autorisierter Grenzen und einer technisch erzwungenen Isolation.
 
@@ -120,3 +120,16 @@ v0.11.6 ist ausschließlich als Entwicklungsbaseline freigegeben. Ein separat ge
 - [Testbericht](docs/validation/v0.11.7/Testbericht.txt)
 - [VM-Abnahmeplan](deployment/gentoo/VM-ABNAHME-v0.11.7.md)
 - [Roadmap bis v1.0.0](docs/validation/v0.11.7/Roadmap-v1.0.0.md)
+
+## v0.11.8 – isolierte VM-Abnahme vorbereitet, nicht durchgeführt
+
+Die v0.11.7-Entwicklungsbaseline ist freigegeben. Der neue externe VM-Vertrag bindet ein frisches synthetisches Ticket, vier feste Szenarien, Boot-Asset-Digests und das QEMU-Profil. Der deterministische newc-Quellcode-Overlay wird unabhängig geparst und geprüft; die vollständige bootfähige Basis (Kernel, Python-Runtime und /init) muss separat bereitgestellt und abgenommen werden. Kernel/Initrd werden in versiegelten Read-only-FDs gepinnt. QEMU-Startadapter und Gast-Launcher sind im Code hart deaktiviert. Der externe pidfd-Watchdog wurde nur mit inerten Kindprozessen geprüft; ein unabhängiger Host-Dienst/Cgroup und tatsächlicher VM-Vernichtungsnachweis bleiben offen. Persistente Controller-Journale und serielle Evidenz sind ausschließlich simuliert und keine Ausführungsberechtigung.
+
+- [VM-Abnahme v0.11.8 (PDF)](docs/releases/v0.11.8/Isolierte-VM-Sicherheitsabnahme.pdf)
+- [Editierbare Dokumentation](docs/validation/v0.11.8/Isolierte-VM-Sicherheitsabnahme.md)
+- [Testbericht](docs/validation/v0.11.8/Testbericht.txt)
+- [VM-Abnahmeplan](deployment/gentoo/VM-ABNAHME-v0.11.8.md)
+- [Anforderungen an Boot-Runtime](deployment/gentoo/VM-RUNTIME-v0.11.8.md)
+- [Roadmap bis v1.0.0](docs/validation/v0.11.8/Roadmap-v1.0.0.md)
+
+Offline: `PYTHONPATH=src python deployment/gentoo/offline_vm_acceptance_probe.py`. Kein QEMU-Start, kein Host-Mount, keine produktive API/Worker-Ausführung.

@@ -1,1 +1,1 @@
-"""Sofia Agent: synthetic-only VM provisioner reference; live API and worker disabled."""
+"""Sofia Agent: external synthetic VM acceptance preparation; live execution disabled."""
