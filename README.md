@@ -2,11 +2,15 @@
 
 Gentoo Remote Development and Administration System
 
-## Stand v0.3.0-draft (Domain Model)
+## Stand v0.4.0-draft (Application Core)
 
 KI-gestützte, kontrollierte Softwareentwicklung und Systemanalyse unter Linux. Der Agent soll mit einem separaten, unprivilegierten Benutzerkonto arbeiten. Ausführung erfolgt nur innerhalb autorisierter Grenzen und einer technisch erzwungenen Isolation.
 
-Die Anforderungs- und Architekturphase sind als Entwurf dokumentiert. Das reine Domain Model ist implementiert und lokal mit 56 Unit-Tests geprüft. Formale Freigaben, Application Core, produktive Adapter, Serverinstallation und Systemtests stehen aus.
+Die Anforderungs- und Architekturphase sind als Entwurf dokumentiert. Das Domain Model v0.3.0 ist als Entwicklungsbaseline freigegeben. Der Application Core implementiert Use-Cases, Ports, Freigaben, Orchestrierung und Recovery mit rein simulierten Adaptern. Keine produktive Ausführung, kein echter Modellaufruf und keine Serverinstallation. v0.4.0 wartet auf Review und Freigabe.
+
+- [Application Core v0.4.0 (PDF)](docs/releases/v0.4.0/Application-Core.pdf)
+- [Editierbare Application-Dokumentation](docs/application/v0.4.0/Application-Core.md)
+- [Lokaler Testbericht](docs/application/v0.4.0/Testbericht.txt)
 
 - [Domain Model v0.3.0 (PDF)](docs/releases/v0.3.0/Domain-Modell.pdf)
 - [Editierbare Domain-Dokumentation](docs/domain/v0.3.0/Domain-Modell.md)

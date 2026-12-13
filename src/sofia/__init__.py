@@ -1,1 +1,1 @@
-"""Sofia Agent: controlled development, starting with a pure domain core."""
+"""Sofia Agent: pure domain and application core, no production runner yet."""

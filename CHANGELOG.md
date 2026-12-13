@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.4.0-draft – 2026-12-13
+
+- v0.3.0 als Entwicklungsbaseline übernommen (GitHub develop 9c4e203).
+- Application-Ports, Task-, Approval-, Planning-, Recovery-, Projekt- und Memory-Service, Dispatcher, Build-/Test-Fassade und Test-Composition-Root implementiert.
+- Transaktionale Fake-Adapter, Intent-/Audit-Bindung, Budgetreservierung und Recovery ohne Replay geprüft.
+- Ausschließlich simulierte Ausführung; produktive Security Engine, Linux-, Modell- und Persistenzadapter bleiben offen.
+
 ## v0.3.0-draft – 2026-12-13
 
 - Pure Domain Model: typisierte IDs, Value Objects, Plan-DAG, Action-Payloads, Task- und Action-Zustände, Policy, Approval, Intent/Recovery, Resultate und Budget.
