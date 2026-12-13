@@ -13,3 +13,5 @@
 `sofia.adapters.outbound.development`: kanonische Workspace-/Patch-Formate (`manifest`), SQLite-Workspace (`workspace`), offline ExecutionPort (`engine`). Schema-Migration 3 erweitert den bestehenden SQLite-Adapter. Keine produktive Komposition oder neue öffentlich erreichbare Schnittstelle.
 
 - v0.10.0: `sofia.integration` ist der lokale Offline-Composition-Root mit explizitem Unix-RPC und getrenntem Worker-Health-Protokoll; keine Live-Ausführung.
+
+- v0.11.0: `sofia.integration.replay.RpcReplayGuard` und Schema v5 für persistente Offline-RPC-Claims; striktere Protokollgrenzen. Kein produktiver Startpfad für API oder Worker.

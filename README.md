@@ -2,7 +2,7 @@
 
 Gentoo Remote Development and Administration System
 
-## Stand v0.10.0-draft (Systemintegration)
+## Stand v0.11.0-draft (Validierung und Sicherheitsabnahme)
 
 KI-gestützte, kontrollierte Softwareentwicklung und Systemanalyse unter Linux. Der Agent soll mit einem separaten, unprivilegierten Benutzerkonto arbeiten. Ausführung erfolgt nur innerhalb autorisierter Grenzen und einer technisch erzwungenen Isolation.
 
@@ -15,6 +15,12 @@ v0.7.0 wurde als Entwicklungsbaseline freigegeben, ausdrücklich ohne produktive
 v0.8.0 ist als Entwicklungsbaseline freigegeben, nicht für produktive API- oder Worker-Ausführung. v0.9.0 ergänzt einen ausschließlich virtuellen SQLite-Workspace (Schema v3), digestgebundene Datei-Replacements, Snapshots, projektbezogene Pins, Restore, Build-/Test-/Git-Vorschauen und unveränderliche Ergebnisprotokolle. Die tatsächlichen virtuellen Effekte und Beobachtungen werden atomar gespeichert. Build, Test und Git-Commit bleiben SKIP; kein Host-Schreibzugriff, kein Prozessstart, kein echter Git-Commit und keine produktive Komposition.
 
 v0.9.0 ist als Entwicklungsbaseline freigegeben, nicht für produktive API- oder Worker-Ausführung. v0.10.0 integriert eine lokale Offline-CLI, einen strikten SQLite-Composition-Root (Schema v4), UID-gebundene Unix-RPC, die persistente Konfigurationsbindung und die getrennte Worker-Health-IPC. Virtuelle Aktionen bleiben menschlich autorisiert, Build/Test/Git-Vorschauen bleiben SKIP. Kein Live-API-Backend, kein Worker-Job-Protokoll, keine Serverinstallation. systemd-Definitionen sind statische, standardmäßig nicht gestartete Entwürfe. Der produktive Betrieb ist nicht freigegeben.
+
+v0.10.0 ist als Entwicklungsbaseline freigegeben, ausdrücklich ohne produktive API- oder Worker-Ausführung. v0.11.0 ergänzt dauerhafte RPC-Änderungsansprüche (SQLite v5), strengere JSON- und Socket-Pfadvalidierung, Architektur- und CLI-/Health-Tests sowie eine vollständige Zuordnung der ursprünglichen 35 Anforderungen, 15 Use-Cases und 15 Sicherheitspositionen. Die Nachweise beziehen sich auf das Offline-System; reale Builds, Git, API und Sandbox-Abnahme bleiben offen. **Kein Go für einen produktiven v1.0.0-Release nach der ursprünglichen SRS.**
+
+- [Validierung und Sicherheitsabnahme v0.11.0 (PDF)](docs/releases/v0.11.0/Validierung-Sicherheitsabnahme.pdf)
+- [Editierbarer Abnahmebericht](docs/validation/v0.11.0/Validierung-Sicherheitsabnahme.md)
+- [Testbericht](docs/validation/v0.11.0/Testbericht.txt)
 
 - [Systemintegration v0.10.0 (PDF)](docs/releases/v0.10.0/Systemintegration.pdf)
 - [Editierbare Integrationsdokumentation](docs/integration/v0.10.0/Systemintegration.md)

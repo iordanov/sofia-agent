@@ -28,7 +28,7 @@ OFFLINE_KINDS = frozenset({ActionKind.READ_FILE, ActionKind.APPLY_PATCH, ActionK
 
 def absolute(value):
     p = Path(text(value, 4096))
-    if not p.is_absolute() or '..' in p.parts or str(p) != value or '\x00' in value:
+    if not p.is_absolute() or value.startswith('//') or p == Path('/') or '..' in p.parts or str(p) != value or '\x00' in value:
         raise ProtocolError('Absolute canonical path required')
     return p
 

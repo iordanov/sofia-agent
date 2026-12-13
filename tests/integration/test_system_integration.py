@@ -253,7 +253,7 @@ def test_legacy_state_migration_not_adopted(offline):
     path.chmod(0o600)
     u=SQLiteUnitOfWork(conf.state_dir)
     with u.transaction():
-        assert u._run('PRAGMA user_version',()).fetchone()==(4,)
+        assert u._run('PRAGMA user_version',()).fetchone()==(5,)
         assert u._run('SELECT count(*) FROM integration_binding',()).fetchone()==(0,)
     with service_lock(conf),pytest.raises(RevisionConflict): compose_offline(conf)
 
@@ -374,3 +374,28 @@ def test_viewer_cannot_mutate(offline,monkeypatch):
         assert dispatch(gateway,object(),request('workspace_head',project=P))['revision']==0
         with pytest.raises(AccessDenied): dispatch(gateway,object(),request('task_create',project=P,goal='denied'))
         with pytest.raises(AccessDenied): dispatch(gateway,object(),request('stage_patch',project=P,path='src/file',replacement='x'))
+
+
+def test_real_rpc_replay_across_restart(identities):
+    d,config,service,client,worker,gid=identities
+    assert _run(service,gid,'initialize','--config',config).returncode==0
+    path=d/'run/control.sock'; req=request('task_create',project=P,goal='Replay test')
+    program=('import sys,json; from sofia.integration.rpc import call; '
+             'print(json.dumps(call(sys.argv[1],int(sys.argv[2]),json.loads(sys.stdin.read()))))')
+    def same_request():
+        p=subprocess.run([sys.executable,'-c',program,str(path),str(service)],user=client,group=gid,
+                         extra_groups=[],env=_env(),cwd=ROOT,text=True,input=json.dumps(req),capture_output=True,timeout=10)
+        assert p.returncode==0,p.stderr
+        return json.loads(p.stdout)
+    process=_start(service,gid,'serve','--config',config)
+    try:
+        _ready(process,path);first=same_request();assert first['ok']
+        assert same_request()['error']=='REQUEST_REPLAY'
+    finally: _stop(process)
+    process=_start(service,gid,'serve','--config',config)
+    try:
+        _ready(process,path);assert same_request()['error']=='REQUEST_REPLAY'
+        result=_run(client,gid,'call','--socket',path,'--server-uid',service,
+            input=json.dumps({'operation':'task_get','args':{'project':P,'task':first['data']['task']}}))
+        assert result.returncode==0 and json.loads(result.stdout)['data']['task']==first['data']['task']
+    finally: _stop(process)

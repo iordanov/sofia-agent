@@ -8,6 +8,8 @@ from uuid import UUID
 
 MAX_FRAME = 128 * 1024
 TIMEOUT = 3.0
+MAX_DEPTH = 32
+MAX_NODES = 32768
 
 
 class ProtocolError(ValueError):
@@ -27,13 +29,44 @@ def _constant(value):
     raise ProtocolError('Nonfinite number')
 
 
+def _wire_integer(value):
+    # Independent of the interpreter's configurable integer digit limit.
+    if len(value) > 20:
+        raise ProtocolError('Integer out of range')
+    number = int(value)
+    if not -(2**63) <= number < 2**63:
+        raise ProtocolError('Integer out of range')
+    return number
+
+
+def _validate_tree(obj):
+    """Bound nested inputs and require Unicode scalar strings, including keys."""
+    pending = [(obj, 0)]
+    count = 0
+    while pending:
+        value, depth = pending.pop()
+        count += 1
+        if depth > MAX_DEPTH or count > MAX_NODES:
+            raise ProtocolError('JSON structure limit exceeded')
+        if type(value) is str:
+            value.encode('utf-8', errors='strict')
+        elif type(value) is dict:
+            for key, child in value.items():
+                key.encode('utf-8', errors='strict')
+                pending.append((child, depth + 1))
+        elif type(value) is list:
+            pending.extend((child, depth + 1) for child in value)
+
+
 def decode(raw):
     if type(raw) is not bytes or not 0 < len(raw) <= MAX_FRAME:
         raise ProtocolError('Invalid frame size')
     try:
-        obj = json.loads(raw.decode('utf-8'), object_pairs_hook=_pairs, parse_constant=_constant, parse_float=_constant)
+        obj = json.loads(raw.decode('utf-8'), object_pairs_hook=_pairs, parse_constant=_constant, parse_float=_constant,
+                         parse_int=_wire_integer)
         if type(obj) is not dict:
             raise ProtocolError('Object required')
+        _validate_tree(obj)
         return obj
     except (ValueError, UnicodeError, RecursionError, OverflowError):
         raise ProtocolError('Invalid JSON object') from None

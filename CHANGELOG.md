@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.11.0-draft – 2026-12-13
+
+- v0.10.0 als Entwicklungsbaseline freigegeben; produktive API-/Worker-Ausführung bleibt gesperrt.
+- SQLite-Migration v5: dauerhafte RPC-Nonce-Ansprüche pro authentifizierter UID vor zustandsveränderndem Dispatch; Replay und fehlende Speicherung verweigern. Keine Exactly-once-Garantie; kein automatisches Pruning.
+- JSON-Nesting-, Knotenzahl-, Unicode- und Integer-Grenzen; ausschließlich kanonische absolute Socket-/Konfigurationspfade; deaktivierte RPC-Routen vor Claim abweisen.
+- Architektur-, Protokoll-, CLI-, Health- und Replay-Tests einschließlich realem Neustart mit separaten UIDs.
+- 717 unprivilegierte Standardtests plus sechs getrennte UID-Harness-Fälle bestanden; drei Live-VM-Tests weiterhin offen. SRS-/ARCH-Abnahmematrix ergänzt; kein produktiver Release freigegeben.
+
 ## v0.10.0-draft – 2026-12-13
 
 - Strikter Offline-Composition-Root, Unix-Peer-Authentifizierung und explizite CLI/RPC-DTOs; keine dynamischen Routen.

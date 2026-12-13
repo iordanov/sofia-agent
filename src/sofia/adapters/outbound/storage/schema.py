@@ -33,6 +33,7 @@ MIGRATIONS = (
  "CREATE TABLE dev_reports(action TEXT PRIMARY KEY REFERENCES dispatch_claims(action), project TEXT NOT NULL REFERENCES projects(id), digest TEXT NOT NULL, body BLOB NOT NULL CHECK(length(body)<=1000000)) WITHOUT ROWID",
 ),
 ("CREATE TABLE integration_binding(id INTEGER PRIMARY KEY CHECK(id=1), digest TEXT NOT NULL CHECK(length(digest)=64))",),
+("""CREATE TABLE rpc_claims(uid INTEGER NOT NULL CHECK(uid BETWEEN 1 AND 2147483647), nonce TEXT NOT NULL CHECK(length(nonce)=32 AND nonce NOT GLOB '*[^0-9a-f]*'), PRIMARY KEY(uid,nonce)) WITHOUT ROWID""",),
 )
 
 def checksum(statements):

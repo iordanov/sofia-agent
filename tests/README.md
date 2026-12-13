@@ -16,3 +16,7 @@
 ## v0.10.0
 
 `python -m pytest -q` als normaler Nicht-Root-Benutzer mit Nicht-Root-GID: 650 passed, 8 skipped in der Referenzumgebung. Die 5 Root-Harness-Fälle und 3 Live-VM-Fälle werden übersprungen. Root-Harness ausschließlich in isolierter Entwicklungsumgebung: Die Tests starten separate Dienst- und Clientprozesse mit nichtprivilegierten numerischen UIDs, ohne Accounts zu verändern; keine Worker-Jobs oder Netzwerkzugriffe. Kein sudo auf dem produktiven Gameserver für die Tests. Die Live-VM-Suite bleibt unverändert deaktiviert.
+
+## v0.11.0 – Validierung
+
+Als normaler Nicht-Root-Benutzer mit Nicht-Root-GID: `python -m pytest -q` (Referenz: 717 passed, 9 skipped). Sechs UID-Harness-Fälle wurden getrennt in einer isolierten Entwicklungsumgebung durchgeführt; drei Live-Sandbox-Prüfungen bleiben offen. Kein sudo für die Tests am Gameserver. `tests/security/test_validation_hardening.py` prüft Replay, Migration, konkurrierende Claims, Fail-closed-Dispatch, Parser und Pfade. `tests/unit/test_validation_architecture.py` prüft statische Importgrenzen sowie CLI und Health (teils simulierte Identitäten). Der neue echte Neustart-Replay-Test liegt in `tests/integration/test_system_integration.py`.

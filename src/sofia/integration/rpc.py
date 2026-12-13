@@ -6,7 +6,8 @@ from sofia.domain import (ProjectId, TaskId, ActionId, ApprovalId, Action, Plan,
 from sofia.domain.errors import SofiaError, AccessDenied
 from sofia.application.security import Operation
 from sofia.infrastructure.linux.peer import peer_credentials, unix_listener
-from .config import OFFLINE_KINDS
+from .config import OFFLINE_KINDS, absolute
+from .replay import RpcReplayGuard
 from .protocol import (ProtocolError, fields, integer, text, ident, request, receive, send, reply,
                        check_reply, TIMEOUT)
 
@@ -125,7 +126,16 @@ def summarize(value):
     raise ProtocolError('Unsupported result')
 
 
-def handle(connection, gateway, allowed_uids):
+# Only pure status/projection operations are safe to repeat without a claim.
+_READ_ONLY = frozenset({Operation.TASK_GET, Operation.PROJECT_GET, Operation.WORKSPACE_HEAD,
+                        Operation.MEMORY_QUERY, Operation.REPORT})
+_MUTATING = frozenset({Operation.TASK_CREATE, Operation.BEGIN_PLAN, Operation.ACCEPT_PLAN,
+    Operation.START, Operation.PAUSE, Operation.CORRECT, Operation.STEP, Operation.VALIDATE,
+    Operation.RECOVER, Operation.RESUME, Operation.REPLAN, Operation.CANCEL,
+    Operation.MEMORY_APPEND, Operation.GRANT, Operation.REVOKE, Operation.STAGE_PATCH, Operation.PIN})
+
+
+def handle(connection, gateway, allowed_uids, replay=None):
     """Read only authenticated peers. Malformed frames close without a response."""
     try:
         cred = peer_credentials(connection)
@@ -133,6 +143,15 @@ def handle(connection, gateway, allowed_uids):
             return
         req = request(receive(connection))
         try:
+            operation = Operation(req['operation'])
+            if operation not in _READ_ONLY | _MUTATING:
+                raise AccessDenied('Operation disabled')
+            if operation in _MUTATING:
+                if type(replay) is not RpcReplayGuard:
+                    raise AccessDenied('Mutation requires persistent request claim')
+                # Commit before the use case: lost replies do not permit retry with
+                # the same nonce, even if the use case failed or never began.
+                replay.claim(cred.uid, req['nonce'])
             data = dispatch(gateway,connection,req)
             result = reply(req,data)
         except SofiaError as e:
@@ -152,16 +171,19 @@ def serve(config):
     from .composition import compose_offline, service_lock
     with service_lock(config):
         gateway = compose_offline(config)
+        from sofia.adapters.outbound.storage import SQLiteUnitOfWork
+        replay = RpcReplayGuard(SQLiteUnitOfWork(config.state_dir))
         with unix_listener(config.socket,config.socket_group) as listener:
             while True:
                 connection,_ = listener.accept()
                 with connection:
-                    handle(connection,gateway,{uid for uid,_ in config.peers})
+                    handle(connection,gateway,{uid for uid,_ in config.peers},replay)
 
 
 def call(path, server_uid, req):
     """Pin the server UID before sending any bytes; no auto-retry on disconnect."""
     request(req)
+    path = absolute(str(path))
     integer(server_uid,1,2**31-1)
     if server_uid == 0:
         raise ProtocolError('Nonroot server required')
