@@ -2,7 +2,7 @@
 
 Gentoo Remote Development and Administration System
 
-## Stand v0.11.8-draft (Vorbereitung isolierter VM-Sicherheitsabnahme)
+## Stand v0.11.8-r1-draft (Boot-Runtime und unabhängiger VM-Watchdog)
 
 KI-gestützte, kontrollierte Softwareentwicklung und Systemanalyse unter Linux. Der Agent soll mit einem separaten, unprivilegierten Benutzerkonto arbeiten. Ausführung erfolgt nur innerhalb autorisierter Grenzen und einer technisch erzwungenen Isolation.
 
@@ -133,3 +133,15 @@ Die v0.11.7-Entwicklungsbaseline ist freigegeben. Der neue externe VM-Vertrag bi
 - [Roadmap bis v1.0.0](docs/validation/v0.11.8/Roadmap-v1.0.0.md)
 
 Offline: `PYTHONPATH=src python deployment/gentoo/offline_vm_acceptance_probe.py`. Kein QEMU-Start, kein Host-Mount, keine produktive API/Worker-Ausführung.
+
+## v0.11.8-r1 – Runtime und unabhängiger VM-Watchdog
+
+Die bestätigte Offline-Baseline v0.11.8 wird um ein Gastkernel-Konfigurationsfragment, kanonischen newc-Basisbuilder mit inertem init, FD-basierte Manifestprüfung, lesende Host-Diagnose und cgroup-v2-Watchdog-Plan mit unabhängigem Vorab-/Binding-Journal ergänzt. Keine realen Boot-Assets, kein ausführbares systemd-Unit, kein VM-Start oder Host-Mount. Beide Live-Gates bleiben gesperrt.
+
+- [Runtime und unabhängiger Watchdog (PDF)](docs/releases/v0.11.8-r1/Boot-Runtime-VM-Watchdog.pdf)
+- [Kernel- und Initramfs-Plan](deployment/gentoo/VM-RUNTIME-v0.11.8-r1.md)
+- [Watchdog-Vertrag](deployment/gentoo/VM-WATCHDOG-v0.11.8-r1.md)
+- [Testbericht](docs/validation/v0.11.8-r1/Testbericht.txt)
+- [Roadmap](docs/validation/v0.11.8-r1/Roadmap-v1.0.0.md)
+
+Lesend: `PYTHONPATH=src python deployment/gentoo/offline_vm_runtime_probe.py`. Keine Freigabe für Live-Tests.

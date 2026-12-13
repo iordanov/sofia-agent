@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.11.8-r1-draft – 2026-12-13
+
+- v0.11.8 als Offline-Entwicklungsbaseline genehmigt; keine Live-Freigabe.
+- Striktes Gastkernel-Profil, deterministischer newc-Basisbuilder und unabhängiger Parser, ausschließlich inertem init und expliziter FD-geprüfter Staging-Inventarliste.
+- Lesende Host-Runtime-Diagnose, cgroup-v2-Identität und Snapshotprüfung, systemd-Plan für exklusiven Parent-Slice und unabhängige Watchdog-Entscheidung. Exklusiver fsync-Vorabclaim, Binding-Journal mit unabhängigem Digest und rein historischer Recovery.
+- 1624 Standardtests bestanden, 18 Skips; 15 separate UID-/Root-Harness-Fälle erneut bestanden. 206 neue Standardtests, 90 % kombinierte Gesamtcoverage. Kein QEMU-Start, kein cgroup-Schreibzugriff, kein Mount, keine neuen produktiven Routen. Vollständige Runtime und tatsächliche H01–H08/C01–C10-Gates bleiben offen.
+
 ## v0.11.8-draft – 2026-12-13
 
 - v0.11.7 als Entwicklungsbaseline genehmigt; 20 GitHub-Blobs und 18 bisherige PDF-Prüfsummen bestätigt.

@@ -1,1 +1,1 @@
-"""Sofia Agent: external synthetic VM acceptance preparation; live execution disabled."""
+"""Sofia Agent: offline guest runtime and independent VM watchdog preparation; live execution disabled."""

@@ -49,3 +49,9 @@ v0.11.3: `tests/integration/test_fence_coordinator.py` und `tests/security/test_
 ## v0.11.8
 
 `tests/security/test_vm_acceptance.py`: Referenz 142 passed, 2 skipped als Nicht-Root. Zwei separate reale Root/Nicht-Root-Gast-IPC-Fälle mit simuliertem Mount-Callback bzw. Disconnect; keine Host-Mounts, kein QEMU-Start. Reale pidfd-Tests ausschließlich mit inerten Kindprozessen. Vollständiger Lauf: 1418 passed, 18 skipped (15 UID-/Root-Harness, 3 Live-Sandbox-Tests); bei fehlendem geeigneten root-eigenen ausführbaren Referenzprogramm oder Kernel-Primitiven sind weitere Skips möglich und zu prüfen. Niemals sudo auf tron/monix für diese Tests.
+
+### v0.11.8-r1
+
+`tests/security/test_vm_runtime.py` enthält Kernel-Profil-, Base-Archiv-, Staging-, read-only cgroup-, Watchdog- und Journaltests. Die Standardregression ist ohne sudo auszuführen. Keine neuen privilegierten Live-Tests; die bisherigen 15 UID-/Root-Harness-Fälle bleiben separate Referenzprüfungen, die drei Live-Sandbox-Tests bleiben deaktiviert.
+
+Referenz r1: 206 neue Standardtests, 1624 passed / 18 skipped; alle 15 bisherigen UID-/Root-Harness-Fälle separat erneut bestanden. Gesamtcoverage 90 %.

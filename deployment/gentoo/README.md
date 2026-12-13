@@ -104,3 +104,7 @@ Der neue `offline_provisioner_probe.py` prüft ausschließlich synthetische Imag
 ## v0.11.8 – VM acceptance preparation only
 
 Read-only/offline: `PYTHONPATH=src python deployment/gentoo/offline_vm_acceptance_probe.py`. Builds and verifies a deterministic source overlay, checks pinned inert boot bytes and the QEMU launch profile. Both live gates are hard-disabled. The guest launcher is not a host tool. No QEMU start or mounts on tron/monix; use the [acceptance plan](VM-ABNAHME-v0.11.8.md) and [runtime requirements](VM-RUNTIME-v0.11.8.md) before separately authorized isolated VM tests.
+
+## v0.11.8-r1 – Boot-Runtime und unabhängige Überwachung
+
+Lesend: `PYTHONPATH=src python deployment/gentoo/offline_vm_runtime_probe.py`; optional `--kernel-config` für die abschließende Gastkernel-Config. Siehe [Runtime-Plan](VM-RUNTIME-v0.11.8-r1.md), [Watchdog-Vertrag](VM-WATCHDOG-v0.11.8-r1.md) und `sofia-vm-kernel.config`. Kein Kernel-Build, keine Installation, kein ausführbares Unit, kein VM-Start und kein Host-Mount freigegeben.

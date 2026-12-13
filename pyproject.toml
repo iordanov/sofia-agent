@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sofia-agent"
-version = "0.11.8.dev0"
-description = "External synthetic VM acceptance preparation; live execution disabled"
+version = "0.11.8.dev1"
+description = "Offline guest runtime and independent VM watchdog preparation; live execution disabled"
 requires-python = ">=3.11"
 dependencies = []
 

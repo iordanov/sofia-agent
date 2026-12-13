@@ -40,3 +40,7 @@ v0.11.3: `integration/fence_sync.py` enthält den Offline-FenceCoordinator und W
 ### v0.11.8
 
 `integration/vm_acceptance.py`: kanonischer VM-Vertrag, versiegelte Boot-FDs, fester QEMU-Startadapter (hart gesperrt), Gast-Evidenzprüfung und externer pidfd-Kindprozess-Watchdog. `vm_initramfs.py`: deterministischer newc-Quellcode-Overlay, unabhängiger Parser mit kanonischer Rekonstruktion. `vm_controller.py`: ausschließlich simulierte One-Shot-Orchestrierung mit exklusivem Host-Journal, separatem seriellen Capture und lesender Recovery. Kein produktiver Composition Root oder neues DB-Schema.
+
+### v0.11.8-r1
+
+`integration/vm_runtime.py` prüft das Gastkernel-Profil, normalisiert einen explizit inventarisierten Basis-newc-Archivbestand und verifiziert kanonische Bytes und Staging-FDs. `integration/vm_cgroup.py` stellt lesende cgroup-v2-Beobachtung, festen Manager-/Slice-Plan, Watchdog-Entscheidungsfunktion und exklusives fsync-Claim-/Binding-Journal bereit. Keine Verbindung zu einem live systemd-Manager, kein Start, keine Schemaänderung.
