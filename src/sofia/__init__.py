@@ -1,1 +1,1 @@
-"""Sofia Agent: offline validation baseline; live API and worker disabled."""
+"""Sofia Agent: offline worker admission prototype; live API and worker disabled."""

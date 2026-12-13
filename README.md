@@ -2,7 +2,7 @@
 
 Gentoo Remote Development and Administration System
 
-## Stand v0.11.0-draft (Validierung und Sicherheitsabnahme)
+## Stand v0.11.1-draft (Worker-Zulassung und Fencing)
 
 KI-gestützte, kontrollierte Softwareentwicklung und Systemanalyse unter Linux. Der Agent soll mit einem separaten, unprivilegierten Benutzerkonto arbeiten. Ausführung erfolgt nur innerhalb autorisierter Grenzen und einer technisch erzwungenen Isolation.
 
@@ -17,6 +17,13 @@ v0.8.0 ist als Entwicklungsbaseline freigegeben, nicht für produktive API- oder
 v0.9.0 ist als Entwicklungsbaseline freigegeben, nicht für produktive API- oder Worker-Ausführung. v0.10.0 integriert eine lokale Offline-CLI, einen strikten SQLite-Composition-Root (Schema v4), UID-gebundene Unix-RPC, die persistente Konfigurationsbindung und die getrennte Worker-Health-IPC. Virtuelle Aktionen bleiben menschlich autorisiert, Build/Test/Git-Vorschauen bleiben SKIP. Kein Live-API-Backend, kein Worker-Job-Protokoll, keine Serverinstallation. systemd-Definitionen sind statische, standardmäßig nicht gestartete Entwürfe. Der produktive Betrieb ist nicht freigegeben.
 
 v0.10.0 ist als Entwicklungsbaseline freigegeben, ausdrücklich ohne produktive API- oder Worker-Ausführung. v0.11.0 ergänzt dauerhafte RPC-Änderungsansprüche (SQLite v5), strengere JSON- und Socket-Pfadvalidierung, Architektur- und CLI-/Health-Tests sowie eine vollständige Zuordnung der ursprünglichen 35 Anforderungen, 15 Use-Cases und 15 Sicherheitspositionen. Die Nachweise beziehen sich auf das Offline-System; reale Builds, Git, API und Sandbox-Abnahme bleiben offen. **Kein Go für einen produktiven v1.0.0-Release nach der ursprünglichen SRS.**
+
+v0.11.0 ist als Entwicklungsbaseline freigegeben, ausdrücklich ohne produktive API- oder Worker-Ausführung. v0.11.1 ergänzt ein separat testbares Job-Zulassungsprotokoll mit SO_PEERCRED, vollständigem kanonischem Job-Digest, unabhängiger lokaler Gesamtfreigabe und persistenter Worker-Fencing-Datenbank. Eine Zulassung ist keine Ausführung, kein Build-Erfolg und kein Live-Isolationsnachweis. Der produktive Composition Root, die Health-IPC und das Hauptschema v5 bleiben unverändert. Kein automatischer Job-Dispatch; kein produktiver Release.
+
+- [Worker-Zulassung und Fencing v0.11.1 (PDF)](docs/releases/v0.11.1/Worker-Zulassung-Fencing.pdf)
+- [Editierbare Dokumentation](docs/validation/v0.11.1/Worker-Zulassung-Fencing.md)
+- [Testbericht](docs/validation/v0.11.1/Testbericht.txt)
+- [Abnahmeplan für isolierte Test-VM](deployment/gentoo/VM-ABNAHME-v0.11.1.md)
 
 - [Validierung und Sicherheitsabnahme v0.11.0 (PDF)](docs/releases/v0.11.0/Validierung-Sicherheitsabnahme.pdf)
 - [Editierbarer Abnahmebericht](docs/validation/v0.11.0/Validierung-Sicherheitsabnahme.md)

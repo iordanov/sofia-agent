@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.11.1-draft – 2026-12-13
+
+- Separater JobBinding-Vertrag: Aktionsprofil, Intent, konsumierte fachliche Freigabe, Snapshot und Revision, Toolchain- und Sandbox-Deskriptoren, Ressourcen, Epoch und Fence.
+- Eigenständige Worker-SQLite-Datenbank (Schema 1), vertrauenswürdige lokale Gesamtfreigabe, monotone Fences, dauerhaft einmalige Grants/Claims und historische Zulassungsnachweise.
+- Authentifizierte separate Unix-IPC für Offline-Zulassung, Inspektion und reine Fence-Widerrufe; keine Provisionierung über RPC, kein Job-Start.
+- 784 Standardtests bestanden, 8 ergänzende UID-Harness-Fälle bestanden, 3 Live-Sandbox-Tests nicht ausgeführt. Keine produktive Ausführung oder Dienstinstallation.
+
 ## v0.11.0-draft – 2026-12-13
 
 - v0.10.0 als Entwicklungsbaseline freigegeben; produktive API-/Worker-Ausführung bleibt gesperrt.

@@ -392,3 +392,33 @@ def test_controlled_correction_requires_fresh_action(e):
     with pytest.raises(AccessDenied): e.w.pin(S,a)
     t=e.run(b); assert t.results[0].outcome is Outcome.PASS
     assert e.app.development.validate(S,t.id).state is TaskState.VALIDATING
+
+
+def test_pending_job_full_binding(e):
+    from sofia.integration.job_contract import bind_pending_job, toolchain_manifest, verify_inputs
+    a=e.make(ActionKind.BUILD,ProfilePayload(BUILD.profile,BUILD.digest));e.w.pin(S,a)
+    assert e.app.development.step(S,a.task_id).state is TaskState.WAITING_APPROVAL
+    approval=e.app.approvals.grant(S,a.task_id,a.id)
+    tc=toolchain_manifest(BUILD.argv,Digest.of(b'rootfs descriptor'),Digest.of(b'executable descriptor'))
+    captured=[]
+    original=e.app.development.runner
+    class CaptureOnly:
+        def start(self,spec):
+            job,raw,sandbox=bind_pending_job(e.w,spec,str(UUID(int=999)),tc)
+            verify_inputs(job,raw,tc,sandbox)
+            captured.append((job,spec))
+            return ExecutionResult(a.id,Outcome.SKIP,Digest.of(b'admission preparation only'))
+    from sofia.domain import ExecutionResult
+    e.app.development.runner=CaptureOnly()
+    try:
+        t=e.app.development.step(S,a.task_id,approval.id)
+        assert t.results[0].outcome is Outcome.SKIP and len(captured)==1
+        j,spec=captured[0];o=j.data
+        assert o['action_digest']==a.digest.value and o['approval']==str(approval.id)
+        assert o['snapshot']==e.base.value and o['revision']==0 and o['authorization']==spec.evidence.value
+        with e.u.transaction():
+            assert e.u.approvals.get(approval.id).consumed_at is not None
+            assert e.u._run('SELECT token FROM project_fences WHERE project=?',(str(P.id),)).fetchone()==(o['fence'],)
+        # Committed intent is gone and guard not held; no replay preparation.
+        with pytest.raises(Exception):bind_pending_job(e.w,spec,str(UUID(int=999)),tc)
+    finally:e.app.development.runner=original

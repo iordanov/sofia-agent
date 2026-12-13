@@ -20,3 +20,7 @@
 ## v0.11.0 – Validierung
 
 Als normaler Nicht-Root-Benutzer mit Nicht-Root-GID: `python -m pytest -q` (Referenz: 717 passed, 9 skipped). Sechs UID-Harness-Fälle wurden getrennt in einer isolierten Entwicklungsumgebung durchgeführt; drei Live-Sandbox-Prüfungen bleiben offen. Kein sudo für die Tests am Gameserver. `tests/security/test_validation_hardening.py` prüft Replay, Migration, konkurrierende Claims, Fail-closed-Dispatch, Parser und Pfade. `tests/unit/test_validation_architecture.py` prüft statische Importgrenzen sowie CLI und Health (teils simulierte Identitäten). Der neue echte Neustart-Replay-Test liegt in `tests/integration/test_system_integration.py`.
+
+## v0.11.1
+
+`tests/integration/test_worker_jobs.py` prüft kanonische Job-Bindung, Eingabemanifeste, separate SQLite-Grants/Claims, Fence-Widerruf, Ablauf, Replay, Rollback, Konkurrenz, Empfangsprotokoll und Receipt-Validierung. `test_pending_job_full_binding` prüft den realen SQLite-Agenten-Intent. Normaler Lauf: 784 passed, 11 skipped (Linux mit geeigneten Kernelfunktionen). Acht ergänzende UID-Harness-Fälle nur in isolierter Testumgebung; nicht mit sudo auf dem Gameserver. Drei opt-in Live-Sandbox-Tests bleiben offen.
