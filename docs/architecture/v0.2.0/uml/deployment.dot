@@ -1,0 +1,4 @@
+digraph G { graph [bgcolor="white", pad="0.16", ranksep="0.40", nodesep="0.25"]; node [shape=box, style="rounded,filled", fillcolor="#edf3f7", color="#607d8b", fontname="DejaVu Sans", fontsize=10]; edge [color="#526879", fontname="DejaVu Sans", fontsize=9]; rankdir=TB; user [label="Ogi: lokales Terminal / SSH"]; api [label="Externer Modellanbieter",fillcolor="#f8e9d0"]; subgraph cluster_host {label="Gentoo Host"; color="#90a4ae"; daemon [label="Agentdienst: sofia
+Policy, Orchestrator, API Broker"]; state [label="Geschützter State / Audit / Secrets"]; subgraph cluster_worker {label="Isolierte Ausführungsdomäne"; color="#d2a35a"; runner [label="Worker: getrennte Identität
+Namespaces + cgroup"]; ws [label="Task-Workspace
+Toolchain read-only"]; runner->ws;} daemon->state; daemon->runner [label="enger Ausführungsport"]; } user->daemon [label="lokale CLI / Unix-Socket"]; daemon->api [label="TLS, erlaubte Daten"]; }

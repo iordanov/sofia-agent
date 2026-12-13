@@ -2,11 +2,14 @@
 
 Gentoo Remote Development and Administration System
 
-## Stand v0.1.0 (Entwurf)
+## Stand v0.2.0 (Architekturentwurf)
 
 KI-gestützte, kontrollierte Softwareentwicklung und Systemanalyse unter Linux. Der Agent soll mit einem separaten, unprivilegierten Benutzerkonto arbeiten. Ausführung erfolgt nur innerhalb autorisierter Grenzen und einer technisch erzwungenen Isolation.
 
-Die Anforderungsphase ist als Entwurf dokumentiert. Architekturfreigabe, Implementierung, Serverinstallation und Tests stehen aus.
+Die Anforderungs- und Architekturphase sind als Entwurf dokumentiert. Formale Freigaben, Implementierung, Serverinstallation und Tests stehen aus.
+
+- [Architekturentwurf v0.2.0 (PDF)](docs/releases/v0.2.0/Architekturentwurf.pdf)
+- [Editierbarer Architekturentwurf](docs/architecture/v0.2.0/Architekturentwurf.md)
 
 - [Anforderungsspezifikation v0.1.0 (PDF)](docs/releases/v0.1.0/Anforderungsspezifikation.pdf)
 - [Änderungshistorie](CHANGELOG.md)
