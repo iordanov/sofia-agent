@@ -2,11 +2,15 @@
 
 Gentoo Remote Development and Administration System
 
-## Stand v0.2.0 (Architekturentwurf)
+## Stand v0.3.0-draft (Domain Model)
 
 KI-gestützte, kontrollierte Softwareentwicklung und Systemanalyse unter Linux. Der Agent soll mit einem separaten, unprivilegierten Benutzerkonto arbeiten. Ausführung erfolgt nur innerhalb autorisierter Grenzen und einer technisch erzwungenen Isolation.
 
-Die Anforderungs- und Architekturphase sind als Entwurf dokumentiert. Formale Freigaben, Implementierung, Serverinstallation und Tests stehen aus.
+Die Anforderungs- und Architekturphase sind als Entwurf dokumentiert. Das reine Domain Model ist implementiert und lokal mit 56 Unit-Tests geprüft. Formale Freigaben, Application Core, produktive Adapter, Serverinstallation und Systemtests stehen aus.
+
+- [Domain Model v0.3.0 (PDF)](docs/releases/v0.3.0/Domain-Modell.pdf)
+- [Editierbare Domain-Dokumentation](docs/domain/v0.3.0/Domain-Modell.md)
+- Lokale Tests: `python -m pytest -q` (pytest erforderlich, Python >= 3.11).
 
 - [Architekturentwurf v0.2.0 (PDF)](docs/releases/v0.2.0/Architekturentwurf.pdf)
 - [Editierbarer Architekturentwurf](docs/architecture/v0.2.0/Architekturentwurf.md)

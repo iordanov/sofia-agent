@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3.0-draft – 2026-12-13
+
+- Pure Domain Model: typisierte IDs, Value Objects, Plan-DAG, Action-Payloads, Task- und Action-Zustände, Policy, Approval, Intent/Recovery, Resultate und Budget.
+- 56 lokale Unit-Tests bestanden; 100 % gemessene Anweisungs- und Zweigabdeckung des Domain-Packages.
+- Domain-Dokumentation, RTM und Testprotokoll ergänzt.
+- Keine produktiven Adapter, OS-Isolation oder Server-/Systemtests.
+
 ## v0.2.0-draft – 2026-12-13
 
 - ARCH01–ARCH15 als Architekturentwurf dokumentiert; 35 Anforderungen zugeordnet.
