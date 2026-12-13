@@ -241,12 +241,14 @@ def test_real_three_uid_sync_end_to_end(image_mode):
     import json,select,subprocess,sys,tempfile,time
     from pathlib import Path
     if os.geteuid()!=0:pytest.skip('three-UID harness needs root to drop privileges')
-    root=Path(__file__).resolve().parents[2];agent,worker,human,gid=65534,2,1,65534
+    root=Path(__file__).resolve().parents[2];agent,worker,human,provisioner,gid=65534,2,1,3,65534
     env=dict(os.environ,PYTHONPATH=os.pathsep.join(map(str,(root/'src',root/'tests/integration'))),PYTHONDONTWRITEBYTECODE='1')
     with tempfile.TemporaryDirectory(prefix='sofia-fence-e2e-') as name:
         p=Path(name);p.chmod(0o755)
-        for folder,uid,mode in [('state',worker,0o700),('run',worker,0o750),('agent',agent,0o700),('shared',agent,0o755)]:
+        for folder,uid,mode in [('state',worker,0o700),('run',worker,0o750),('agent',agent,0o700),('shared',agent,0o755),('provisioner',provisioner,0o750)]:
             d=p/folder;d.mkdir();os.chown(d,uid,gid);d.chmod(mode)
+        d=p/'provisioner/journal';d.mkdir();os.chown(d,provisioner,gid);d.chmod(0o700)
+        (p/'approval').mkdir(mode=0o755)
         r=p/'rootfs';r.mkdir(mode=0o755);h=p/'launchers';h.mkdir(mode=0o755)
         for f in ('input','work','dev','proc'):(r/f).mkdir(mode=0o755)
         for parent,rel,data,mode in [(r,'usr/bin/make',b'INERT make',0o755),(r,'usr/bin/python3',b'INERT python',0o755),
@@ -283,13 +285,44 @@ with ExitStack() as stack:
  snap=stack.enter_context(seal_virtual_snapshot(raw,Digest.of(raw)));root=capture(p/'rootfs');launch=capture(p/'launchers')
  conf=WorkerConfig(65534,2,65534,Path('/var/lib/sofia/worker-images/reference'),Path('/var/lib/sofia/worker-inputs/reference'),Path('/sys/fs/cgroup/sofia'),snap.digest)
  from sofia.integration.image_contract import build_images
- images=stack.enter_context(build_images(snap,root,launch)) if sys.argv[2] in ('yes','pin') else None
+ images=stack.enter_context(build_images(snap,root,launch)) if sys.argv[2] in ('yes','pin','handoff') else None
  args=(job,raw,snap,root,launch,(q/'toolchain').read_bytes(),(q/'sandbox').read_bytes(),conf)
  if sys.argv[2]=='pin':
   with s.pin_approved_images(images,*args) as pinned:
    assert all(os.pread(fd,8,0)==b'-rom1fs-' for fd in pinned.fds)
    print('PINNED_OFFLINE')
+ elif sys.argv[2]=='handoff':
+  import socket
+  from sofia.infrastructure.linux.fd_transport import prepare_socket
+  from sofia.integration.fd_handoff import offer_approved
+  with socket.socket(socket.AF_UNIX,socket.SOCK_SEQPACKET) as sock:
+   prepare_socket(sock);sock.settimeout(8);sock.connect(str(p/'provisioner/fd.sock'))
+   assert offer_approved(sock,3,s,images,*args,seconds=8)['status']=='OFFLINE_HANDOFF_CLOSED'
+  print('HANDOFF_OFFLINE')
  else: print(s.stage_physical(*args,images=images))
+'''
+        provisioner_code='''from pathlib import Path
+from contextlib import ExitStack
+import sys,os,socket,json
+from sofia.domain import Digest
+from sofia.infrastructure.linux.sealed_tree import capture_tree
+from sofia.integration.materialization import seal_virtual_snapshot
+from sofia.integration.mount_provisioner import MountPlan
+from sofia.integration.fd_handoff import receive_offline
+from sofia.integration.handoff_journal import HandoffJournal
+from sofia.infrastructure.linux.fd_transport import prepare_socket
+p=Path(sys.argv[1]);q=p/'shared'
+raw=(q/'snapshot').read_bytes();plan=MountPlan((p/'approval/plan').read_bytes())
+with ExitStack() as stack:
+ def capture(path):
+  fd=os.open(path,os.O_RDONLY|os.O_DIRECTORY|os.O_CLOEXEC)
+  try:return stack.enter_context(capture_tree(fd,0))
+  finally:os.close(fd)
+ trees=(stack.enter_context(seal_virtual_snapshot(raw,Digest.of(raw))),capture(p/'rootfs'),capture(p/'launchers'))
+ listener=stack.enter_context(socket.socket(socket.AF_UNIX,socket.SOCK_SEQPACKET));prepare_socket(listener);listener.settimeout(8)
+ listener.bind(str(p/'provisioner/fd.sock'));os.chmod(p/'provisioner/fd.sock',0o660);listener.listen(1);print('READY',flush=True)
+ connection,_=listener.accept();result=receive_offline(connection,2,plan,trees,HandoffJournal(p/'provisioner/journal'),seconds=8)
+ assert result['status']=='RELEASED' and result['verified'] and result['receiver_fds_closed'];print(json.dumps(result),flush=True)
 '''
         agent_code='''import sys,os,json
 from pathlib import Path
@@ -396,6 +429,23 @@ except Exception:sys.exit(2)
             if image_mode:
                 pinned=run(stage_code,worker,'pin');assert pinned.returncode==0,pinned.stderr
                 assert pinned.stdout.strip()=='PINNED_OFFLINE'
+                # Independent root-owned plan derived from the exact human-reviewed
+                # data, not from an offer supplied by the worker over SCM_RIGHTS.
+                from sofia.integration.materialization import PhysicalReview
+                from sofia.integration.mount_provisioner import prepare_mount_plan
+                plan=prepare_mount_plan(PhysicalReview(canonical(review_data['physical_review'])))
+                planfile=p/'approval/plan';planfile.write_bytes(plan.raw);planfile.chmod(0o444)
+                receiver=spawn(provisioner_code,provisioner,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+                try:
+                    assert select.select([receiver.stdout],[],[],8)[0] and receiver.stdout.readline().strip()=='READY'
+                    offered=run(stage_code,worker,'handoff');assert offered.returncode==0,offered.stderr
+                    assert offered.stdout.strip()=='HANDOFF_OFFLINE'
+                    result,err=receiver.communicate(timeout=10);assert receiver.returncode==0,err
+                    observed=json.loads(result);assert observed['plan']==plan.digest.value and observed['verified']
+                    assert observed['receiver_fds_closed'] and observed['execution_enabled'] is False
+                finally:
+                    if receiver.poll() is None:receiver.kill();receiver.communicate(timeout=5)
+
             assert json.loads(run(client,human,'admit_synced_offline').stdout)['error']=='OPERATION_DISABLED'
             assert json.loads(run(client,agent,'execute').stdout)['error']=='OPERATION_DISABLED'
             out,err=ap.communicate('approved\n',timeout=12);assert ap.returncode==0,err

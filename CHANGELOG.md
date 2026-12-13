@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.11.6-draft – 2026-12-13
+
+- v0.11.5 einschließlich Testfix als Entwicklungsbaseline freigegeben; produktive Ausführung gesperrt.
+- Getrennter Offline-FD-Kanal: SOCK_SEQPACKET, SCM_RIGHTS, SO_PEERCRED und SCM_CREDENTIALS, einmalige Challenge, exakt drei read-only versiegelte Images, keine Mount-Berechtigung.
+- Worker prüft Gesamtfreigabe vor und nach ACK; unabhängiger Empfänger verifiziert lokal vorgegebenen Plan und tatsächliche Bytes. Vier-UID-Test mit echter Freigabe und Transport.
+- Exklusives fsync-Journal, kein Replay nach unklarer Antwort, monotones Zeitlimit und separater pidfd-Kindprozess-Watchdog; unvollständiges Journal bleibt in Quarantäne.
+- 1181 Standardtests, 14 Skips; 11 UID-Harness-Fälle separat bestanden (58 neue unterschiedliche Tests insgesamt). Keine Host-Mounts, kein Live-Worker.
+
 ## v0.11.5-draft – 2026-12-13
 
 - v0.11.4 als Entwicklungsbaseline freigegeben; produktive Ausführung gesperrt.

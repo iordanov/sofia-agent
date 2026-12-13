@@ -1,1 +1,1 @@
-"""Sofia Agent: read-only mount inspection; live API and worker disabled."""
+"""Sofia Agent: authenticated offline FD handoff; live API and worker disabled."""

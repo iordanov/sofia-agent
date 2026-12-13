@@ -92,3 +92,7 @@ across process boundaries and deployment remain separate acceptance work.
 ## v0.11.5 – Mount-Abnahme
 
 `PYTHONPATH=src python deployment/gentoo/offline_mount_probe.py` ist die sichere Nicht-Root-Diagnose ohne Mounts. Der getrennte `vm_mount_probe.py` ist ausschließlich für eine später separat genehmigte Wegwerf-VM gedacht, standardmäßig gesperrt und nicht live getestet. Nicht auf dem Gentoo-Host ausführen. Siehe [VM-Abnahmeplan](VM-ABNAHME-v0.11.5.md).
+
+### v0.11.6
+
+Neue Offline-FD-/Watchdog-Tests als normaler Benutzer ausführen. Die privilegierte synthetische Mount-Abnahme bleibt separat und erfordert eine ausdrücklich freigegebene Wegwerf-VM. Siehe `VM-ABNAHME-v0.11.6.md`; kein sudo für Standardtests, keine Host-Mounts.

@@ -37,3 +37,7 @@ v0.11.3: `tests/integration/test_fence_coordinator.py` und `tests/security/test_
 ## v0.11.5
 
 `tests/security/test_mount_inspection.py` und `test_vm_mount_probe.py`: 122 Standardfälle. Echte Kernel-FD-/Seal-/Dateibaum-Prüfungen sowie ausdrücklich simulierte Loop-, Mount- und privilegierte Cleanup-Pfade. Standardlauf unter Nicht-Root: 1124 passed, 13 skipped. Zehn UID-Harness-Regressionen separat in der isolierten Referenzumgebung bestanden. Der neue privilegierte VM-Harness wird in keinem Test ausgeführt. Kein sudo auf monix oder tron.
+
+### v0.11.6
+
+`python -m pytest -v tests/security/test_fd_handoff.py`: 57 Standardfälle, ein opt-in UID-Harness-Skip als Nicht-Root. Der bestehende Image-End-to-End-Harness wurde um einen vierten getrennten Empfänger erweitert. Gesamtlauf 1181 passed, 14 skipped; 11 UID-Harness-Fälle separat bestanden. Live-Sandbox-Tests nicht aktiviert. Auf anderen Kerneln kann der SO_PASSPIDFD-Test mangels Unterstützung zusätzlich übersprungen werden.

@@ -106,3 +106,7 @@ v0.11.3 ist ausschließlich als Entwicklungsbaseline freigegeben. Der Offline-RO
 ### v0.11.5-draft
 
 Die v0.11.4-Baseline ist freigegeben, nicht für produktive API-/Worker-Ausführung. Der neue lokale Mount-Inspektionsvertrag bindet die drei Image-Rollen an eine kanonische Review, prüft aktuelle unabhängige Freigabe und Fence vor und nach der Inspektion, validiert Mount-Namespace, FD-/Block-/Backing-Inode-Identität, VFS-Flags und vollständige sichtbare Bäume. Er konfiguriert keine Geräte und mountet nicht. Ein strikt getrennter, standardmäßig gesperrter synthetischer VM-Harness implementiert Namespace-/Loop-/Mount- und Cleanup-Operationen für eine spätere separate Abnahme. Sein privilegierter Pfad wurde nicht ausgeführt. Kein neuer CLI-/RPC-/systemd-Ausführungspfad und keine Schemaänderung. [VM-Abnahmeplan](deployment/gentoo/VM-ABNAHME-v0.11.5.md).
+
+## v0.11.6 – Offline-FD-Übergabe
+
+Getrennter Nicht-Root-Empfänger, genau drei versiegelte ROMFS-Image-FDs, aktuelle Worker-Gesamtfreigabe und unabhängiger Plan. Watchdog und exklusives fsync-Journal erkennen unterbrochene Sitzungen. Keine neue RPC-/CLI-Route, keine systemd-Installation, keine Kopplung an den privilegierten VM-Harness. Siehe `deployment/gentoo/VM-ABNAHME-v0.11.6.md`.
