@@ -83,3 +83,8 @@ read-only mounts, no host network interfaces, private tmpfs, output bounding,
 and timeout plus descendant cleanup. They fail if the environment is incomplete.
 Actual memory/PID/CPU exhaustion, crash/restart, worker IPC, policy/snapshot binding
 across process boundaries and deployment remain separate acceptance work.
+
+
+## Ergänzung v0.10.0
+
+[Offline-Integrationsvertrag und statische systemd-Entwürfe](systemd/README.md). Der neue Health-Worker besitzt ausschließlich eine lokale Status-IPC. Die experimentelle Sandbox von v0.6.0 bleibt vollständig getrennt und nicht produktiv verdrahtet. Die ursprüngliche Provisionierungs- und Live-Isolationsabnahme bleibt offen.

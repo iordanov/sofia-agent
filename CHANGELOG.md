@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.10.0-draft – 2026-12-13
+
+- Strikter Offline-Composition-Root, Unix-Peer-Authentifizierung und explizite CLI/RPC-DTOs; keine dynamischen Routen.
+- SQLite-Schema v4 mit unveränderlicher Konfigurationsbindung, Dienstsperre, Restart-Recovery und Freigabe-/Pin-Vorprüfung.
+- Getrennte Health-IPC über tatsächliche UID-Prüfung; keine Worker-Auftragsausführung, kein Live-API-Backend.
+- Statische systemd-Entwürfe mit lokalen Sockets und restriktiven Laufzeitgrenzen, nicht installiert.
+- 650 Standardtests unprivilegiert bestanden, 5 zusätzliche Root-Harness-Fälle bestanden (Dienste nicht Root), 3 Live-Sandbox-Tests nicht ausgeführt.
+
 ## v0.9.0-draft – 2026-12-13
 
 - Virtueller SQLite-Workspace, Migration v3, SHA256-Snapshots, bindende Datei-Replacements, projektbezogene Pins und monotone Revisionen.

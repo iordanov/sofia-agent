@@ -32,6 +32,7 @@ MIGRATIONS = (
  "CREATE TABLE dev_pins(action TEXT PRIMARY KEY, task TEXT NOT NULL REFERENCES tasks(id), project TEXT NOT NULL REFERENCES projects(id), action_digest TEXT NOT NULL, actor TEXT NOT NULL, policy_version INTEGER NOT NULL CHECK(policy_version>0), snapshot TEXT NOT NULL, revision INTEGER NOT NULL CHECK(revision>=0), FOREIGN KEY(project,snapshot) REFERENCES dev_snapshots(project,digest)) WITHOUT ROWID",
  "CREATE TABLE dev_reports(action TEXT PRIMARY KEY REFERENCES dispatch_claims(action), project TEXT NOT NULL REFERENCES projects(id), digest TEXT NOT NULL, body BLOB NOT NULL CHECK(length(body)<=1000000)) WITHOUT ROWID",
 ),
+("CREATE TABLE integration_binding(id INTEGER PRIMARY KEY CHECK(id=1), digest TEXT NOT NULL CHECK(length(digest)=64))",),
 )
 
 def checksum(statements):

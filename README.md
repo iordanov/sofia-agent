@@ -2,7 +2,7 @@
 
 Gentoo Remote Development and Administration System
 
-## Stand v0.9.0-draft (Development Engine)
+## Stand v0.10.0-draft (Systemintegration)
 
 KI-gestützte, kontrollierte Softwareentwicklung und Systemanalyse unter Linux. Der Agent soll mit einem separaten, unprivilegierten Benutzerkonto arbeiten. Ausführung erfolgt nur innerhalb autorisierter Grenzen und einer technisch erzwungenen Isolation.
 
@@ -13,6 +13,14 @@ v0.6.0 ist als Entwicklungsbaseline freigegeben, nicht für den produktiven Work
 v0.7.0 wurde als Entwicklungsbaseline freigegeben, ausdrücklich ohne produktive API- oder Worker-Freigabe. v0.8.0 ergänzt SQLite-Repositories, zwei überprüfte Schema-Migrationen, transaktionale Budget-/Versandbindung, persistente Intents und Beobachtungen, Projektwissen, Audit-Ereignisse und lokale prozessübergreifende Sperren mit Fencing-Token. Recovery bewahrt offene Intents und sperrt ungeklärte Budgets. Backups und Restores sind nur zur Inspektion freigegeben; kein Wiederaufleben alter Freigaben. Kein produktiver Composition Root oder Dienststart.
 
 v0.8.0 ist als Entwicklungsbaseline freigegeben, nicht für produktive API- oder Worker-Ausführung. v0.9.0 ergänzt einen ausschließlich virtuellen SQLite-Workspace (Schema v3), digestgebundene Datei-Replacements, Snapshots, projektbezogene Pins, Restore, Build-/Test-/Git-Vorschauen und unveränderliche Ergebnisprotokolle. Die tatsächlichen virtuellen Effekte und Beobachtungen werden atomar gespeichert. Build, Test und Git-Commit bleiben SKIP; kein Host-Schreibzugriff, kein Prozessstart, kein echter Git-Commit und keine produktive Komposition.
+
+v0.9.0 ist als Entwicklungsbaseline freigegeben, nicht für produktive API- oder Worker-Ausführung. v0.10.0 integriert eine lokale Offline-CLI, einen strikten SQLite-Composition-Root (Schema v4), UID-gebundene Unix-RPC, die persistente Konfigurationsbindung und die getrennte Worker-Health-IPC. Virtuelle Aktionen bleiben menschlich autorisiert, Build/Test/Git-Vorschauen bleiben SKIP. Kein Live-API-Backend, kein Worker-Job-Protokoll, keine Serverinstallation. systemd-Definitionen sind statische, standardmäßig nicht gestartete Entwürfe. Der produktive Betrieb ist nicht freigegeben.
+
+- [Systemintegration v0.10.0 (PDF)](docs/releases/v0.10.0/Systemintegration.pdf)
+- [Editierbare Integrationsdokumentation](docs/integration/v0.10.0/Systemintegration.md)
+- [Testbericht](docs/integration/v0.10.0/Testbericht.txt)
+- [Offline-CLI und Provisionierungsvertrag](deployment/gentoo/systemd/README.md)
+- Read-only: `PYTHONPATH=src python -m sofia.integration preflight`.
 
 - [Development Engine v0.9.0 (PDF)](docs/releases/v0.9.0/Development-Engine.pdf)
 - [Editierbare Entwicklungsdokumentation](docs/development/v0.9.0/Development-Engine.md)

@@ -1,1 +1,1 @@
-"""Sofia Agent: domain, application, security, Linux, model, persistence and offline development."""
+"""Sofia Agent: offline local system integration; live API and worker disabled."""

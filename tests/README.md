@@ -11,3 +11,8 @@
 ## v0.9.0 Development Engine
 
 `tests/unit/test_development_manifest.py` prüft kanonische Datenformate und Pfad-/Kapazitätsgrenzen. `tests/integration/test_development_engine.py` verwendet reale temporäre SQLite-Datenbanken und den vorhandenen strikten Application Core. Es gibt keine API-, Worker- oder Git-Aufrufe; drei Live-VM-Tests bleiben standardmäßig deaktiviert. `python -m pytest -q` führt die gesamte Testsuite aus.
+
+
+## v0.10.0
+
+`python -m pytest -q` als normaler Nicht-Root-Benutzer mit Nicht-Root-GID: 650 passed, 8 skipped in der Referenzumgebung. Die 5 Root-Harness-Fälle und 3 Live-VM-Fälle werden übersprungen. Root-Harness ausschließlich in isolierter Entwicklungsumgebung: Die Tests starten separate Dienst- und Clientprozesse mit nichtprivilegierten numerischen UIDs, ohne Accounts zu verändern; keine Worker-Jobs oder Netzwerkzugriffe. Kein sudo auf dem produktiven Gameserver für die Tests. Die Live-VM-Suite bleibt unverändert deaktiviert.

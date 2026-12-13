@@ -7,9 +7,10 @@ from ..errors import NotFound, ExecutionError
 from .common import Core
 
 class AgentOrchestrator(Core):
-    def __init__(self, uow, clock, approvals, runner, validator, limits: ResourceLimits, *, security=None):
+    def __init__(self, uow, clock, approvals, runner, validator, limits: ResourceLimits, *, security=None, dispatch_check=None):
         super().__init__(uow, clock, security=security)
         self.approvals, self.runner, self.validator, self.limits = approvals, runner, validator, limits
+        self.dispatch_check = dispatch_check
 
     def step(self, scope, task_id, approval_id=None, *, expected_kind=None):
         with self.uow.project_guard(scope.project):
@@ -39,6 +40,8 @@ class AgentOrchestrator(Core):
                     # Model egress uses its separate budget/approval path only.
                     self.audit(scope, task, 'denied', action.id, action.digest)
                     return self.move(scope, task, Event.PAUSE, 'paused')
+                if self.dispatch_check is not None:
+                    self.dispatch_check(scope, action, policy.version)
                 if decision is Decision.REVIEW and approval_id is None:
                     return task if task.state is TaskState.WAITING_APPROVAL else self.move(scope, task, Event.REVIEW, 'review')
                 consumed = None

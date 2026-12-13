@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "service_uid": 21001,
+  "socket_group": 21003,
+  "state_dir": "/var/lib/sofia-agent",
+  "socket": "/run/sofia-agent/control.sock",
+  "peers": [
+    {"uid": 21004, "actor": "00000000-0000-0000-0000-000000000001"}
+  ],
+  "projects": [
+    {
+      "id": "00000000-0000-0000-0000-000000000002",
+      "root_id": "demo-virtual",
+      "policy_version": 1,
+      "members": [
+        {"actor": "00000000-0000-0000-0000-000000000001", "roles": ["viewer", "operator", "approver"], "allowed": ["read_file", "apply_patch", "delete", "build", "test"]}
+      ],
+      "paths": [{"prefix": "src", "kinds": ["read_file", "apply_patch", "delete"]}],
+      "profiles": [
+        {"kind": "build", "profile": "make", "argv": ["/usr/bin/make"]},
+        {"kind": "test", "profile": "pytest", "argv": ["/usr/bin/python3", "-m", "pytest"]}
+      ]
+    }
+  ]
+}

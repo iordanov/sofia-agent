@@ -42,6 +42,10 @@ class Operation(str, Enum):
     GRANT = 'grant'
     GRANT_MODEL = 'grant_model'
     REVOKE = 'revoke'
+    WORKSPACE_HEAD = 'workspace_head'
+    STAGE_PATCH = 'stage_patch'
+    PIN = 'pin'
+    REPORT = 'report'
 
 
 # Explicit routes; never resolve arbitrary client-provided attributes.
@@ -69,6 +73,10 @@ _ROUTES = {
     Operation.GRANT: ('approvals','grant',Role.APPROVER),
     Operation.GRANT_MODEL: ('approvals','grant_model',Role.APPROVER),
     Operation.REVOKE: ('approvals','revoke',Role.APPROVER),
+    Operation.WORKSPACE_HEAD: ('workspace','head',Role.VIEWER),
+    Operation.STAGE_PATCH: ('workspace','stage',Role.OPERATOR),
+    Operation.PIN: ('workspace','pin',Role.OPERATOR),
+    Operation.REPORT: ('workspace','report',Role.VIEWER),
 }
 
 
@@ -126,7 +134,10 @@ class SecureGateway:
             self._record(SecurityEventKind.DENIED, actor, project, operation)
             raise AccessDenied('Operation denied')
         self._record(SecurityEventKind.ADMITTED, actor, project, operation)
-        service = getattr(self._use_cases, route[0])
+        service = getattr(self._use_cases, route[0], None)
+        if service is None:
+            self._record(SecurityEventKind.REJECTED, actor, project, operation)
+            raise AccessDenied('Operation unavailable')
         try:
             return getattr(service, route[1])(Scope(actor, project), *args, **kwargs)
         except AuthorizationError:

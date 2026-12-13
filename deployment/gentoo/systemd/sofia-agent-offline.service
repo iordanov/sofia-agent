@@ -1,0 +1,38 @@
+[Unit]
+Description=Sofia Agent offline integration (development only)
+ConditionPathExists=/etc/sofia-agent/enable-offline
+ConditionPathExists=/etc/sofia-agent/agent.json
+After=local-fs.target
+
+[Service]
+Type=simple
+User=sofia
+Group=sofia-ipc
+UMask=0077
+RuntimeDirectory=sofia-agent
+RuntimeDirectoryMode=0750
+StateDirectory=sofia-agent
+StateDirectoryMode=0700
+ExecStart=/usr/bin/python -I -m sofia.integration serve --config /etc/sofia-agent/agent.json
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectKernelLogs=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+KillMode=control-group
+TasksMax=32
+MemoryMax=512M
+CPUQuota=100%
+UnsetEnvironment=SOFIA_OPENAI_API_KEY OPENAI_API_KEY SSH_AUTH_SOCK GPG_AGENT_INFO
+Restart=no

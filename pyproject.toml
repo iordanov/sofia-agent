@@ -4,10 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sofia-agent"
-version = "0.9.0.dev0"
-description = "Controlled AI-assisted Linux development with SQLite virtual development workspaces"
+version = "0.10.0.dev0"
+description = "Offline local integration for controlled AI-assisted Linux development"
 requires-python = ">=3.11"
 dependencies = []
+
+[project.scripts]
+sofia-agent = "sofia.integration.__main__:main"
 
 [project.optional-dependencies]
 test = ["pytest>=8"]

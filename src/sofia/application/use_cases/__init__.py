@@ -13,3 +13,4 @@ class UseCases:
     memory: MemoryService
     builds: BuildService
     tests: TestService
+    workspace: object | None = None  # optional offline integration facade

@@ -322,7 +322,7 @@ def test_migrate_v2_preserves_existing_state(tmp_path):
     u=SQLiteUnitOfWork(d)
     with u.transaction():
         assert u.projects.get(P.id)==P
-        assert u._run('PRAGMA user_version',()).fetchone()==(3,)
+        assert u._run('PRAGMA user_version',()).fetchone()==(len(MIGRATIONS),)
         assert u._run('SELECT count(*) FROM dev_heads',()).fetchone()==(0,)
         assert u._run('SELECT version,checksum FROM schema_migrations ORDER BY version',()).fetchall()==[(i,checksum(m)) for i,m in enumerate(MIGRATIONS,1)]
 

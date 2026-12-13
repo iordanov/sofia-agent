@@ -110,13 +110,15 @@ class VirtualWorkspace:
             self.uow._run('INSERT INTO dev_pins VALUES(?,?,?,?,?,?,?,?)', (str(action.id), str(task.id), str(project.id), action.digest.value, str(scope.actor), policy.version.value, snapshot.value, revision))
             return revision, snapshot
 
-    def check_pin(self, spec):
-        action = spec.action
+    def check_action_pin(self, scope, action, policy_version):
         revision, snapshot = self.head(action.project_id)
         row = self._one('SELECT task,project,action_digest,actor,policy_version,snapshot,revision FROM dev_pins WHERE action=?', (str(action.id),))
-        if row != (str(action.task_id), str(action.project_id), action.digest.value, str(spec.scope.actor), spec.policy_version.value, snapshot.value, revision):
+        if scope.project != action.project_id or row != (str(action.task_id), str(action.project_id), action.digest.value, str(scope.actor), policy_version.value, snapshot.value, revision):
             raise RevisionConflict('Workspace pin stale or mismatched')
         return revision, snapshot
+
+    def check_pin(self, spec):
+        return self.check_action_pin(spec.scope, spec.action, spec.policy_version)
 
     def advance(self, project, revision, before, files):
         self.uow.require_project_guard(project)
