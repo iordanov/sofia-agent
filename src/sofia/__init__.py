@@ -1,1 +1,1 @@
-"""Sofia Agent: domain, application, security and experimental Linux adapters."""
+"""Sofia Agent: domain, application, security, Linux and model adapters."""

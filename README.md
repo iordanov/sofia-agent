@@ -2,11 +2,17 @@
 
 Gentoo Remote Development and Administration System
 
-## Stand v0.6.0-draft (Linux Infrastructure)
+## Stand v0.7.0-draft (KI-Integration)
 
 KI-gestützte, kontrollierte Softwareentwicklung und Systemanalyse unter Linux. Der Agent soll mit einem separaten, unprivilegierten Benutzerkonto arbeiten. Ausführung erfolgt nur innerhalb autorisierter Grenzen und einer technisch erzwungenen Isolation.
 
 Die Anforderungs- und Architekturphase sind als Entwurf dokumentiert. Das Domain Model v0.3.0 ist als Entwicklungsbaseline freigegeben. Der Application Core implementiert Use-Cases, Ports, Freigaben, Orchestrierung und Recovery mit rein simulierten Adaptern. Keine produktive Ausführung, kein echter Modellaufruf und keine Serverinstallation. v0.4.0 ist als Entwicklungsbaseline freigegeben. Die Security Engine v0.5.0 ergänzt projektbezogene Rollen, Payload-Allowlisting, einen Authentifizierungsvertrag und Kontextfilter. Nur die strikte Test-Komposition `compose_secure_for_tests` nutzt diese Regeln vollständig; kein produktiver Startpfad. v0.5.0 wurde als Entwicklungsbaseline freigegeben. v0.6.0 ergänzt Linux-Primitiven und einen experimentellen, nicht produktiv verdrahteten Worker. Keine Serverinstallation oder produktive Ausführung; die Live-Isolationsabnahme steht aus.
+
+v0.6.0 ist als Entwicklungsbaseline freigegeben, nicht für den produktiven Worker-Betrieb. v0.7.0 ergänzt einen kontrollierten OpenAI-Responses-Adapter, einen alternativen Backend-Vertrag, strukturierte Aktionsvorlagen, Token-/Kostenschätzung und atomaren prozesslokalen Versand-Replay-Schutz. Kein produktiver Composition Root, kein echter API-Aufruf, keine Serverinstallation. Der Live-Transport ist standardmäßig deaktiviert.
+
+- [KI-Integration v0.7.0 (PDF)](docs/releases/v0.7.0/KI-Integration.pdf)
+- [Editierbare KI-Dokumentation](docs/model/v0.7.0/KI-Integration.md)
+- [Testbericht](docs/model/v0.7.0/Testbericht.txt)
 
 - [Linux Infrastructure v0.6.0 (PDF)](docs/releases/v0.6.0/Linux-Infrastructure.pdf)
 - [Editierbare Linux-Dokumentation](docs/linux/v0.6.0/Linux-Infrastructure.md)

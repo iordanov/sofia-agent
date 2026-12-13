@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.7.0-draft – 2026-12-13
+
+- v0.6.0 als Entwicklungsbaseline freigegeben, ausdrücklich ohne produktive Worker-Freigabe.
+- Kontrollierter ModelProvider, OpenAI Responses API / strikte JSON-Ausgabe, administrativer Aktionskatalog, alternativer Backend-Vertrag, TLS-Transport standardmäßig deaktiviert.
+- Transaktionale Einmal-Versandfreigabe, Token-/Kostenschätzung, Abrechnung bekannter abgelehnter Antworten und Sperre bei unbekanntem Verbrauch.
+- Nur simulierte Provider-Vertragstests; kein echter API-Aufruf, keine produktive Komposition.
+
 ## v0.6.0-draft – 2026-12-13
 
 - v0.5.0 als Entwicklungsbaseline freigegeben; Linux-Adapter mit openat2 und SO_PEERCRED ergänzt.

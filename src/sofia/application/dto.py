@@ -24,7 +24,7 @@ class AuditEvent:
     def __post_init__(self):
         require(type(self.scope) is Scope and type(self.task) is TaskId, 'Invalid audit scope')
         uint(self.revision, 'revision')
-        require(self.kind in {'created','plan','accepted','started','review','approved','revoked','denied','intent','result','paused','resumed','replan','validating','completed','corrected','failed','cancelling','cancelled','reconciled','model_reserved','model_settled','model_unknown','model_authorized','memory_appended'}, 'Invalid audit kind')
+        require(self.kind in {'created','plan','accepted','started','review','approved','revoked','denied','intent','result','paused','resumed','replan','validating','completed','corrected','failed','cancelling','cancelled','reconciled','model_reserved','model_dispatched','model_settled','model_rejected','model_unknown','model_authorized','memory_appended'}, 'Invalid audit kind')
         object.__setattr__(self, 'at', utc(self.at))
         require(self.action is None or type(self.action) is ActionId, 'Invalid audit action')
         require(self.evidence is None or type(self.evidence) is Digest, 'Invalid audit evidence')

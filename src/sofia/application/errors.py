@@ -21,3 +21,12 @@ class SandboxUnavailable(ExecutionError):
 
 class LeaseConflict(ConflictError):
     code = 'LEASE_CONFLICT'
+
+class RejectedModelReply(ModelError):
+    """Known usage but unusable proposal; do not retry or discard billed usage."""
+    code = 'MODEL_REPLY_REJECTED'
+    def __init__(self, usage: int):
+        from sofia.domain.values import uint
+        uint(usage, 'model usage')
+        self.usage = usage
+        super().__init__('Model proposal rejected')

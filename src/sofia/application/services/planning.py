@@ -3,7 +3,7 @@ from sofia.domain import Action, ActionKind, ProfilePayload, TaskState, Decision
 from sofia.domain.errors import InvalidTransition, ApprovalInvalid, BudgetExceeded, InvalidPlan
 from sofia.domain.values import uint
 from ..dto import AuthorizedAction, ModelReply
-from ..errors import ModelError, NotFound
+from ..errors import ModelError, NotFound, RejectedModelReply
 from .common import Core
 from .tasks import check_plan_size
 
@@ -47,6 +47,12 @@ class PlanningService(Core):
                 reply = self.provider.propose(spec, context, reservation)
                 if type(reply) is not ModelReply:
                     raise ModelError('Malformed model reply')
+            except RejectedModelReply as rejected:
+                with self.uow.transaction():
+                    self.uow.budgets.save(task.id, after, after.settle(reservation, rejected.usage))
+                    self.audit(scope, task, 'model_settled', request.id)
+                    self.audit(scope, task, 'model_rejected', request.id)
+                raise ModelError('Model proposal rejected; known usage recorded') from None
             except Exception:
                 with self.uow.transaction():
                     self.uow.budgets.save(task.id, after, after.mark_unknown())

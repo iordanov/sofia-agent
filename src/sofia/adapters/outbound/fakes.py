@@ -59,6 +59,10 @@ class _Budgets(_Repo):
 class _Requests(_Repo):
     def claim(self, request):
         self.insert(request, True)
+    def claim_dispatch(self, request):
+        if self.get(request) is not True:
+            raise RevisionConflict('Model request already dispatched')
+        self.data[request] = False
 
 class _Intents(_Repo):
     def add(self, task, intent):

@@ -16,3 +16,9 @@ Details, Risiken und Abnahmematrix: [Security Engine v0.5.0](docs/security/v0.5.
 ## v0.6.0-draft
 
 Linux-Primitiven sind implementiert und lokal negativ getestet. Der experimentelle Worker hat keine produktive Komposition, keine persistente Replay-Sperre, kein authentifiziertes Worker-IPC und keine echte Sandbox-Abnahme. Kein produktiver Einsatz; Live-Prüfungen nur in einer vorab provisionierten Wegwerf-VM. Dateisystemänderungen am Host und Git-Push bleiben gesperrt. Details: [Linux Infrastructure](docs/linux/v0.6.0/Linux-Infrastructure.md).
+
+## v0.7.0-draft
+
+KI-Vorschläge besitzen keine Ausführungsberechtigung. Der Provider prüft projektbezogene Policy, freigegebenen Kontext-Digest, verbrauchte und gültige Freigabe, Budgetreservierung und einmalige Versandfreigabe erneut. Ausschließlich registrierte Aktionsvorlagen sind auswählbar. Kein automatischer Retry bei unklarem Verbrauch; keine Tools im API-Request. Die API-Verbindung ist standardmäßig deaktiviert und für Root gesperrt. Kein echter API-Aufruf in Tests.
+
+`SOFIA_OPENAI_API_KEY` gehört ausschließlich in die geschützte Dienstumgebung, niemals in Git, Kontext oder Worker. Der Secret-Filter ist heuristisch; menschliche Datenfreigabe bleibt zwingend. Keine produktive API- oder Worker-Freigabe, bis dauerhafte Speicher-/Replay-Kontrollen, Dienstidentität, Egress-Konfiguration und Live-Abnahme vorliegen. Details: [KI-Integration](docs/model/v0.7.0/KI-Integration.md).
