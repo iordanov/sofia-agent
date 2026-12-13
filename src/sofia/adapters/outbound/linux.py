@@ -40,47 +40,54 @@ class BoundaryAuthorizer:
         self.engine = engine
 
     def verify(self, spec, *, claim=False):
-        if type(spec) is not AuthorizedAction or spec.action.kind not in {
-                ActionKind.READ_FILE, ActionKind.SYSTEM_STATUS, ActionKind.BUILD, ActionKind.TEST}:
-            raise SandboxUnavailable('Unsupported execution action')
         with self.uow.transaction():
-            project, policy = self.security.access(spec.scope)
-            task = self.uow.tasks.get(spec.action.task_id)
-            self.security.check_limits(project, spec.limits)
-            decision = self.security.evaluate(policy, spec.scope, project, spec.action)
-            if (decision not in (Decision.ALLOW, Decision.REVIEW) or policy.version != spec.policy_version or
-                    task.project_id != project.id or task.state is not TaskState.RUNNING or
-                    task.plan is None or spec.action not in task.plan.actions or task.intent is None or
-                    task.intent != ExecutionIntent(spec.action.id, spec.action.digest, spec.evidence) or
-                    self.uow.intents.get(task.id, spec.action.id) != task.intent):
-                raise SandboxUnavailable('Intent or policy mismatch')
-            if decision is Decision.REVIEW:
-                approval = self.uow.approvals.get(spec.approval_id)
-                if (approval.consumed_at is None or approval.revoked or approval.action_digest != spec.action.digest or
-                        approval.action_id != spec.action.id or approval.project_id != spec.scope.project or
-                        approval.actor_id != spec.scope.actor or approval.policy_version != spec.policy_version or
-                        not approval.consumed_at <= self.clock.now() < approval.expires_at):
-                    raise SandboxUnavailable('Approval mismatch')
-            elif spec.approval_id is not None:
-                raise SandboxUnavailable('Unexpected approval')
-            limits = spec.limits
-            proof = Digest.canonical({'actor': str(spec.scope.actor), 'project': str(spec.scope.project),
-                    'action': spec.action.digest.value, 'policy': spec.policy_version.value,
-                    'approval': str(spec.approval_id) if spec.approval_id else None,
-                    'limits': [limits.timeout_seconds, limits.memory_mib, limits.cpu_percent,
-                               limits.output_bytes, limits.max_processes, limits.disk_bytes]})
-            if proof != spec.evidence:
-                raise SandboxUnavailable('Authorization evidence mismatch')
-            rules = self.engine.rules_for(project.id)
-            argv = None
-            if spec.action.kind in (ActionKind.BUILD, ActionKind.TEST):
-                matches = [p.argv for p in rules.profiles if p.permits(spec.action) and p.argv in rules.commands]
-                if len(matches) != 1:
-                    raise SandboxUnavailable('Pinned command missing')
-                argv = matches[0]
-            if claim and hasattr(self.uow.intents, "claim_dispatch"):
-                self.uow.intents.claim_dispatch(task.id, task.intent)
-            return project, argv
+            return self.verify_in_transaction(spec, claim=claim)
+
+    def verify_in_transaction(self, spec, *, claim=False, development=False):
+        """Only the isolated SQLite development adapter opts into virtual mutations."""
+        allowed = {ActionKind.READ_FILE, ActionKind.SYSTEM_STATUS, ActionKind.BUILD, ActionKind.TEST}
+        if development is True:
+            allowed = {ActionKind.READ_FILE, ActionKind.APPLY_PATCH, ActionKind.DELETE,
+                       ActionKind.BUILD, ActionKind.TEST, ActionKind.GIT_COMMIT, ActionKind.RESTORE}
+        if type(spec) is not AuthorizedAction or spec.action.kind not in allowed:
+            raise SandboxUnavailable('Unsupported execution action')
+        project, policy = self.security.access(spec.scope)
+        task = self.uow.tasks.get(spec.action.task_id)
+        self.security.check_limits(project, spec.limits)
+        decision = self.security.evaluate(policy, spec.scope, project, spec.action)
+        if (decision not in (Decision.ALLOW, Decision.REVIEW) or policy.version != spec.policy_version or
+                task.project_id != project.id or task.state is not TaskState.RUNNING or
+                task.plan is None or spec.action not in task.plan.actions or task.intent is None or
+                task.intent != ExecutionIntent(spec.action.id, spec.action.digest, spec.evidence) or
+                self.uow.intents.get(task.id, spec.action.id) != task.intent):
+            raise SandboxUnavailable('Intent or policy mismatch')
+        if decision is Decision.REVIEW:
+            approval = self.uow.approvals.get(spec.approval_id)
+            if (approval.consumed_at is None or approval.revoked or approval.action_digest != spec.action.digest or
+                    approval.action_id != spec.action.id or approval.project_id != spec.scope.project or
+                    approval.actor_id != spec.scope.actor or approval.policy_version != spec.policy_version or
+                    not approval.consumed_at <= self.clock.now() < approval.expires_at):
+                raise SandboxUnavailable('Approval mismatch')
+        elif spec.approval_id is not None:
+            raise SandboxUnavailable('Unexpected approval')
+        limits = spec.limits
+        proof = Digest.canonical({'actor': str(spec.scope.actor), 'project': str(spec.scope.project),
+                'action': spec.action.digest.value, 'policy': spec.policy_version.value,
+                'approval': str(spec.approval_id) if spec.approval_id else None,
+                'limits': [limits.timeout_seconds, limits.memory_mib, limits.cpu_percent,
+                           limits.output_bytes, limits.max_processes, limits.disk_bytes]})
+        if proof != spec.evidence:
+            raise SandboxUnavailable('Authorization evidence mismatch')
+        rules = self.engine.rules_for(project.id)
+        argv = None
+        if spec.action.kind in (ActionKind.BUILD, ActionKind.TEST):
+            matches = [p.argv for p in rules.profiles if p.permits(spec.action) and p.argv in rules.commands]
+            if len(matches) != 1:
+                raise SandboxUnavailable('Pinned command missing')
+            argv = matches[0]
+        if claim and hasattr(self.uow.intents, "claim_dispatch"):
+            self.uow.intents.claim_dispatch(task.id, task.intent)
+        return project, argv
 
 
 class LinuxExecutionAdapter:

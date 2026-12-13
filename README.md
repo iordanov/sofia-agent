@@ -2,7 +2,7 @@
 
 Gentoo Remote Development and Administration System
 
-## Stand v0.8.0-draft (Persistent Memory)
+## Stand v0.9.0-draft (Development Engine)
 
 KI-gestützte, kontrollierte Softwareentwicklung und Systemanalyse unter Linux. Der Agent soll mit einem separaten, unprivilegierten Benutzerkonto arbeiten. Ausführung erfolgt nur innerhalb autorisierter Grenzen und einer technisch erzwungenen Isolation.
 
@@ -11,6 +11,12 @@ Die Anforderungs- und Architekturphase sind als Entwurf dokumentiert. Das Domain
 v0.6.0 ist als Entwicklungsbaseline freigegeben, nicht für den produktiven Worker-Betrieb. v0.7.0 ergänzt einen kontrollierten OpenAI-Responses-Adapter, einen alternativen Backend-Vertrag, strukturierte Aktionsvorlagen, Token-/Kostenschätzung und atomaren prozesslokalen Versand-Replay-Schutz. Kein produktiver Composition Root, kein echter API-Aufruf, keine Serverinstallation. Der Live-Transport ist standardmäßig deaktiviert.
 
 v0.7.0 wurde als Entwicklungsbaseline freigegeben, ausdrücklich ohne produktive API- oder Worker-Freigabe. v0.8.0 ergänzt SQLite-Repositories, zwei überprüfte Schema-Migrationen, transaktionale Budget-/Versandbindung, persistente Intents und Beobachtungen, Projektwissen, Audit-Ereignisse und lokale prozessübergreifende Sperren mit Fencing-Token. Recovery bewahrt offene Intents und sperrt ungeklärte Budgets. Backups und Restores sind nur zur Inspektion freigegeben; kein Wiederaufleben alter Freigaben. Kein produktiver Composition Root oder Dienststart.
+
+v0.8.0 ist als Entwicklungsbaseline freigegeben, nicht für produktive API- oder Worker-Ausführung. v0.9.0 ergänzt einen ausschließlich virtuellen SQLite-Workspace (Schema v3), digestgebundene Datei-Replacements, Snapshots, projektbezogene Pins, Restore, Build-/Test-/Git-Vorschauen und unveränderliche Ergebnisprotokolle. Die tatsächlichen virtuellen Effekte und Beobachtungen werden atomar gespeichert. Build, Test und Git-Commit bleiben SKIP; kein Host-Schreibzugriff, kein Prozessstart, kein echter Git-Commit und keine produktive Komposition.
+
+- [Development Engine v0.9.0 (PDF)](docs/releases/v0.9.0/Development-Engine.pdf)
+- [Editierbare Entwicklungsdokumentation](docs/development/v0.9.0/Development-Engine.md)
+- [Testbericht](docs/development/v0.9.0/Testbericht.txt)
 
 - [Persistent Memory v0.8.0 (PDF)](docs/releases/v0.8.0/Persistent-Memory.pdf)
 - [Editierbare Persistenzdokumentation](docs/persistence/v0.8.0/Persistent-Memory.md)

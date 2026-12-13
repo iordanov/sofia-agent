@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.9.0-draft – 2026-12-13
+
+- Virtueller SQLite-Workspace, Migration v3, SHA256-Snapshots, bindende Datei-Replacements, projektbezogene Pins und monotone Revisionen.
+- Autorisierte Änderungen/Restore, atomare Dispatch-Ansprüche, Berichte und beobachtete Ergebnisse; bestehende Replay-/Recovery-Grenzen beibehalten.
+- Build-/Test-/Git-Vorschauen mit SKIP, kein Prozessstart, keine echten Git-Commits, kein Host-Schreibzugriff; produktive API/Worker weiterhin gesperrt.
+- Regressionen und neue Unit-/Integrationstests; Live-VM-Abnahme weiterhin offen.
+
 ## v0.8.0-draft – 2026-12-13
 
 - v0.7.0 als Entwicklungsbaseline freigegeben (GitHub develop 07c4cca), ohne produktive API-/Worker-Freigabe.

@@ -7,3 +7,7 @@
 ## v0.8.0
 
 `tests/integration/test_sqlite_storage.py`: temporäre reale SQLite-Datenbanken, kanonischer Codec, Migrationen, atomare Freigaben/Budget, Replay, lokales Fencing, Prozessabsturz, Recovery, Backup-Quarantäne, projektgebundenes Wissen und simulierte Provider-Integration. Kein API-Schlüssel und keine Live-Sandbox erforderlich. Als normaler Benutzer ausführen: `python -m pytest -q`. Die drei optionalen Live-VM-Tests bleiben standardmäßig deaktiviert.
+
+## v0.9.0 Development Engine
+
+`tests/unit/test_development_manifest.py` prüft kanonische Datenformate und Pfad-/Kapazitätsgrenzen. `tests/integration/test_development_engine.py` verwendet reale temporäre SQLite-Datenbanken und den vorhandenen strikten Application Core. Es gibt keine API-, Worker- oder Git-Aufrufe; drei Live-VM-Tests bleiben standardmäßig deaktiviert. `python -m pytest -q` führt die gesamte Testsuite aus.

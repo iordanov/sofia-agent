@@ -25,6 +25,13 @@ MIGRATIONS = (
  '''CREATE TABLE recovery_log(seq INTEGER PRIMARY KEY, task TEXT NOT NULL REFERENCES tasks(id), kind TEXT NOT NULL CHECK(kind IN('budget_unknown','intent_pending')), revision INTEGER NOT NULL)''',
  # Migration from v1: initial snapshot, not an invented history.
  '''INSERT INTO budget_ledger(task,after_body,kind) SELECT task,body,'initial' FROM budgets'''),
+(
+ "CREATE TABLE dev_snapshots(project TEXT NOT NULL REFERENCES projects(id), digest TEXT NOT NULL, body BLOB NOT NULL CHECK(length(body)<=6000000), PRIMARY KEY(project,digest)) WITHOUT ROWID",
+ "CREATE TABLE dev_heads(project TEXT PRIMARY KEY REFERENCES projects(id), revision INTEGER NOT NULL CHECK(revision>=0), digest TEXT NOT NULL, FOREIGN KEY(project,digest) REFERENCES dev_snapshots(project,digest)) WITHOUT ROWID",
+ "CREATE TABLE dev_patches(project TEXT NOT NULL REFERENCES projects(id), digest TEXT NOT NULL, body BLOB NOT NULL CHECK(length(body)<=1500000), PRIMARY KEY(project,digest)) WITHOUT ROWID",
+ "CREATE TABLE dev_pins(action TEXT PRIMARY KEY, task TEXT NOT NULL REFERENCES tasks(id), project TEXT NOT NULL REFERENCES projects(id), action_digest TEXT NOT NULL, actor TEXT NOT NULL, policy_version INTEGER NOT NULL CHECK(policy_version>0), snapshot TEXT NOT NULL, revision INTEGER NOT NULL CHECK(revision>=0), FOREIGN KEY(project,snapshot) REFERENCES dev_snapshots(project,digest)) WITHOUT ROWID",
+ "CREATE TABLE dev_reports(action TEXT PRIMARY KEY REFERENCES dispatch_claims(action), project TEXT NOT NULL REFERENCES projects(id), digest TEXT NOT NULL, body BLOB NOT NULL CHECK(length(body)<=1000000)) WITHOUT ROWID",
+),
 )
 
 def checksum(statements):
