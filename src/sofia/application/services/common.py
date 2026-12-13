@@ -7,9 +7,9 @@ from ..ports import UnitOfWork, Clock
 from .security import SecurityService
 
 class Core:
-    def __init__(self, uow: UnitOfWork, clock: Clock):
+    def __init__(self, uow: UnitOfWork, clock: Clock, *, security=None):
         self.uow, self.clock = uow, clock
-        self.security = SecurityService(uow)
+        self.security = SecurityService(uow) if security is None else security
 
     def access(self, scope: Scope):
         return self.security.access(scope)

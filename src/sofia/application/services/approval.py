@@ -5,8 +5,8 @@ from sofia.domain.values import uint
 from .common import Core
 
 class ApprovalService(Core):
-    def __init__(self, uow, clock, ids, max_ttl_seconds=900):
-        super().__init__(uow, clock)
+    def __init__(self, uow, clock, ids, max_ttl_seconds=900, *, security=None):
+        super().__init__(uow, clock, security=security)
         uint(max_ttl_seconds, 'approval TTL', 1)
         self.ids, self.max_ttl_seconds = ids, max_ttl_seconds
 
@@ -27,6 +27,7 @@ class ApprovalService(Core):
             return self._grant(scope, task, project, policy, action, ttl_seconds)
 
     def _grant(self, scope, task, project, policy, action, ttl):
+        self.security.require_approver(scope)
         uint(ttl, 'approval TTL', 1)
         if ttl > self.max_ttl_seconds or self.decision(policy, scope, project, action) is not Decision.REVIEW:
             raise ApprovalInvalid('Approval not eligible')
@@ -40,6 +41,7 @@ class ApprovalService(Core):
     def revoke(self, scope, task_id, approval_id, *, model_request=None):
         with self.uow.project_guard(scope.project), self.uow.transaction():
             task, _, _ = self.load(scope, task_id)
+            self.security.require_approver(scope)
             approval = self.uow.approvals.get(approval_id)
             action = self.action(task, approval.action_id) if model_request is None else model_request
             if model_request is not None and (action.kind is not ActionKind.MODEL_CONTEXT or action.task_id != task.id or action.id != approval.action_id or action.project_id != scope.project):
@@ -52,6 +54,7 @@ class ApprovalService(Core):
             return revoked
 
     def consume(self, scope, project, action, approval_id):
+        self.security.require_approver(scope)
         if approval_id is None:
             raise ApprovalInvalid('Approval required')
         approval = self.uow.approvals.get(approval_id)

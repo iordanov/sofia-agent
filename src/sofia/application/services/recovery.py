@@ -5,8 +5,8 @@ from ..dto import StopReport
 from .common import Core
 
 class RecoveryService(Core):
-    def __init__(self, uow, clock, runner):
-        super().__init__(uow, clock)
+    def __init__(self, uow, clock, runner, *, security=None):
+        super().__init__(uow, clock, security=security)
         self.runner = runner
 
     def recover(self, scope, task_id):

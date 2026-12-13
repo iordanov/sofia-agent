@@ -1,0 +1,46 @@
+Python 3.13.5
+pytest 9.0.2
+Coverage.py, version 7.13.3 with C extension
+Full documentation is at https://coverage.readthedocs.io/en/7.13.3
+compileall: OK
+........................................................................ [ 31%]
+........................................................................ [ 62%]
+........................................................................ [ 93%]
+..............                                                           [100%]
+230 passed in 0.56s
+Name                                              Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------------------------------
+src/sofia/__init__.py                                 0      0      0      0   100%
+src/sofia/adapters/__init__.py                        0      0      0      0   100%
+src/sofia/adapters/outbound/__init__.py               0      0      0      0   100%
+src/sofia/adapters/outbound/fakes.py                255     13     64     13    92%   48, 56, 111, 116, 131, 176, 178, 205, 208, 248, 250, 275, 278
+src/sofia/application/__init__.py                     3      0      0      0   100%
+src/sofia/application/dto.py                         55      0      0      0   100%
+src/sofia/application/errors.py                      15      0      0      0   100%
+src/sofia/application/ports/__init__.py              48      0      0      0   100%
+src/sofia/application/security/__init__.py            3      0      0      0   100%
+src/sofia/application/security/context.py            14      0      6      0   100%
+src/sofia/application/security/gateway.py            78      0      6      0   100%
+src/sofia/application/security/rules.py             121      0     24      0   100%
+src/sofia/application/services/__init__.py            8      0      0      0   100%
+src/sofia/application/services/approval.py           55      6     12      6    82%   18, 26, 33, 48, 50, 59
+src/sofia/application/services/common.py             35      2      8      3    88%   21, 41
+src/sofia/application/services/development.py        12      0      0      0   100%
+src/sofia/application/services/orchestration.py      85      5     38      5    92%   32, 51, 74, 87, 99
+src/sofia/application/services/planning.py           61      4     16      3    91%   27, 30, 38, 49
+src/sofia/application/services/projects.py           20      0      2      0   100%
+src/sofia/application/services/recovery.py           75      8     28      6    86%   17, 20, 27, 31-32, 39, 78, 86
+src/sofia/application/services/security.py           46      2     22      2    94%   12, 18
+src/sofia/application/services/tasks.py              48      0      6      0   100%
+src/sofia/application/use_cases/__init__.py          13      0      0      0   100%
+src/sofia/bootstrap/__init__.py                      22      1      4      1    92%   12
+src/sofia/domain/__init__.py                          5      0      0      0   100%
+src/sofia/domain/entities.py                        147      0     18      0   100%
+src/sofia/domain/errors.py                           26      0      0      0   100%
+src/sofia/domain/policies.py                         55      0     10      0   100%
+src/sofia/domain/task.py                            143      0     50      0   100%
+src/sofia/domain/values.py                           89      0      8      0   100%
+---------------------------------------------------------------------------------------------
+TOTAL                                              1537     41    322     39    96%
+Regression (unveränderte Tests): 120
+Neue Security-Tests: 110

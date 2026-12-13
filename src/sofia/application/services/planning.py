@@ -8,8 +8,8 @@ from .common import Core
 from .tasks import check_plan_size
 
 class PlanningService(Core):
-    def __init__(self, uow, clock, approvals, provider, limits, max_context_bytes=65536):
-        super().__init__(uow, clock)
+    def __init__(self, uow, clock, approvals, provider, limits, max_context_bytes=65536, *, security=None):
+        super().__init__(uow, clock, security=security)
         uint(max_context_bytes, 'context limit', 1)
         self.approvals, self.provider, self.limits, self.max_context_bytes = approvals, provider, limits, max_context_bytes
 
@@ -18,12 +18,14 @@ class PlanningService(Core):
                 type(context) is not bytes or len(context) > self.max_context_bytes or
                 request.payload.definition_digest != Digest.of(context)):
             raise ApprovalInvalid('Context does not match approved request')
+        self.security.check_context(context, self.max_context_bytes)
         uint(reservation, 'reservation', 1)
         with self.uow.project_guard(scope.project):
             with self.uow.transaction():
                 task, project, policy = self.load(scope, task_id)
                 if task.state is not TaskState.PLANNING or request.task_id != task.id or request.depends_on:
                     raise InvalidTransition('Not a planning request')
+                self.security.check_limits(project, self.limits)
                 if self.decision(policy, scope, project, request) is not Decision.REVIEW:
                     raise ApprovalInvalid('Model egress requires review')
                 before = self.uow.budgets.get(task.id)
@@ -59,4 +61,9 @@ class PlanningService(Core):
             if reply.usage > reservation:
                 raise BudgetExceeded('Provider exceeded reservation; usage recorded')
             check_plan_size(reply.plan)
+            # Recheck current policy after the model call; billing is already settled.
+            if self.security.engine is not None:
+                with self.uow.transaction():
+                    _, current_project, current_policy = self.load(scope, task_id)
+                    self.security.check_plan(current_policy, scope, current_project, reply.plan)
             return reply.plan

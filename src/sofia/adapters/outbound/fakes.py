@@ -5,7 +5,7 @@ from threading import RLock, Lock, local
 from uuid import UUID
 from sofia.domain import Digest, ExecutionResult, Outcome, Decision, ActionKind, TaskState
 from sofia.domain.errors import RevisionConflict
-from sofia.application.dto import StopReport
+from sofia.application.dto import StopReport, AuthorizedAction
 from sofia.application.errors import NotFound, LeaseConflict, PersistenceError, SandboxUnavailable
 
 class _Repo:
@@ -163,27 +163,37 @@ class FakeRunner:
         self.uow = uow
         self.calls = []
         self.dispatched = set()
+        self.security = None
+        self.security_clock = None
+        self._dispatch_lock = Lock()
         self.results = {}
         self.observed = {}
         self.stop_report = StopReport(False)
         self.inspections = []
         self.stops = []
     def start(self, spec):
+        if type(spec) is not AuthorizedAction or spec.action.kind is ActionKind.MODEL_CONTEXT:
+            raise SandboxUnavailable('Invalid execution request')
         if self.uow.in_transaction:
             raise AssertionError('I/O inside transaction')
         with self.uow.transaction():
             task = self.uow.tasks.get(spec.action.task_id)
             project = self.uow.projects.get(spec.scope.project)
             policy = self.uow.policies.get(spec.scope.project, spec.scope.actor)
-            decision = policy.evaluate(spec.scope.actor, project, spec.action)
+            decision = (policy.evaluate(spec.scope.actor, project, spec.action) if self.security is None
+                        else self.security.evaluate(policy, spec.scope, project, spec.action))
+            if self.security is not None:
+                self.security.check_limits(project, spec.limits)
             if policy.version != spec.policy_version or decision not in (Decision.ALLOW, Decision.REVIEW):
                 raise SandboxUnavailable('Policy mismatch')
             if decision is Decision.REVIEW:
                 approval = self.uow.approvals.get(spec.approval_id)
                 if (approval.consumed_at is None or approval.revoked or approval.action_digest != spec.action.digest or
-                        approval.actor_id != spec.scope.actor or approval.policy_version != spec.policy_version):
+                        approval.action_id != spec.action.id or approval.project_id != spec.scope.project or
+                        approval.actor_id != spec.scope.actor or approval.policy_version != spec.policy_version or
+                        (self.security_clock is not None and not approval.consumed_at <= self.security_clock.now() < approval.expires_at)):
                     raise SandboxUnavailable('Approval mismatch')
-            if (task.intent is None or task.intent.action_id != spec.action.id or
+            if (task.project_id != spec.scope.project or task.intent is None or task.intent.action_id != spec.action.id or
                     task.intent.action_digest != spec.action.digest or task.intent.authorization_evidence != spec.evidence):
                 raise SandboxUnavailable('No matching intent')
             proof = Digest.canonical({'actor': str(spec.scope.actor), 'project': str(spec.scope.project),
@@ -193,10 +203,11 @@ class FakeRunner:
                            spec.limits.output_bytes, spec.limits.max_processes, spec.limits.disk_bytes]})
             if proof != spec.evidence or (decision is Decision.ALLOW and spec.approval_id is not None):
                 raise SandboxUnavailable('Authorization evidence mismatch')
-        if spec.action.digest in self.dispatched:
-            raise SandboxUnavailable('Intent already dispatched')
-        self.dispatched.add(spec.action.digest)
-        self.calls.append(spec)
+        with self._dispatch_lock:
+            if spec.action.digest in self.dispatched:
+                raise SandboxUnavailable('Intent already dispatched')
+            self.dispatched.add(spec.action.digest)
+            self.calls.append(spec)
         result = self.results.get(spec.action.id)
         if isinstance(result, BaseException):
             raise result
@@ -229,7 +240,12 @@ class FakeModel:
         self.uow = uow
         self.reply = None
         self.calls = []
+        self.security = None
+        self.security_clock = None
+        self._dispatch_lock = Lock()
     def propose(self, spec, context, reservation):
+        if type(spec) is not AuthorizedAction or spec.action.kind is not ActionKind.MODEL_CONTEXT or type(context) is not bytes:
+            raise SandboxUnavailable('Invalid model request')
         if self.uow.in_transaction:
             raise AssertionError('Model I/O inside transaction')
         with self.uow.transaction():
@@ -238,11 +254,18 @@ class FakeModel:
             policy = self.uow.policies.get(spec.scope.project, spec.scope.actor)
             approval = self.uow.approvals.get(spec.approval_id)
             budget = self.uow.budgets.get(task.id)
+            decision = (policy.evaluate(spec.scope.actor, project, spec.action) if self.security is None
+                        else self.security.evaluate(policy, spec.scope, project, spec.action))
+            if self.security is not None:
+                self.security.check_limits(project, spec.limits)
+                self.security.check_context(context)
             if (task.state is not TaskState.PLANNING or task.project_id != project.id or
                     spec.action.kind is not ActionKind.MODEL_CONTEXT or policy.version != spec.policy_version or
-                    policy.evaluate(spec.scope.actor, project, spec.action) is not Decision.REVIEW or
+                    decision is not Decision.REVIEW or
                     approval.consumed_at is None or approval.revoked or approval.action_digest != spec.action.digest or
                     approval.actor_id != spec.scope.actor or approval.policy_version != spec.policy_version or
+                    approval.action_id != spec.action.id or approval.project_id != spec.scope.project or
+                    (self.security_clock is not None and not approval.consumed_at <= self.security_clock.now() < approval.expires_at) or
                     spec.action.payload.definition_digest != Digest.of(context) or budget.reserved != reservation or
                     not self.uow.model_requests.get(spec.action.id)):
                 raise SandboxUnavailable('Model authorization mismatch')
@@ -250,9 +273,32 @@ class FakeModel:
                 'policy': policy.version.value, 'actor': str(spec.scope.actor), 'reservation': reservation})
             if proof != spec.evidence:
                 raise SandboxUnavailable('Model evidence mismatch')
-        if any(previous.action.digest == spec.action.digest for previous, _, _ in self.calls):
-            raise SandboxUnavailable('Request already dispatched')
-        self.calls.append((spec, Digest.of(context), reservation))
+        with self._dispatch_lock:
+            if any(previous.action.digest == spec.action.digest for previous, _, _ in self.calls):
+                raise SandboxUnavailable('Request already dispatched')
+            self.calls.append((spec, Digest.of(context), reservation))
         if isinstance(self.reply, BaseException):
             raise self.reply
         return self.reply
+
+
+class FakePeerVerifier:
+    """Identity-only peer handles for tests, not credentials or real authentication."""
+    def __init__(self, pairs):
+        self._pairs = tuple(pairs)
+    def identify(self, peer):
+        return next((actor for handle, actor in self._pairs if peer is handle), None)
+
+
+class MemorySecurityAudit:
+    """Process-local, typed security events; no durability guarantee."""
+    def __init__(self):
+        self.events = []
+        self.fail = False
+        self._lock = Lock()
+    def append(self, event):
+        from sofia.application.security import SecurityEvent
+        if self.fail or type(event) is not SecurityEvent:
+            raise PersistenceError('Security audit unavailable')
+        with self._lock:
+            self.events.append(event)

@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.5.0-draft – 2026-12-13
+
+- v0.4.0 als Entwicklungsbaseline freigegeben (GitHub develop 0ece1c9).
+- Strikte Security Engine mit Rollen, Authentifizierungsvertrag, Pfad-/Profil-/Befehls-Allowlist und konservativem Kontextfilter.
+- Zentrale Prüfung vor Annahme eines Plans, beim Dispatch und an den simulierten Adaptergrenzen; Replay- und Ablaufprüfungen, typisierte Security-Audit-Ereignisse.
+- 230 lokale Tests bestanden (120 Regression, 110 neu). Keine produktive Ausführung, keine echte Authentifizierung oder Betriebssystem-Isolation.
+
 ## v0.4.0-draft – 2026-12-13
 
 - v0.3.0 als Entwicklungsbaseline übernommen (GitHub develop 9c4e203).

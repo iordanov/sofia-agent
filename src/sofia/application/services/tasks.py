@@ -11,8 +11,8 @@ def check_plan_size(plan):
         raise InvalidPlan('Plan exceeds application bounds or is invalid')
 
 class TaskService(Core):
-    def __init__(self, uow, clock, ids: IdGenerator):
-        super().__init__(uow, clock)
+    def __init__(self, uow, clock, ids: IdGenerator, *, security=None):
+        super().__init__(uow, clock, security=security)
         self.ids = ids
 
     def create(self, scope, goal, budget_limit=0):
@@ -30,7 +30,9 @@ class TaskService(Core):
 
     def _transition(self, scope, task_id, event, kind, **kwargs):
         with self.uow.project_guard(scope.project), self.uow.transaction():
-            task, _, _ = self.load(scope, task_id)
+            task, project, policy = self.load(scope, task_id)
+            if "plan" in kwargs:
+                self.security.check_plan(policy, scope, project, kwargs["plan"])
             return self.move(scope, task, event, kind, **kwargs)
 
     def begin_plan(self, scope, task_id):

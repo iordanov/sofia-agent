@@ -7,8 +7,8 @@ from ..errors import NotFound, ExecutionError
 from .common import Core
 
 class AgentOrchestrator(Core):
-    def __init__(self, uow, clock, approvals, runner, validator, limits: ResourceLimits):
-        super().__init__(uow, clock)
+    def __init__(self, uow, clock, approvals, runner, validator, limits: ResourceLimits, *, security=None):
+        super().__init__(uow, clock, security=security)
         self.approvals, self.runner, self.validator, self.limits = approvals, runner, validator, limits
 
     def step(self, scope, task_id, approval_id=None, *, expected_kind=None):
@@ -33,6 +33,7 @@ class AgentOrchestrator(Core):
                 action = ready[0]
                 if expected_kind is not None and action.kind is not expected_kind:
                     raise InvalidTransition('Unexpected next action kind')
+                self.security.check_limits(project, self.limits)
                 decision = self.security.evaluate(policy, scope, project, action)
                 if action.kind is ActionKind.MODEL_CONTEXT or decision not in (Decision.ALLOW, Decision.REVIEW):
                     # Model egress uses its separate budget/approval path only.

@@ -2,11 +2,15 @@
 
 Gentoo Remote Development and Administration System
 
-## Stand v0.4.0-draft (Application Core)
+## Stand v0.5.0-draft (Security Engine)
 
 KI-gestützte, kontrollierte Softwareentwicklung und Systemanalyse unter Linux. Der Agent soll mit einem separaten, unprivilegierten Benutzerkonto arbeiten. Ausführung erfolgt nur innerhalb autorisierter Grenzen und einer technisch erzwungenen Isolation.
 
-Die Anforderungs- und Architekturphase sind als Entwurf dokumentiert. Das Domain Model v0.3.0 ist als Entwicklungsbaseline freigegeben. Der Application Core implementiert Use-Cases, Ports, Freigaben, Orchestrierung und Recovery mit rein simulierten Adaptern. Keine produktive Ausführung, kein echter Modellaufruf und keine Serverinstallation. v0.4.0 wartet auf Review und Freigabe.
+Die Anforderungs- und Architekturphase sind als Entwurf dokumentiert. Das Domain Model v0.3.0 ist als Entwicklungsbaseline freigegeben. Der Application Core implementiert Use-Cases, Ports, Freigaben, Orchestrierung und Recovery mit rein simulierten Adaptern. Keine produktive Ausführung, kein echter Modellaufruf und keine Serverinstallation. v0.4.0 ist als Entwicklungsbaseline freigegeben. Die Security Engine v0.5.0 ergänzt projektbezogene Rollen, Payload-Allowlisting, einen Authentifizierungsvertrag und Kontextfilter. Nur die strikte Test-Komposition `compose_secure_for_tests` nutzt diese Regeln vollständig; kein produktiver Startpfad. Freigabe v0.5.0 steht aus.
+
+- [Security Engine v0.5.0 (PDF)](docs/releases/v0.5.0/Security-Engine.pdf)
+- [Editierbare Security-Dokumentation](docs/security/v0.5.0/Security-Engine.md)
+- [Lokaler Sicherheitstestbericht](docs/security/v0.5.0/Testbericht.txt)
 
 - [Application Core v0.4.0 (PDF)](docs/releases/v0.4.0/Application-Core.pdf)
 - [Editierbare Application-Dokumentation](docs/application/v0.4.0/Application-Core.md)

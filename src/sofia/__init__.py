@@ -1,1 +1,1 @@
-"""Sofia Agent: pure domain and application core, no production runner yet."""
+"""Sofia Agent: domain, application and simulated security core; no production runner."""
