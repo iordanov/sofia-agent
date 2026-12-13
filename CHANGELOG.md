@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.11.4-draft – 2026-12-13
+
+- v0.11.3 als Entwicklungsbaseline freigegeben; produktive API-/Worker-Ausführung gesperrt.
+- Deterministische echte ROMFS-Format-Abbilder aus versiegelten Dateibäumen; unabhängiger begrenzter Parser prüft vollständige Struktur, Inhalte, Header, Prüfsummen und Padding. Keine externen Builder oder Mounts.
+- Kernel-sealed memfd-Images mit read-only Descriptor-Pinning, vollständigem SHA256 und exakter physischer Review-Bindung für Snapshot, Rootfs und Launcher-Inventar.
+- Worker-Schema v4: explizite Imagepflicht bei neuer synchronisierter Projektregistrierung, kein Rückfall auf ältere Review-Pfade; alte Receipts bleiben historisch, keine automatische Aufwertung.
+- Tatsächlicher Drei-UID-IPC-Test mit Image-Review, Gesamtfreigabe, erneut erzeugten und gepinnten Image-Bytes, Antwortverlust und Widerruf. Keine Ausführung.
+- ROMFS ist ein beschränktes Referenzprofil; SquashFS/dm-verity, Kernel-Mount-Abnahme, vollständige Host-Runtime-Attestation und Live-Fencing stehen aus.
+
 ## v0.11.3-draft – 2026-12-13
 
 - v0.11.2 als Entwicklungsbaseline freigegeben; produktive API-/Worker-Ausführung gesperrt.

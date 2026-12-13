@@ -212,11 +212,11 @@ def test_worker_v2_migration(physical_ledger):
     l,args=physical_ledger;j=args[0];review=prepare_review(*args)
     l.provision_physical(j.digest,review.digest,*args); old=l.admit(j)
     with l._transaction() as c:
-        for table in ('sync_receipts','sync_approvals','sync_proposals','sync_acks','sync_projects'):c.execute('DROP TABLE '+table)
+        for table in ('image_projects','sync_receipts','sync_approvals','sync_proposals','sync_acks','sync_projects'):c.execute('DROP TABLE '+table)
         c.execute('PRAGMA user_version=2')
     s=reopen(WorkerFenceService(l))
     with s.ledger._transaction() as c:
-        assert c.execute('PRAGMA user_version').fetchone()==(3,)
+        assert c.execute('PRAGMA user_version').fetchone()==(4,)
         assert c.execute('SELECT count(*) FROM sync_projects').fetchone()==(0,)
     assert s.ledger.inspect(j)==old
     with pytest.raises(ProtocolError):s.admit(j)

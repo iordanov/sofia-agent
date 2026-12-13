@@ -29,3 +29,7 @@ v0.11.2: tests/security/test_sealed_materialization.py prüft tatsächliche Linu
 
 
 v0.11.3: `tests/integration/test_fence_coordinator.py` und `tests/security/test_fence_synchronization.py` prüfen Outbox/ACKs, Guard und Intent, persistente Einmal-Claims, Antwortverlust, Widerruf, Operator-Identität, Gesamtfreigabe, kombinierte Receipts und versiegelte Archive. Referenz-Standardlauf als Nicht-Root: 930 passed, 12 skipped. Neun separate UID-Harness-Fälle (inkl. neuem Drei-UID-Test) und drei Live-Sandbox-Fälle werden im Standardlauf übersprungen. Nur in einer isolierten Testumgebung dürfen UID-Harness-Fälle mit administrativer Privilegienabgabe an Nicht-Root-Kinder geprüft werden; kein sudo auf dem Gameserver. Keine echten Worker-Jobs, kein API-Aufruf.
+
+### v0.11.4 – Verified Images
+
+`python -m pytest -q tests/security/test_verified_images.py` prüft echte Linux-Seals, ROMFS-Builder, unabhängigen Parser, vollständige Baumgleichheit, Imageaustausch, Review, Migration und Pinning. Keine Mounts oder echten Build-Befehle. Der Drei-UID-Test `test_real_three_uid_sync_end_to_end[verified-images]` gehört ausschließlich in die isolierte Referenz-Harness/VM mit Privilege Drop; auf dem Gaming-Server als normaler Benutzer testen. Die drei Live-Sandbox-Tests bleiben deaktiviert.

@@ -2,7 +2,7 @@
 
 Gentoo Remote Development and Administration System
 
-## Stand v0.11.3-draft (Fence-Synchronisation und Gesamtfreigabe)
+## Stand v0.11.4-draft (Verifizierte unveränderliche Images)
 
 KI-gestützte, kontrollierte Softwareentwicklung und Systemanalyse unter Linux. Der Agent soll mit einem separaten, unprivilegierten Benutzerkonto arbeiten. Ausführung erfolgt nur innerhalb autorisierter Grenzen und einer technisch erzwungenen Isolation.
 
@@ -93,3 +93,12 @@ v0.11.2 ist als Entwicklungsbaseline freigegeben, ausdrücklich ohne produktive 
 ## Lizenz
 
 Noch nicht festgelegt. Dieses Repository soll zunächst privat bleiben. Keine Veröffentlichung oder Weitergabe ohne Entscheidung des Projektinhabers.
+
+## v0.11.4 – Verifizierte unveränderliche Images (Entwurf)
+
+v0.11.3 ist ausschließlich als Entwicklungsbaseline freigegeben. Der Offline-ROMFS-Builder erzeugt echte, deterministische Dateisystem-Format-Bytes aus SealedTree-Inventaren. Ein eigenständiger Parser verifiziert sämtliche Einträge, Links, Modi, Inhalte, Prüfsummen und Padding. Die versiegelten Image-FDs sind weder Mount- noch Ausführungsberechtigungen. Worker-Schema v4 erlaubt eine einmalige Imagepflicht bei neuer synchronisierter Projektregistrierung. Der genaue Image-Nachweis wird Teil der durch den separaten Operator genehmigten physischen Review; der lokale Worker kann nach erneuter Prüfung und aktuellem Fence drei Read-only-FDs pinnen. Der Standard-Offline-Dienst bleibt unverändert. Kein Host-Mount, kein produktiver Job/API-Aufruf. ROMFS ist ein begrenztes Referenzformat, kein vollständiges Gentoo-Rootfs oder Live-Integritätsnachweis.
+
+- [Verifizierte Images v0.11.4 (PDF)](docs/releases/v0.11.4/Verifizierte-Images.pdf)
+- [Editierbare Dokumentation](docs/validation/v0.11.4/Verifizierte-Images.md)
+- [Testbericht](docs/validation/v0.11.4/Testbericht.txt)
+- [VM-Abnahmeplan](deployment/gentoo/VM-ABNAHME-v0.11.4.md)

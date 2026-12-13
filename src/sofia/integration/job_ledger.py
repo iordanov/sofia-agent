@@ -36,7 +36,7 @@ class AdmissionLedger:
         if initialize is True:
             os.close(_file(self.path,exclusive=True))
             with self._transaction(check=False) as c:
-                c.execute(f'PRAGMA application_id={APP_ID}'); c.execute('PRAGMA user_version=3')
+                c.execute(f'PRAGMA application_id={APP_ID}'); c.execute('PRAGMA user_version=4')
                 c.execute('CREATE TABLE binding(id INTEGER PRIMARY KEY CHECK(id=1), digest TEXT NOT NULL)')
                 c.execute('INSERT INTO binding VALUES(1,?)',(self.binding,))
                 c.execute('CREATE TABLE fences(project TEXT PRIMARY KEY, token INTEGER NOT NULL CHECK(token>0), job TEXT) WITHOUT ROWID')
@@ -44,6 +44,7 @@ class AdmissionLedger:
                 c.execute('CREATE TABLE claims(action TEXT PRIMARY KEY REFERENCES grants(action), project TEXT NOT NULL REFERENCES fences(project), token INTEGER NOT NULL, job TEXT NOT NULL UNIQUE, approval TEXT NOT NULL UNIQUE, admitted INTEGER NOT NULL, receipt TEXT NOT NULL, UNIQUE(project,token)) WITHOUT ROWID')
                 self._create_physical_table(c)
                 self._create_sync_tables(c)
+                self._create_image_tables(c)
         elif initialize is not False:
             raise ProtocolError('Explicit initialization required')
         with self._transaction(allow_migration=True) as c:
@@ -55,6 +56,9 @@ class AdmissionLedger:
             if c.execute('PRAGMA user_version').fetchone()==(2,):
                 self._create_sync_tables(c)
                 c.execute('PRAGMA user_version=3')
+            if c.execute('PRAGMA user_version').fetchone()==(3,):
+                self._create_image_tables(c)
+                c.execute('PRAGMA user_version=4')
 
     @staticmethod
     def _create_physical_table(c):
@@ -67,6 +71,13 @@ class AdmissionLedger:
         c.execute('CREATE TABLE sync_proposals(project TEXT NOT NULL, token INTEGER NOT NULL, job BLOB NOT NULL CHECK(length(job)<=131072), review BLOB NOT NULL CHECK(length(review)<=131072), digest TEXT NOT NULL UNIQUE, PRIMARY KEY(project,token), FOREIGN KEY(project,token) REFERENCES sync_acks(project,token)) WITHOUT ROWID')
         c.execute('CREATE TABLE sync_approvals(project TEXT NOT NULL, token INTEGER NOT NULL, human_uid INTEGER NOT NULL, digest TEXT NOT NULL, approved INTEGER NOT NULL, record BLOB NOT NULL CHECK(length(record)<=4096), PRIMARY KEY(project,token), FOREIGN KEY(project,token) REFERENCES sync_proposals(project,token)) WITHOUT ROWID')
         c.execute('CREATE TABLE sync_receipts(action TEXT PRIMARY KEY REFERENCES claims(action), digest TEXT NOT NULL UNIQUE, record BLOB NOT NULL CHECK(length(record)<=4096)) WITHOUT ROWID')
+
+    @staticmethod
+    def _create_image_tables(c):
+        c.execute('CREATE TABLE image_projects(project TEXT PRIMARY KEY REFERENCES sync_projects(project)) WITHOUT ROWID')
+
+    def _image_required(self,c,project):
+        return c.execute('SELECT 1 FROM image_projects WHERE project=?',(project,)).fetchone() is not None
 
     def _managed(self,c,project):
         return c.execute('SELECT 1 FROM sync_projects WHERE project=?',(project,)).fetchone() is not None
@@ -83,7 +94,7 @@ class AdmissionLedger:
                 raise ProtocolError('Unsafe journal')
             c.execute('PRAGMA synchronous=FULL'); c.execute('BEGIN IMMEDIATE')
             if check and (c.execute('PRAGMA application_id').fetchone()!=(APP_ID,) or
-                    c.execute('PRAGMA user_version').fetchone() not in (((1,),(2,),(3,)) if allow_migration else ((3,),)) or
+                    c.execute('PRAGMA user_version').fetchone() not in (((1,),(2,),(3,),(4,)) if allow_migration else ((4,),)) or
                     c.execute('SELECT digest FROM binding WHERE id=1').fetchone()!=(self.binding,)):
                 raise ProtocolError('Worker ledger binding mismatch')
             yield c

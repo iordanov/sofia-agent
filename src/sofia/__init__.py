@@ -1,1 +1,1 @@
-"""Sofia Agent: offline fence synchronization and review; live API and worker disabled."""
+"""Sofia Agent: verified offline filesystem images; live API and worker disabled."""

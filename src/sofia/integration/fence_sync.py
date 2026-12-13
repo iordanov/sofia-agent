@@ -13,7 +13,8 @@ from sofia.adapters.outbound.storage import SQLiteUnitOfWork
 from .protocol import decode, fields, integer, ident, nonce, ProtocolError
 from .job_contract import JobBinding, MAX_INT, bind_pending_job
 from .job_ledger import AdmissionLedger, MAX_CLAIMS, MAX_PROJECTS
-from .materialization import prepare_review
+from .materialization import prepare_review, PhysicalReview
+from .image_contract import prepare_image_review, validate_image_review, pin_images
 from .job_ipc import check_receipt
 from .rpc import call
 from .config import absolute
@@ -91,6 +92,7 @@ def _read_proposal(ledger, c, project, token):
             review.get('job') != job.digest.value or review.get('execution_enabled') is not False or
             row[2] != digest):
         raise ProtocolError('Proposal binding mismatch')
+    validate_image_review(review, ledger._image_required(c,project))
     return job, review, row[1], digest, ack
 
 
@@ -155,16 +157,18 @@ class WorkerFenceService:
             raise ProtocolError('Worker ledger required')
         self.ledger = ledger
 
-    def register_project(self, project, human_uid):
+    def register_project(self, project, human_uid, *, require_images=False):
         """One-way local opt-in. Existing legacy grants lose admission authority."""
         l = self.ledger
         ident(project,ProjectId); _uid(human_uid)
-        if human_uid in (l.agent_uid,l.worker_uid):
+        if type(require_images) is not bool or human_uid in (l.agent_uid,l.worker_uid):
             raise ProtocolError('Independent human identity required')
         with l._transaction() as c:
             if c.execute('SELECT count(*) FROM sync_projects').fetchone()[0] >= MAX_PROJECTS:
                 raise ProtocolError('Project quota reached')
             c.execute('INSERT INTO sync_projects VALUES(?,?)',(project,human_uid))
+            if require_images:
+                c.execute('INSERT INTO image_projects VALUES(?)',(project,))
             c.execute('UPDATE fences SET job=NULL WHERE project=?',(project,))
 
     def human_uid(self, project):
@@ -199,10 +203,11 @@ class WorkerFenceService:
             c.execute('INSERT INTO sync_acks VALUES(?,?,?,?)',(p,t,req['request_id'],canonical(ack)))
             return ack
 
-    def stage_physical(self, job, snapshot_bytes, snapshot, rootfs, launchers, toolchain, sandbox, config):
+    def stage_physical(self, job, snapshot_bytes, snapshot, rootfs, launchers, toolchain, sandbox, config, *, images=None):
         """Worker-local staging recomputes physical evidence; never a grant."""
         l=self.ledger
-        review=prepare_review(job,snapshot_bytes,snapshot,rootfs,launchers,toolchain,sandbox,config)
+        args=(job,snapshot_bytes,snapshot,rootfs,launchers,toolchain,sandbox,config)
+        review=prepare_review(*args) if images is None else prepare_image_review(images,*args)
         # Enforce the worker identity as in the v0.11.2 physical ledger.
         if (config.agent_uid!=l.agent_uid or config.worker_uid!=l.worker_uid or config.worker_gid!=os.getegid()):
             raise ProtocolError('Physical review identity mismatch')
@@ -212,6 +217,7 @@ class WorkerFenceService:
         with l._transaction() as c:
             l._check_time(o)
             ack=_current_ack(l,c,p,t)
+            validate_image_review(_decode_exact(review.raw),l._image_required(c,p))
             if l._current(c,p)!=(t,None):
                 raise ProtocolError('Fence already granted')
             digest=_proposal_digest(job,review.raw,ack)
@@ -256,6 +262,33 @@ class WorkerFenceService:
             c.execute('INSERT INTO sync_approvals VALUES(?,?,?,?,?,?)',(project,token,peer_uid,digest,now,canonical(record)))
             c.execute('UPDATE fences SET job=? WHERE project=? AND token=?',(job.digest.value,project,token))
             return record
+
+    def pin_approved_images(self, images, job, snapshot_bytes, snapshot, rootfs, launchers, toolchain, sandbox, config):
+        """Check current registered review and return read-only sealed FDs.
+
+        Local trusted interface, not RPC. A pin is historical once the fence
+        changes, and never authorizes a mount or execution.
+        """
+        l=self.ledger; o=job.data
+        review=prepare_image_review(images,job,snapshot_bytes,snapshot,rootfs,launchers,toolchain,sandbox,config)
+        if (config.agent_uid!=l.agent_uid or config.worker_uid!=l.worker_uid or
+                config.worker_gid!=os.getegid() or o['epoch']!=l.epoch):
+            raise ProtocolError('Image review identity mismatch')
+        pins=None
+        try:
+            with l._transaction() as c:
+                l._check_time(o)
+                if (not l._image_required(c,o['project']) or l._current(c,o['project'])!=(o['fence'],job.digest.value)):
+                    raise ProtocolError('Current approved image fence required')
+                verify_current_approval(l,c,job)
+                if c.execute('SELECT digest,record FROM physical_reviews WHERE action=?',(o['action'],)).fetchone()!=(review.digest.value,review.raw):
+                    raise ProtocolError('Exact image review not approved')
+                pins=pin_images(review,images,snapshot,rootfs,launchers)
+            result,pins=pins,None
+            return result
+        finally:
+            if pins is not None:
+                pins.close()
 
     def admit(self, job):
         return self.ledger._admit(job,synchronized=True)

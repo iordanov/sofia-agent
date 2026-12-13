@@ -7,6 +7,7 @@ from sofia.domain import ProjectId
 from sofia.adapters.outbound.development.manifest import canonical
 from .protocol import request, receive, send, reply, fields, integer, ident, ProtocolError
 from .config import absolute, trusted_ancestors
+from .image_contract import validate_image_review
 
 
 def handle_fence(connection, service):
@@ -66,6 +67,7 @@ def operator_review(path, worker_uid, project, token):
             type(review) is not dict or review.get('job')!=job.digest.value or
             review.get('execution_enabled') is not False or data['execution_enabled'] is not False):
         raise ProtocolError('Invalid proposal response')
+    validate_image_review(review, 'image_attestation' in review)
     fields(ack,('protocol','status','epoch','project','fence','request_id','execution_enabled','receipt'))
     check_ack(ack,{'epoch':job.data['epoch'],'project':project,'fence':token,'request_id':ack['request_id']})
     if data['proposal']!=_proposal_digest(job,canonical(review),ack):

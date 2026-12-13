@@ -231,7 +231,8 @@ def test_agent_v5_migration(tmp_path):
         assert u._run('SELECT count(*) FROM fence_admissions',()).fetchone()==(0,)
 
 
-def test_real_three_uid_sync_end_to_end():
+@pytest.mark.parametrize('image_mode',[False,True],ids=['legacy','verified-images'])
+def test_real_three_uid_sync_end_to_end(image_mode):
     """Root only drops fixture subprocess privileges; all services are nonroot.
 
     Actual SQLite agent guard + pending Intent, separate worker ledger, actual
@@ -259,7 +260,7 @@ from sofia.integration.fence_sync import WorkerFenceService
 from sofia.integration.fence_ipc import serve_fences
 p=Path(sys.argv[1]);epoch=sys.argv[2];project=sys.argv[3];new=sys.argv[4]=='yes'
 l=AdmissionLedger(p/'state',65534,epoch,initialize=new);s=WorkerFenceService(l)
-if new:s.register_project(project,1)
+if new:s.register_project(project,1,require_images=sys.argv[5]=='yes')
 serve_fences(p/'run/fence.sock',65534,s)
 '''
         stage_code='''from pathlib import Path
@@ -281,7 +282,14 @@ with ExitStack() as stack:
   finally:os.close(fd)
  snap=stack.enter_context(seal_virtual_snapshot(raw,Digest.of(raw)));root=capture(p/'rootfs');launch=capture(p/'launchers')
  conf=WorkerConfig(65534,2,65534,Path('/var/lib/sofia/worker-images/reference'),Path('/var/lib/sofia/worker-inputs/reference'),Path('/sys/fs/cgroup/sofia'),snap.digest)
- print(s.stage_physical(job,raw,snap,root,launch,(q/'toolchain').read_bytes(),(q/'sandbox').read_bytes(),conf))
+ from sofia.integration.image_contract import build_images
+ images=stack.enter_context(build_images(snap,root,launch)) if sys.argv[2] in ('yes','pin') else None
+ args=(job,raw,snap,root,launch,(q/'toolchain').read_bytes(),(q/'sandbox').read_bytes(),conf)
+ if sys.argv[2]=='pin':
+  with s.pin_approved_images(images,*args) as pinned:
+   assert all(os.pread(fd,8,0)==b'-rom1fs-' for fd in pinned.fds)
+   print('PINNED_OFFLINE')
+ else: print(s.stage_physical(*args,images=images))
 '''
         agent_code='''import sys,os,json
 from pathlib import Path
@@ -355,7 +363,7 @@ except Exception:sys.exit(2)
         def run(code,uid,*args):
             return subprocess.run([sys.executable,'-c',code,str(p),*args],user=uid,group=gid,extra_groups=[],env=env,capture_output=True,text=True,timeout=12)
         def start(new):
-            proc=spawn(server,worker,EPOCH,str(P.id),'yes' if new else 'no',stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
+            proc=spawn(server,worker,EPOCH,str(P.id),'yes' if new else 'no','yes' if image_mode else 'no',stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
             try:
                 deadline=time.monotonic()+8
                 while not (p/'run/fence.sock').exists():
@@ -373,17 +381,21 @@ except Exception:sys.exit(2)
             ap=spawn(agent_code,agent,EPOCH,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
             assert select.select([ap.stdout],[],[],12)[0], 'agent readiness timeout'
             assert ap.stdout.readline().strip()=='READY'
-            staged=run(stage_code,worker);assert staged.returncode==0,staged.stderr
+            staged=run(stage_code,worker,'yes' if image_mode else 'no');assert staged.returncode==0,staged.stderr
             digest=staged.stdout.strip()
             assert run(client,agent,'review').returncode==2
             assert run(client,agent,'approve',digest).returncode==2
             assert run(client,3,'review').returncode==2
             review=run(client,human,'review');assert review.returncode==0,review.stderr
-            assert json.loads(review.stdout)['proposal']==digest
+            review_data=json.loads(review.stdout);assert review_data['proposal']==digest
+            assert ('image_attestation' in review_data['physical_review']) is image_mode
             assert run(client,human,'approve','b'*64).returncode==2
             approved=run(client,human,'approve',digest);assert approved.returncode==0,approved.stderr
             ack=json.loads(approved.stdout);assert ack['human_uid']==human
             assert json.loads(run(client,human,'approve',digest).stdout)==ack
+            if image_mode:
+                pinned=run(stage_code,worker,'pin');assert pinned.returncode==0,pinned.stderr
+                assert pinned.stdout.strip()=='PINNED_OFFLINE'
             assert json.loads(run(client,human,'admit_synced_offline').stdout)['error']=='OPERATION_DISABLED'
             assert json.loads(run(client,agent,'execute').stdout)['error']=='OPERATION_DISABLED'
             out,err=ap.communicate('approved\n',timeout=12);assert ap.returncode==0,err

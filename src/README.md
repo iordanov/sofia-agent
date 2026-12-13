@@ -22,3 +22,7 @@ v0.11.2: infrastructure/linux/sealed_tree.py enthält die reine Linux-Erfassung,
 
 
 v0.11.3: `integration/fence_sync.py` enthält den Offline-FenceCoordinator und WorkerFenceService (Agent-Schema v6, Worker-Schema v3); `fence_ipc.py` ist der getrennte UID-authentifizierte Kanal, `fence_operator.py` das manuelle Review-CLI. `infrastructure/linux/mount_sources.py` und `integration/mount_contract.py` erzeugen versiegelte, nicht mountbare Archivkandidaten. Kein Import in die Standardkomposition und kein Live-Launcher.
+
+### v0.11.4: Offline-Dateisystem-Images
+
+`infrastructure/linux/romfs_image.py` erzeugt und versiegelt ROMFS-Format-Bytes, `romfs_verify.py` verifiziert unabhängig die vollständige kanonische Verzeichnisstruktur und alle Dateiinhalte. `integration/image_contract.py` bindet drei Image-Nachweise an die PhysicalReview. `WorkerFenceService.register_project(..., require_images=True)` registriert ein neues Imagepflicht-Projekt; `stage_physical(..., images=...)` bindet den Nachweis, `pin_approved_images(...)` prüft die aktuelle unabhängige Freigabe und hält read-only FDs. Keine neuen RPC-Ausführungsrouten; kein Mount oder produktiver Job. Agent-Schema v6 unverändert, Worker-Schema v4.
