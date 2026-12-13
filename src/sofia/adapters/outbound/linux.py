@@ -1,8 +1,8 @@
 """Experimental ExecutionPort adapter; no production composition or remote listener.
 
 Rechecks committed intent, strict policy, exact action, proof, limits, and consumed
-approval. Replay state is process local; a durable ledger and worker IPC are still
-required. Build/Test authorization is checked but dispatch is deliberately blocked
+approval. Persistent stores can claim dispatch and record observations; fake stores
+retain process-local replay state. Authenticated worker IPC is still required. Build/Test authorization is checked but dispatch is deliberately blocked
 until the worker is in a separate process with authenticated transport.
 """
 from dataclasses import dataclass
@@ -39,7 +39,7 @@ class BoundaryAuthorizer:
         self.security = SecurityService(uow, engine)
         self.engine = engine
 
-    def verify(self, spec):
+    def verify(self, spec, *, claim=False):
         if type(spec) is not AuthorizedAction or spec.action.kind not in {
                 ActionKind.READ_FILE, ActionKind.SYSTEM_STATUS, ActionKind.BUILD, ActionKind.TEST}:
             raise SandboxUnavailable('Unsupported execution action')
@@ -78,6 +78,8 @@ class BoundaryAuthorizer:
                 if len(matches) != 1:
                     raise SandboxUnavailable('Pinned command missing')
                 argv = matches[0]
+            if claim and hasattr(self.uow.intents, "claim_dispatch"):
+                self.uow.intents.claim_dispatch(task.id, task.intent)
             return project, argv
 
 
@@ -95,7 +97,7 @@ class LinuxExecutionAdapter:
 
     def start(self, spec):
         try:
-            project, argv = self.authorizer.verify(spec)
+            project, argv = self.authorizer.verify(spec, claim=True)
             if os.getuid() == 0 or os.geteuid() == 0 or os.getuid() != os.geteuid():
                 raise SandboxUnavailable('Unprivileged agent identity required')
             binding = next((b for b in self.bindings if b.project == project.id and b.root_id == project.root_id), None)
@@ -119,6 +121,10 @@ class LinuxExecutionAdapter:
                 # Never put agent state in the worker supervisor's process. The
                 # standalone SandboxWorker is deliberately not callable here.
                 raise SandboxUnavailable('Authenticated worker transport not implemented')
+            if hasattr(self.authorizer.uow.intents, 'record_observed'):
+                with self.authorizer.uow.transaction():
+                    self.authorizer.uow.intents.record_observed(action.task_id,
+                        ExecutionIntent(action.id, action.digest, spec.evidence), result)
             with self._lock:
                 self._observed[(action.digest, spec.evidence)] = result
             return result
@@ -129,6 +135,9 @@ class LinuxExecutionAdapter:
     def inspect(self, intent):
         if type(intent) is not ExecutionIntent:
             return None
+        if hasattr(self.authorizer.uow.intents, "observed"):
+            with self.authorizer.uow.transaction():
+                return self.authorizer.uow.intents.observed(intent)
         with self._lock:
             result = self._observed.get((intent.action_digest, intent.authorization_evidence))
             return result if result is not None and result.action_id == intent.action_id else None

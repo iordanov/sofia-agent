@@ -2,13 +2,19 @@
 
 Gentoo Remote Development and Administration System
 
-## Stand v0.7.0-draft (KI-Integration)
+## Stand v0.8.0-draft (Persistent Memory)
 
 KI-gestützte, kontrollierte Softwareentwicklung und Systemanalyse unter Linux. Der Agent soll mit einem separaten, unprivilegierten Benutzerkonto arbeiten. Ausführung erfolgt nur innerhalb autorisierter Grenzen und einer technisch erzwungenen Isolation.
 
 Die Anforderungs- und Architekturphase sind als Entwurf dokumentiert. Das Domain Model v0.3.0 ist als Entwicklungsbaseline freigegeben. Der Application Core implementiert Use-Cases, Ports, Freigaben, Orchestrierung und Recovery mit rein simulierten Adaptern. Keine produktive Ausführung, kein echter Modellaufruf und keine Serverinstallation. v0.4.0 ist als Entwicklungsbaseline freigegeben. Die Security Engine v0.5.0 ergänzt projektbezogene Rollen, Payload-Allowlisting, einen Authentifizierungsvertrag und Kontextfilter. Nur die strikte Test-Komposition `compose_secure_for_tests` nutzt diese Regeln vollständig; kein produktiver Startpfad. v0.5.0 wurde als Entwicklungsbaseline freigegeben. v0.6.0 ergänzt Linux-Primitiven und einen experimentellen, nicht produktiv verdrahteten Worker. Keine Serverinstallation oder produktive Ausführung; die Live-Isolationsabnahme steht aus.
 
 v0.6.0 ist als Entwicklungsbaseline freigegeben, nicht für den produktiven Worker-Betrieb. v0.7.0 ergänzt einen kontrollierten OpenAI-Responses-Adapter, einen alternativen Backend-Vertrag, strukturierte Aktionsvorlagen, Token-/Kostenschätzung und atomaren prozesslokalen Versand-Replay-Schutz. Kein produktiver Composition Root, kein echter API-Aufruf, keine Serverinstallation. Der Live-Transport ist standardmäßig deaktiviert.
+
+v0.7.0 wurde als Entwicklungsbaseline freigegeben, ausdrücklich ohne produktive API- oder Worker-Freigabe. v0.8.0 ergänzt SQLite-Repositories, zwei überprüfte Schema-Migrationen, transaktionale Budget-/Versandbindung, persistente Intents und Beobachtungen, Projektwissen, Audit-Ereignisse und lokale prozessübergreifende Sperren mit Fencing-Token. Recovery bewahrt offene Intents und sperrt ungeklärte Budgets. Backups und Restores sind nur zur Inspektion freigegeben; kein Wiederaufleben alter Freigaben. Kein produktiver Composition Root oder Dienststart.
+
+- [Persistent Memory v0.8.0 (PDF)](docs/releases/v0.8.0/Persistent-Memory.pdf)
+- [Editierbare Persistenzdokumentation](docs/persistence/v0.8.0/Persistent-Memory.md)
+- [Testbericht](docs/persistence/v0.8.0/Testbericht.txt)
 
 - [KI-Integration v0.7.0 (PDF)](docs/releases/v0.7.0/KI-Integration.pdf)
 - [Editierbare KI-Dokumentation](docs/model/v0.7.0/KI-Integration.md)

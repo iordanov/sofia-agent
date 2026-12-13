@@ -37,7 +37,7 @@ class ModelRequestRepository(Protocol):
     def claim_dispatch(self, request: ActionId) -> None:
         """Atomically consume pending dispatch, once; no reset on ambiguous result."""
         ...
-    def claim(self, request: ActionId) -> None:
+    def claim(self, request: ActionId, task: TaskId | None = None, reservation: int | None = None) -> None:
         """Unique request ID; duplicate is a conflict, including after failure."""
         ...
 class IntentRepository(Protocol):

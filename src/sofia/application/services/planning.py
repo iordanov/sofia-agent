@@ -36,7 +36,7 @@ class PlanningService(Core):
                     consumed = self.approvals.consume(scope, project, request, approval_id)
                 except NotFound:
                     raise ApprovalInvalid('Approval unavailable') from None
-                self.uow.model_requests.claim(request.id)
+                self.uow.model_requests.claim(request.id, task.id, reservation)
                 self.uow.budgets.save(task.id, before, after)
                 proof = Digest.canonical({'request': request.digest.value, 'approval': str(consumed.id),
                                           'policy': policy.version.value, 'actor': str(scope.actor), 'reservation': reservation})

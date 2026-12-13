@@ -44,6 +44,8 @@ class ControlledModelProvider:
                 self._security.check_context(target.encode('ascii'))
                 action = Action(ActionId(UUID(int=index+1)),task.id,project.id,template.kind,template.payload)
                 require(self._security.evaluate(policy,spec.scope,project,action) in (Decision.ALLOW,Decision.REVIEW))
+            if hasattr(self._uow.model_requests, "assert_binding"):
+                self._uow.model_requests.assert_binding(spec.action.id, task.id, reservation)
             self._uow.model_requests.claim_dispatch(spec.action.id)
             self._uow.audit.append(AuditEvent(spec.scope, task.id, task.revision, 'model_dispatched',
                                              self._clock.now(), spec.action.id, proof))

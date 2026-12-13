@@ -57,7 +57,7 @@ class _Budgets(_Repo):
         self.data[task] = after
 
 class _Requests(_Repo):
-    def claim(self, request):
+    def claim(self, request, task=None, reservation=None):
         self.insert(request, True)
     def claim_dispatch(self, request):
         if self.get(request) is not True:

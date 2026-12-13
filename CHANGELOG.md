@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.8.0-draft – 2026-12-13
+
+- v0.7.0 als Entwicklungsbaseline freigegeben (GitHub develop 07c4cca), ohne produktive API-/Worker-Freigabe.
+- SQLite-Adapter, kanonischer JSON-Codec, Migrationen v1/v2, projektgebundene Repositories, Budget-Ledger und persistente Dispatch-/Beobachtungsnachweise.
+- Prozessübergreifende Projektsperren, lokales Fencing, Recovery-Scan, Audit, geschütztes Projektwissen und quarantänisierte Backup-/Restore-Kopien.
+- Reale Datenbank-, Prozessabsturz- und Negativtests. Keine produktive Komposition, keine Live-API-/Worker-Ausführung.
+
 ## v0.7.0-draft – 2026-12-13
 
 - v0.6.0 als Entwicklungsbaseline freigegeben, ausdrücklich ohne produktive Worker-Freigabe.

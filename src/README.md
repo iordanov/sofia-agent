@@ -5,3 +5,5 @@
 `sofia.infrastructure.linux`: Kernel- und Worker-Primitiven ohne Kernimporte. `sofia.adapters.inbound.unix_peer`: UID-Mapping; `sofia.adapters.outbound.linux`: experimentelle Ausführungsgrenze. Nicht produktiv verdrahtet; keine aktive Serverkomposition.
 
 `sofia.adapters.outbound.model`: Provider-neutraler Backend-Vertrag, lokaler Parser, kontrollierter Provider und OpenAI-Responses-Transport. Kein produktiver Startpfad. Die Application-Ports und PlanningService unterscheiden bekannte abgelehnte Nutzung von unbekanntem Verbrauch; Versandfreigabe ist transaktional und zunächst nur In-Memory.
+
+`sofia.adapters.outbound.storage`: SQLite-UnitOfWork, Domain-JSON-Codec, Migrationen und Repositories. `SQLiteUnitOfWork(directory)` erwartet ein geschütztes lokales Verzeichnis; Registrierung nur über vertrauenswürdigen Code. Keine produktive Composition Root. Die Model- und Linux-Adapter können persistente Einmal-Ansprüche nutzen; Fakes bleiben für Regressionen erhalten.

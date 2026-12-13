@@ -3,3 +3,7 @@
 `python -m pytest -q` aus dem Repository-Stamm. `unit/` enthält Domain-, Application- und reine Security-Prüfungen. `integration/` verbindet die Anwendung mit transaktionalen In-Memory-Adaptern und dem strikten Security-Gateway. Keine echte Shell und kein Netzwerk. `security/test_linux_infrastructure.py` prüft echte lokale Kernel-Primitiven sowie kontrollierte synthetische Prozesse; keine echte Worker-Isolation. Drei VM-Tests sind standardmäßig übersprungen (siehe deployment/gentoo/README.md). Optional: `python -m coverage run --branch --source=sofia -m pytest -q` und `python -m coverage report -m`.
 
 `unit/test_model_contracts.py` und `integration/test_model_provider.py` testen den KI-Provider mit simuliertem Transport; keine echten Schlüssel, keine realen Modellaufrufe und keine API-Kosten. HTTPSConnection wird in Transporttests ersetzt. Die drei Live-VM-Tests bleiben standardmäßig deaktiviert.
+
+## v0.8.0
+
+`tests/integration/test_sqlite_storage.py`: temporäre reale SQLite-Datenbanken, kanonischer Codec, Migrationen, atomare Freigaben/Budget, Replay, lokales Fencing, Prozessabsturz, Recovery, Backup-Quarantäne, projektgebundenes Wissen und simulierte Provider-Integration. Kein API-Schlüssel und keine Live-Sandbox erforderlich. Als normaler Benutzer ausführen: `python -m pytest -q`. Die drei optionalen Live-VM-Tests bleiben standardmäßig deaktiviert.
