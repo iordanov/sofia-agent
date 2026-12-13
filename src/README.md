@@ -19,3 +19,6 @@
 - v0.11.1: `sofia.integration.job_contract`, `job_ledger`, `job_ipc` sind separat testbare Offline-Job-Zulassungsgrenzen. Kein Import in den produktiven oder bisherigen Offline-Composition-Root; keine Sandbox- oder API-Ausführung.
 
 v0.11.2: infrastructure/linux/sealed_tree.py enthält die reine Linux-Erfassung, memfd-Seals und den Offline-Export. integration/materialization.py verbindet physische Inventare mit JobBinding und einer separat zu genehmigenden PhysicalReview. Lokale Registrierung im AdmissionLedger Schema 2; keine Ausführung oder RPC-Route.
+
+
+v0.11.3: `integration/fence_sync.py` enthält den Offline-FenceCoordinator und WorkerFenceService (Agent-Schema v6, Worker-Schema v3); `fence_ipc.py` ist der getrennte UID-authentifizierte Kanal, `fence_operator.py` das manuelle Review-CLI. `infrastructure/linux/mount_sources.py` und `integration/mount_contract.py` erzeugen versiegelte, nicht mountbare Archivkandidaten. Kein Import in die Standardkomposition und kein Live-Launcher.

@@ -86,7 +86,7 @@ def test_database_v4_migration(store):
     db.chmod(0o600)
     u=SQLiteUnitOfWork(old)
     with u.transaction():
-        assert u._run('PRAGMA user_version',()).fetchone()==(5,)
+        assert u._run('PRAGMA user_version',()).fetchone()==(len(MIGRATIONS),)
         assert u._run('SELECT digest FROM integration_binding',()).fetchone()==('a'*64,)
         assert u._run('SELECT count(*) FROM rpc_claims',()).fetchone()==(0,)
     RpcReplayGuard(u).claim(1,'a'*32)

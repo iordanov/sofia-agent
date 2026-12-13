@@ -1,1 +1,1 @@
-"""Sofia Agent: offline sealed materialization; live API and worker disabled."""
+"""Sofia Agent: offline fence synchronization and review; live API and worker disabled."""

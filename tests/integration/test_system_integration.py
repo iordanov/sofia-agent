@@ -253,7 +253,7 @@ def test_legacy_state_migration_not_adopted(offline):
     path.chmod(0o600)
     u=SQLiteUnitOfWork(conf.state_dir)
     with u.transaction():
-        assert u._run('PRAGMA user_version',()).fetchone()==(5,)
+        assert u._run('PRAGMA user_version',()).fetchone()==(len(MIGRATIONS),)
         assert u._run('SELECT count(*) FROM integration_binding',()).fetchone()==(0,)
     with service_lock(conf),pytest.raises(RevisionConflict): compose_offline(conf)
 

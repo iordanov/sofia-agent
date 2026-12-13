@@ -128,3 +128,22 @@ def verify_approved_review(approved, *args):
     if review.digest != approved:
         raise ProtocolError('Physical review approval mismatch')
     return review
+
+
+def prepare_mount_sources(approved_review, job, snapshot_bytes, snapshot, rootfs, launchers, toolchain, sandbox, config):
+    """Revalidate review, then create sealed deterministic archive *inputs*.
+
+    Returns owned descriptors and an exact preparation record. Neither the
+    archives nor this digest are mountable images or authority to execute.
+    Caller must close the bundle. VM must build and independently attest an
+    actual immutable image and bind that image to a new approval before use.
+    """
+    from .mount_contract import mount_preparation_record
+    from sofia.infrastructure.linux.mount_sources import prepare_archives
+    review=verify_approved_review(approved_review,job,snapshot_bytes,snapshot,rootfs,launchers,toolchain,sandbox,config)
+    bundle=prepare_archives(snapshot,rootfs)
+    try:
+        record=mount_preparation_record(review,bundle)
+        return bundle,record
+    except BaseException:
+        bundle.close(); raise

@@ -2,7 +2,7 @@
 
 Gentoo Remote Development and Administration System
 
-## Stand v0.11.2-draft (Sichere Materialisierung)
+## Stand v0.11.3-draft (Fence-Synchronisation und Gesamtfreigabe)
 
 KI-gestützte, kontrollierte Softwareentwicklung und Systemanalyse unter Linux. Der Agent soll mit einem separaten, unprivilegierten Benutzerkonto arbeiten. Ausführung erfolgt nur innerhalb autorisierter Grenzen und einer technisch erzwungenen Isolation.
 
@@ -21,6 +21,13 @@ v0.10.0 ist als Entwicklungsbaseline freigegeben, ausdrücklich ohne produktive 
 v0.11.0 ist als Entwicklungsbaseline freigegeben, ausdrücklich ohne produktive API- oder Worker-Ausführung. v0.11.1 ergänzt ein separat testbares Job-Zulassungsprotokoll mit SO_PEERCRED, vollständigem kanonischem Job-Digest, unabhängiger lokaler Gesamtfreigabe und persistenter Worker-Fencing-Datenbank. Eine Zulassung ist keine Ausführung, kein Build-Erfolg und kein Live-Isolationsnachweis. Der produktive Composition Root, die Health-IPC und das Hauptschema v5 bleiben unverändert. Kein automatischer Job-Dispatch; kein produktiver Release.
 
 v0.11.1 ist als Entwicklungsbaseline freigegeben, ausdrücklich ohne produktive API-/Worker-Ausführung. v0.11.2 ergänzt vollständige kanonische Datei- und Verzeichnisinventare, Linux-memfd-Seals, FD-basierte Erfassung ohne Symlink-/Mount-Ausbruch, verifizierten Export in private neue Staging-Verzeichnisse und eine separat digestgebundene physische Sandbox-Review. Atomare physische Review-Registrierung im separaten Worker-Ledger Schema v2, mit Migration bestehender v1-Claims ohne implizite Aufwertung. Keine Änderung der Live-Launcher, keine Produktionsfreigabe. Die versiegelten Bytes sind unveränderlich; die exportierten Pfade sind es gegenüber ihrem Eigentümer nicht.
+
+v0.11.2 ist als Entwicklungsbaseline freigegeben, ausdrücklich ohne produktive API-/Worker-Ausführung. v0.11.3 ergänzt einen expliziten Offline-FenceCoordinator unter dem tatsächlichen SQLite-Projektguard, dauerhafte ACKs und Einmal-Dispatch-Claims (Agent-Schema v6), getrennte Worker-Synchronisation und eine unabhängige menschliche Gesamtfreigabe über registrierte Nicht-Root-UIDs (Worker-Schema v3). Der kombinierte historische Zulassungsnachweis bindet Job, Fence-ACK, physische Review und Operator-ACK; er ist kein Ausführungsergebnis. Nur für ausdrücklich registrierte Projekte gilt das neue Protokoll; die bisherige Offline-Komposition bleibt unverändert. Versiegelte deterministische Archive bereiten die spätere Image-Erstellung vor, sind aber keine mountbaren Abbilder. Kein produktiver Start, kein globaler Live-Lease, keine automatisch synchronisierten Offline-Operationen.
+
+- [Fence-Synchronisation und Gesamtfreigabe v0.11.3 (PDF)](docs/releases/v0.11.3/Fence-Synchronisation-Gesamtfreigabe.pdf)
+- [Editierbare Dokumentation](docs/validation/v0.11.3/Fence-Synchronisation-Gesamtfreigabe.md)
+- [Testbericht](docs/validation/v0.11.3/Testbericht.txt)
+- [VM-Abnahmeplan](deployment/gentoo/VM-ABNAHME-v0.11.3.md)
 
 - [Sichere Materialisierung v0.11.2 (PDF)](docs/releases/v0.11.2/Sichere-Materialisierung.pdf)
 - [Editierbare Dokumentation](docs/validation/v0.11.2/Sichere-Materialisierung.md)

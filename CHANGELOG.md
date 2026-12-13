@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.11.3-draft – 2026-12-13
+
+- v0.11.2 als Entwicklungsbaseline freigegeben; produktive API-/Worker-Ausführung gesperrt.
+- Agent-Schema v6: Fence-Outbox, persistente ACKs und an den regulären Dispatch-Claim gebundene Offline-Zulassungsnachweise.
+- Worker-Schema v3: explizite projektbezogene Synchronisation, unabhängige Operator-UID, atomare Gesamtfreigabe und kombinierte historische Receipts. Legacy-Zulassung/Widerruf für registrierte Projekte gesperrt.
+- Separates authentifiziertes Unix-Protokoll; exakte ACK-Wiederholung im selben Guard, neuer Fence nach Guard-Verlust, reine historische Inspektion nach Zulassungsantwortverlust.
+- Normalisierte versiegelte PAX-Archive als Eingaben für spätere Image-Erstellung, noch nicht mountbar; kein Prozessstart.
+- 930 Standardtests bestanden, 12 Skips; alle 9 UID-Harness-Fälle bestanden (939 unterschiedliche Fälle, 65 neue), darunter der neue echte Drei-UID-End-to-End-Test mit injiziertem Antwortverlust. Produktive Abnahme bleibt NO-GO.
+
 ## v0.11.2-draft – 2026-12-13
 
 - v0.11.1 als Entwicklungsbaseline freigegeben; produktive API-/Worker-Ausführung gesperrt.

@@ -36,13 +36,14 @@ class AdmissionLedger:
         if initialize is True:
             os.close(_file(self.path,exclusive=True))
             with self._transaction(check=False) as c:
-                c.execute(f'PRAGMA application_id={APP_ID}'); c.execute('PRAGMA user_version=2')
+                c.execute(f'PRAGMA application_id={APP_ID}'); c.execute('PRAGMA user_version=3')
                 c.execute('CREATE TABLE binding(id INTEGER PRIMARY KEY CHECK(id=1), digest TEXT NOT NULL)')
                 c.execute('INSERT INTO binding VALUES(1,?)',(self.binding,))
                 c.execute('CREATE TABLE fences(project TEXT PRIMARY KEY, token INTEGER NOT NULL CHECK(token>0), job TEXT) WITHOUT ROWID')
                 c.execute('CREATE TABLE grants(action TEXT PRIMARY KEY, project TEXT NOT NULL REFERENCES fences(project), token INTEGER NOT NULL, job TEXT NOT NULL UNIQUE, approval TEXT NOT NULL UNIQUE, UNIQUE(project,token)) WITHOUT ROWID')
                 c.execute('CREATE TABLE claims(action TEXT PRIMARY KEY REFERENCES grants(action), project TEXT NOT NULL REFERENCES fences(project), token INTEGER NOT NULL, job TEXT NOT NULL UNIQUE, approval TEXT NOT NULL UNIQUE, admitted INTEGER NOT NULL, receipt TEXT NOT NULL, UNIQUE(project,token)) WITHOUT ROWID')
                 self._create_physical_table(c)
+                self._create_sync_tables(c)
         elif initialize is not False:
             raise ProtocolError('Explicit initialization required')
         with self._transaction(allow_migration=True) as c:
@@ -51,10 +52,24 @@ class AdmissionLedger:
             if c.execute('PRAGMA user_version').fetchone()==(1,):
                 self._create_physical_table(c)
                 c.execute('PRAGMA user_version=2')
+            if c.execute('PRAGMA user_version').fetchone()==(2,):
+                self._create_sync_tables(c)
+                c.execute('PRAGMA user_version=3')
 
     @staticmethod
     def _create_physical_table(c):
         c.execute('CREATE TABLE physical_reviews(action TEXT PRIMARY KEY REFERENCES grants(action), digest TEXT NOT NULL UNIQUE, record BLOB NOT NULL CHECK(length(record)<=131072)) WITHOUT ROWID')
+
+    @staticmethod
+    def _create_sync_tables(c):
+        c.execute('CREATE TABLE sync_projects(project TEXT PRIMARY KEY, human_uid INTEGER NOT NULL CHECK(human_uid>0)) WITHOUT ROWID')
+        c.execute('CREATE TABLE sync_acks(project TEXT NOT NULL REFERENCES sync_projects(project), token INTEGER NOT NULL CHECK(token>0), request_id TEXT NOT NULL UNIQUE, record BLOB NOT NULL CHECK(length(record)<=4096), PRIMARY KEY(project,token)) WITHOUT ROWID')
+        c.execute('CREATE TABLE sync_proposals(project TEXT NOT NULL, token INTEGER NOT NULL, job BLOB NOT NULL CHECK(length(job)<=131072), review BLOB NOT NULL CHECK(length(review)<=131072), digest TEXT NOT NULL UNIQUE, PRIMARY KEY(project,token), FOREIGN KEY(project,token) REFERENCES sync_acks(project,token)) WITHOUT ROWID')
+        c.execute('CREATE TABLE sync_approvals(project TEXT NOT NULL, token INTEGER NOT NULL, human_uid INTEGER NOT NULL, digest TEXT NOT NULL, approved INTEGER NOT NULL, record BLOB NOT NULL CHECK(length(record)<=4096), PRIMARY KEY(project,token), FOREIGN KEY(project,token) REFERENCES sync_proposals(project,token)) WITHOUT ROWID')
+        c.execute('CREATE TABLE sync_receipts(action TEXT PRIMARY KEY REFERENCES claims(action), digest TEXT NOT NULL UNIQUE, record BLOB NOT NULL CHECK(length(record)<=4096)) WITHOUT ROWID')
+
+    def _managed(self,c,project):
+        return c.execute('SELECT 1 FROM sync_projects WHERE project=?',(project,)).fetchone() is not None
 
     @contextmanager
     def _transaction(self, *, check=True, allow_migration=False):
@@ -68,7 +83,7 @@ class AdmissionLedger:
                 raise ProtocolError('Unsafe journal')
             c.execute('PRAGMA synchronous=FULL'); c.execute('BEGIN IMMEDIATE')
             if check and (c.execute('PRAGMA application_id').fetchone()!=(APP_ID,) or
-                    c.execute('PRAGMA user_version').fetchone() not in (((1,),(2,)) if allow_migration else ((2,),)) or
+                    c.execute('PRAGMA user_version').fetchone() not in (((1,),(2,),(3,)) if allow_migration else ((3,),)) or
                     c.execute('SELECT digest FROM binding WHERE id=1').fetchone()!=(self.binding,)):
                 raise ProtocolError('Worker ledger binding mismatch')
             yield c
@@ -112,6 +127,8 @@ class AdmissionLedger:
             raise ProtocolError('Worker epoch mismatch')
         with self._transaction() as c:
             self._check_time(o)
+            if self._managed(c,o['project']):
+                raise ProtocolError('Synchronized project requires new protocol')
             if c.execute('SELECT 1 FROM grants WHERE action=? OR approval=?',(o['action'],o['approval'])).fetchone():
                 raise ProtocolError('Action or approval already provisioned')
             if c.execute('SELECT count(*) FROM grants').fetchone()[0]>=MAX_CLAIMS:
@@ -153,6 +170,8 @@ class AdmissionLedger:
         """Advance and revoke without granting another job; remote calls cannot add projects."""
         ident(project,ProjectId); integer(token,1,MAX_INT)
         with self._transaction() as c:
+            if self._managed(c,project):
+                raise ProtocolError('Synchronized project requires new protocol')
             if existing_only and self._current(c,project) is None:
                 raise ProtocolError('Unknown worker project')
             self._advance(c,project,token,None)
@@ -160,6 +179,9 @@ class AdmissionLedger:
                     'fence':token,'execution_enabled':False}
 
     def admit(self, job):
+        return self._admit(job, synchronized=False)
+
+    def _admit(self, job, *, synchronized):
         if type(job) is not JobBinding:
             raise ProtocolError('Invalid job')
         o=job.data
@@ -167,6 +189,11 @@ class AdmissionLedger:
             raise ProtocolError('Worker epoch mismatch')
         with self._transaction() as c:
             now=self._check_time(o)
+            if self._managed(c,o['project']) is not synchronized:
+                raise ProtocolError('Wrong admission protocol')
+            if synchronized:
+                from .fence_sync import verify_current_approval
+                verify_current_approval(self,c,job)
             if (self._current(c,o['project'])!=(o['fence'],job.digest.value) or
                     c.execute('SELECT project,token,job,approval FROM grants WHERE action=?',(o['action'],)).fetchone()!=(o['project'],o['fence'],job.digest.value,o['approval'])):
                 raise ProtocolError('Fence or independent approval mismatch')
@@ -178,8 +205,12 @@ class AdmissionLedger:
                 c.execute('INSERT INTO claims VALUES(?,?,?,?,?,?,?)',(o['action'],o['project'],o['fence'],job.digest.value,o['approval'],now,receipt))
             except sqlite3.IntegrityError:
                 raise ProtocolError('Job already admitted') from None
-            return {'protocol':1,'status':'ADMITTED_OFFLINE','job':job.digest.value,'fence':o['fence'],
+            result={'protocol':1,'status':'ADMITTED_OFFLINE','job':job.digest.value,'fence':o['fence'],
                     'admitted':now,'receipt':receipt,'execution_enabled':False}
+            if synchronized:
+                from .fence_sync import persist_synced_receipt
+                return persist_synced_receipt(self,c,job,result)
+            return result
 
     def inspect(self, job):
         """Historical receipt only; never reinstates authority or executes."""

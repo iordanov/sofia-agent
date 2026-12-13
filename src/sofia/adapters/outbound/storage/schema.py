@@ -34,6 +34,8 @@ MIGRATIONS = (
 ),
 ("CREATE TABLE integration_binding(id INTEGER PRIMARY KEY CHECK(id=1), digest TEXT NOT NULL CHECK(length(digest)=64))",),
 ("""CREATE TABLE rpc_claims(uid INTEGER NOT NULL CHECK(uid BETWEEN 1 AND 2147483647), nonce TEXT NOT NULL CHECK(length(nonce)=32 AND nonce NOT GLOB '*[^0-9a-f]*'), PRIMARY KEY(uid,nonce)) WITHOUT ROWID""",),
+("CREATE TABLE fence_sync(project TEXT NOT NULL REFERENCES projects(id), token INTEGER NOT NULL CHECK(token>0), epoch TEXT NOT NULL, worker_uid INTEGER NOT NULL CHECK(worker_uid BETWEEN 1 AND 2147483647), request_id TEXT NOT NULL UNIQUE, ack BLOB CHECK(ack IS NULL OR length(ack)<=4096), PRIMARY KEY(project,token)) WITHOUT ROWID",
+ "CREATE TABLE fence_admissions(action TEXT PRIMARY KEY REFERENCES dispatch_claims(action), project TEXT NOT NULL, token INTEGER NOT NULL, job TEXT NOT NULL UNIQUE, receipt BLOB CHECK(receipt IS NULL OR length(receipt)<=4096), FOREIGN KEY(project,token) REFERENCES fence_sync(project,token)) WITHOUT ROWID",),
 )
 
 def checksum(statements):

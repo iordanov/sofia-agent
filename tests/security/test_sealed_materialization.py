@@ -450,11 +450,13 @@ def test_worker_schema_v1_migration_preserves_claim(physical_ledger):
     l.provision(j,j.digest,args[1],args[5],args[6]);receipt=l.admit(j)
     # Construct the exact pre-v2 shape with prior grant/claim; migrate on reopen.
     with sqlite3.connect(l.path) as c:
-        c.execute('DROP TABLE physical_reviews');c.execute('PRAGMA user_version=1')
+        for name in ('sync_receipts','sync_approvals','sync_proposals','sync_acks','sync_projects','physical_reviews'):
+            c.execute('DROP TABLE '+name)
+        c.execute('PRAGMA user_version=1')
     l=AdmissionLedger(l.directory,l.agent_uid,l.epoch)
     assert l.inspect(j)==receipt
     with l._transaction() as c:
-        assert c.execute('PRAGMA user_version').fetchone()==(2,)
+        assert c.execute('PRAGMA user_version').fetchone()==(3,)
         assert c.execute('SELECT count(*) FROM physical_reviews').fetchone()==(0,)
     with pytest.raises(ProtocolError): l.admit(j)
     with pytest.raises(ProtocolError): l.verify_physical_current(review.digest,*args)
