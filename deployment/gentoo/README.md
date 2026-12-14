@@ -108,3 +108,7 @@ Read-only/offline: `PYTHONPATH=src python deployment/gentoo/offline_vm_acceptanc
 ## v0.11.8-r1 – Boot-Runtime und unabhängige Überwachung
 
 Lesend: `PYTHONPATH=src python deployment/gentoo/offline_vm_runtime_probe.py`; optional `--kernel-config` für die abschließende Gastkernel-Config. Siehe [Runtime-Plan](VM-RUNTIME-v0.11.8-r1.md), [Watchdog-Vertrag](VM-WATCHDOG-v0.11.8-r1.md) und `sofia-vm-kernel.config`. Kein Kernel-Build, keine Installation, kein ausführbares Unit, kein VM-Start und kein Host-Mount freigegeben.
+
+## v0.11.8-r2 – Runtime-Provisionierung und lesender Manager
+
+Siehe [Runtime-Provisionierungsplan](VM-RUNTIME-v0.11.8-r2.md) und [Manager-Vertrag](VM-MANAGER-v0.11.8-r2.md). `offline_vm_r2_probe.py --qemu-sha256 <beobachteter Digest> --check-pid1-bus` liest nur Kandidatenbytes und PID1-Busidentität; kein Dienststart. `offline_prepare_vm_runtime.py` paketiert ausschließlich separat geprüfte Staging- und Kernel-Assets in ein neues privates Verzeichnis; kein Boot, init bleibt inert. Alle Tests ohne sudo. Keine Host-Mounts oder produktive Ausführung.

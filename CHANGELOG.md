@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.11.8-r2-draft – 2026-12-14
+
+- r1 einschließlich Testfix als Offline-Entwicklungsbaseline genehmigt; 20 GitHub-Blobs und 20 bisherige interne PDF-Prüfsummen bestätigt.
+- Exakte Kernel-Repeat-/Headerprüfung, digestgebundenes Runtime-Manifest, deterministische Offline-Paketierung und statische ELF-DT_NEEDED-Graphprüfung.
+- Lesender Systemd-Busadapter mit festem Methoden-/Property-Allowlisting, persistenter Offline-Pre-Exec-Barriere und gebundenem Watchdog-Vertrag. Keine neue Start-/Stop-Route.
+- Journaltest: deterministischer Gleitkomma-Grenzfall und Deadline-Test; ursprünglicher Traceback fehlt. Keine Änderung der Controller-Deadline.
+- Referenzregression 1790 passed, 19 skipped; 16 separate UID-/Root-Harness-Fälle bestanden, Gesamtcoverage 90 %. Keine VM, kein Host-Mount, keine produktive Ausführung. Reale Gast-Assets, vollständige Closure, Manager-/Watchdog-Live-Anbindung und H01–H08/C01–C10 offen.
+
 ## v0.11.8-r1-draft – 2026-12-13
 
 - v0.11.8 als Offline-Entwicklungsbaseline genehmigt; keine Live-Freigabe.

@@ -55,3 +55,7 @@ v0.11.3: `tests/integration/test_fence_coordinator.py` und `tests/security/test_
 `tests/security/test_vm_runtime.py` enthält Kernel-Profil-, Base-Archiv-, Staging-, read-only cgroup-, Watchdog- und Journaltests. Die Standardregression ist ohne sudo auszuführen. Keine neuen privilegierten Live-Tests; die bisherigen 15 UID-/Root-Harness-Fälle bleiben separate Referenzprüfungen, die drei Live-Sandbox-Tests bleiben deaktiviert.
 
 Referenz r1: 206 neue Standardtests, 1624 passed / 18 skipped; alle 15 bisherigen UID-/Root-Harness-Fälle separat erneut bestanden. Gesamtcoverage 90 %.
+
+### v0.11.8-r2
+
+Gezielt: `python -m pytest -v tests/security/test_vm_runtime_provision.py tests/security/test_vm_systemd_read.py tests/security/test_vm_acceptance.py`. Referenz 307 passed, 3 skipped. Standardregression ohne sudo: 1790 passed, 19 skipped (16 UID-/Root-Harness-Fälle und 3 deaktivierte Live-Sandbox-Tests); separat alle 16 UID-/Root-Harness-Fälle in der Referenzumgebung bestanden. 165 neue Standardfälle und ein neuer UID-Harness-Fall gegenüber r1 inklusive Testfix. Optionale reale lokale ELF-Fixtures können auf inkompatiblen Hosts zusätzlich skippen; Prüfung bleibt verpflichtend. Keine VM, kein Host-Mount, keine produktive Ausführung. Journaltest enthält reproduzierbaren Rundungsgrenzfall und abgelaufene Deadline. Keine Aussage über die Ursache des einmaligen historischen Fehlers ohne Traceback.

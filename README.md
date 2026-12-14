@@ -2,7 +2,7 @@
 
 Gentoo Remote Development and Administration System
 
-## Stand v0.11.8-r1-draft (Boot-Runtime und unabhängiger VM-Watchdog)
+## Stand v0.11.8-r2-draft (Runtime-Provisionierung und Offline-Barriere)
 
 KI-gestützte, kontrollierte Softwareentwicklung und Systemanalyse unter Linux. Der Agent soll mit einem separaten, unprivilegierten Benutzerkonto arbeiten. Ausführung erfolgt nur innerhalb autorisierter Grenzen und einer technisch erzwungenen Isolation.
 
@@ -145,3 +145,15 @@ Die bestätigte Offline-Baseline v0.11.8 wird um ein Gastkernel-Konfigurationsfr
 - [Roadmap](docs/validation/v0.11.8-r1/Roadmap-v1.0.0.md)
 
 Lesend: `PYTHONPATH=src python deployment/gentoo/offline_vm_runtime_probe.py`. Keine Freigabe für Live-Tests.
+
+
+## v0.11.8-r2 – Offline-Provisionierung
+
+v0.11.8-r1 einschließlich Testfix als Offline-Entwicklungsbaseline freigegeben. r2 ergänzt die Paketierung explizit geprüfter Runtime-Dateien, statische ELF64-DT_NEEDED-Graphprüfung, Gastkernel-Repeat-Byte-/Headerprüfung, lesenden Systemd-Busadapter, persistente authentifizierte Offline-Pre-Exec-Barriere und gebundene Watchdog-Entscheidung. Die Gleitkomma-Assertion im Controller-Journaltest wurde korrigiert und deterministisch getestet. Die tatsächlichen Gast-Builds, vollständige Loader-Closure und reale Systemd-/VM-Abnahme bleiben offen. Live-Gates geschlossen; keine Host-Mounts oder produktive Ausführung.
+
+- [Runtime-Provisionierungsplan](deployment/gentoo/VM-RUNTIME-v0.11.8-r2.md)
+- [Lesender Manager und Offline-Barriere](deployment/gentoo/VM-MANAGER-v0.11.8-r2.md)
+- [Validierung](docs/validation/v0.11.8-r2/Runtime-Provisionierung.md)
+- [Testbericht](docs/validation/v0.11.8-r2/Testbericht.txt)
+- [Roadmap](docs/validation/v0.11.8-r2/Roadmap-v1.0.0.md)
+- [PDF](docs/releases/v0.11.8-r2/Runtime-Provisionierung.pdf)

@@ -299,11 +299,17 @@ def directory(tmp_path):
     finally:os.close(fd)
 
 
-def test_controller_journal(c,assets,directory):
+@pytest.mark.parametrize("boundary", [False, True])
+def test_controller_journal(c,assets,directory,monkeypatch,boundary):
+    if boundary:
+        import math
+        start=math.nextafter(256.0,0.0)
+        assert (start+c.data["host_seconds"])-start != c.data["host_seconds"]
+        monkeypatch.setattr(controller,"time",SimpleNamespace(monotonic=lambda:start))
     fd,path=directory;calls=[]
     def adapter(launch,started,end):
         assert (path/controller._name(c)).read_bytes()==canonical(controller._pending(c))+b'\n'
-        calls.append(launch.fds);assert end-started==c.data['host_seconds']
+        calls.append(launch.fds);assert end==started+c.data['host_seconds']
         return observation(evidence(c)),True
     result=controller.run_simulated(fd,c,*assets,adapter)
     assert result['status']=='SIMULATED_ACCEPTABLE' and controller.recover(fd,c)==result
@@ -479,3 +485,10 @@ def test_guest_launcher_process_contract(guest,c,monkeypatch,capsysbinary,ready)
         with pytest.raises(ProtocolError):guest.launcher(c.ticket,'normal',c.digest)
         assert len(calls)==1 and killed==['root']
     assert made==[c.ticket.raw]
+
+
+def test_controller_deadline_after_adapter(c,assets,directory,monkeypatch):
+    fd,_=directory;clock=iter((256.0,256.0+c.data['host_seconds']+1.0))
+    monkeypatch.setattr(controller,'time',SimpleNamespace(monotonic=lambda:next(clock)))
+    r=controller.run_simulated(fd,c,*assets,lambda *a:(observation(evidence(c)),True))
+    assert r['status']=='QUARANTINE_REQUIRED' and controller.recover(fd,c)==r

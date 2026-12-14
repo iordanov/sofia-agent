@@ -1,1 +1,1 @@
-"""Sofia Agent: offline guest runtime and independent VM watchdog preparation; live execution disabled."""
+"""Sofia Agent: offline runtime provisioning and authenticated VM barrier; live execution disabled."""
