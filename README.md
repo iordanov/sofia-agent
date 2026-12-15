@@ -2,6 +2,10 @@
 
 Gentoo Remote Development and Administration System
 
+## v0.11.8-r5 · Kontrollierte Gastdiagnose (Offline-Entwurf)
+
+[Prüfplan und Grenzen](docs/validation/v0.11.8-r5/Offline.md). Der Diagnose-Init bleibt vom r4-Basisarchiv getrennt. Kein VM-Start oder automatischer Betrieb.
+
 ## v0.11.8-r4 · Offline-RC1
 
 [Prüfanleitung](docs/validation/v0.11.8-r4/Offline.md) · [Technischer Bericht D5](docs/releases/v0.11.8-r4/Offline.pdf)

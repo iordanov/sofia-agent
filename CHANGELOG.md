@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.11.8-r5 · Offline-Entwurf
+
+- Separater Diagnose-Init mit Kindüberwachung, CPU- und Python-Prüfung.
+- Zehn reale unprivilegierte Hostfälle, zwölf Python-Tests und rein lesende cgroup-Diagnose.
+- Zweifache Archivberechnung im Speicher ohne Start- oder Installationspfad.
+
 ## v0.11.8-r4 · Offline-RC1 · 2026-12-15
 
 - D5 auf tron mit 1938 bestandenen Tests und 19 Skips bestätigt.
