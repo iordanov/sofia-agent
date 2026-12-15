@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.11.8-r3 · Offline-RC1 · 2026-12-15
+
+- Vier Testdateien setzen Sollrechte für ROMFS, Mount-Simulation und SQLite explizit. Die produktiven Prüfungen bleiben unverändert.
+- Gentoo auf tron mit umask 077 und Python 3.14.11. 1.864 bestanden, 19 übersprungen, 0 Fehler.
+- Gastprofil v4 unverändert. CPU, ABI, vollständige Laufzeitabhängigkeiten und Boot bleiben offen.
+
+## v0.11.8-r3 – Prüfkandidat v4 vor RC1 – 2026-12-15
+
+- Lesende v4-Prüfung mit festem Plan, Listenhash je Gruppe und separatem Herkunftsstatus.
+- Gastkernel und Laufzeitdateien extern rekonstruiert. Keine Gastbinärdateien im Quellpaket.
+- Zehn neue Regressionstests bestanden. Gesamtlauf des aktualisierten Stands offen. Keine Live-Freigabe.
+
+## v0.11.8-r3-draft – historischer Stand 2026-12-14
+
+- r2 als Offline-Entwicklungsbaseline freigegeben; 24 GitHub-Blobs und 21 historische interne PDF-Prüfsummen bestätigt.
+- Feste deklarative Kernel-Buildpläne, Fragment-Digest, explizite Paketdateizuordnung, Kandidateninventarisierung und digestgebundenes FD-Staging mit statischer ELF- und Basisarchivprüfung.
+- Synthetischer Staging-/r2-Packer-Roundtrip und CLI; 64 neue Standardtests, Referenzregression 1854 passed, 19 skipped; 16 separate UID-/Root-Harness-Fälle bestanden; Gesamtcoverage 90 %.
+- Tatsächliche Gastquellen/Paketartefakte, unabhängige Builds, vollständige dynamische Closure, Gast-init und Live-Manager-/Watchdog-Abnahme fehlen. Keine VM, Host-Mounts oder produktive Ausführung.
+
 ## v0.11.8-r2-draft – 2026-12-14
 
 - r1 einschließlich Testfix als Offline-Entwicklungsbaseline genehmigt; 20 GitHub-Blobs und 20 bisherige interne PDF-Prüfsummen bestätigt.

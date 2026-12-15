@@ -2,7 +2,13 @@
 
 Gentoo Remote Development and Administration System
 
-## Stand v0.11.8-r2-draft (Runtime-Provisionierung und Offline-Barriere)
+## v0.11.8-r3 · Offline-Releasekandidat RC1
+
+Stand 15.12.2026. Profil v4 mit 641 Dateien und 86 ELF-Objekten. Auf Gentoo bestanden nach der Testkorrektur 1.864 Tests, 19 wurden übersprungen. r2 bleibt die genehmigte Offline-Baseline. Keine Start- oder Betriebsfreigabe.
+
+[Abnahmebericht RC1](docs/releases/v0.11.8-r3/Offline-RC1.pdf) · [Testprotokoll](docs/validation/v0.11.8-r3/Testbericht.txt)
+
+Die Paketversion bleibt wie im geprüften Stand bei `0.11.8.dev3`. RC1 bezeichnet den Prüfstand der Revision r3.
 
 KI-gestützte, kontrollierte Softwareentwicklung und Systemanalyse unter Linux. Der Agent soll mit einem separaten, unprivilegierten Benutzerkonto arbeiten. Ausführung erfolgt nur innerhalb autorisierter Grenzen und einer technisch erzwungenen Isolation.
 
@@ -157,3 +163,14 @@ v0.11.8-r1 einschließlich Testfix als Offline-Entwicklungsbaseline freigegeben.
 - [Testbericht](docs/validation/v0.11.8-r2/Testbericht.txt)
 - [Roadmap](docs/validation/v0.11.8-r2/Roadmap-v1.0.0.md)
 - [PDF](docs/releases/v0.11.8-r2/Runtime-Provisionierung.pdf)
+
+## v0.11.8-r3 – Gastprofil v4
+
+r2 als Offline-Entwicklungsbaseline freigegeben. Fester reproduzierbarer Kernel-Buildplan mit Fragment-Digest, explizite Paketdateizuordnung, Kandidateninventar, digestgebundene FD-basierte Staging-Materialisierung und statische ELF-/Basisarchivprüfung. Keine automatischen Paketinstallationen oder Kernelbuilds, keine VM, kein Host-Mount; der externe Kandidat v4 ist statisch geprüft. Vollständige Closure, Manager-/Watchdog-Live-Anbindung und H01–H08/C01–C10 bleiben offen.
+
+- [Offline-Status v4](docs/validation/v0.11.8-r3/Offline-v4.md) und [Eingangsdaten](docs/validation/v0.11.8-r3/v4-inputs.json)
+- [Praktische Gast-Asset-Anleitung](deployment/gentoo/VM-GAST-ASSETS-v0.11.8-r3.md)
+- [Validierung](docs/validation/v0.11.8-r3/Reale-Gast-Assets.md)
+- [Testbericht](docs/validation/v0.11.8-r3/Testbericht.txt)
+- [Roadmap](docs/validation/v0.11.8-r3/Roadmap-v1.0.0.md)
+- [Technischer Hintergrund vor RC1](docs/releases/v0.11.8-r3/Reale-Gast-Assets.pdf)

@@ -1,0 +1,343 @@
+{
+  "commit": "a58dd89d884592bd877da24df042d86c1124d9c1",
+  "extra_compiler_source_sha256": "1cd133e308ae6bf69a0c6e9055851ba513605eec2e5b841cd6f4d7b81710a51a",
+  "groups": {
+    "bash": {
+      "file_list_sha256": "a419a89f1a8e3b439d0f158e148e86670f05da7058ad12d0c90f676c95829c0f",
+      "files": 1,
+      "source_candidates": {
+        "dist": {
+          "bash-5.3.tar.gz": "0d5cd86965f869a26cf64f4b71be7b96f90a3ba8b3d74e27e8e9d9d5550f31ba",
+          "bash53-001": "1f608434364af86b9b45c8b0ea3fb3b165fb830d27697e6cdfc7ac17dee3287f",
+          "bash53-002": "e385548a00130765ec7938a56fbdca52447ab41fabc95a25f19ade527e282001",
+          "bash53-003": "f245d9c7dc3f5a20d84b53d249334747940936f09dc97e1dcb89fc3ab37d60ed",
+          "bash53-004": "9591d245045529f32f0812f94180b9d9ce9023f5a765c039b852e5dfc99747d0",
+          "bash53-005": "cca1ef52dbbf433bc98e33269b64b2c814028efe2538be1e2c9a377da90bc99d",
+          "bash53-006": "29119addefed8eff91ae37fd51822c31780ee30d4a28376e96002706c995ff10",
+          "bash53-007": "c0976bbfffa1453c7cfdd62058f206a318568ff2d690f5d4fa048793fa3eb299",
+          "bash53-008": "097cd723cbfb8907674ac32214063a3fd85282657ec5b4e544d2c0f719653fb4",
+          "bash53-009": "eee30fe78a4b0cb2fe20e010e00308899cfc613e0774ebb3c8557a1552f24f8c",
+          "bash53-010": "cf76f1cce2ea300c18bff9f002d21f280cc931acd17c28518110b93fe6e72569",
+          "bash53-011": "0298df8f5ea2a31d3be43ed7d269c5b3c7c342dd5b570bea7f64d66dcbbe7531",
+          "bash53-012": "d71379b39bebaedaf123414414e77fb458a0a43b9ad3116594c6df7ca6754573",
+          "bash53-013": "042f9cda967e24bf4211944697441e93d06ff42b4b998629a98a1b249279f200",
+          "bash53-014": "bd4360b401d38507e358783dcad8536a99c6789f0d3a5bd0cfb8c4a34144696c",
+          "bash53-015": "55b79ceee2fc27f6767eed697e939a7eb2fe2a28c01556bd75f18d581014f46e",
+          "bash53-016": "9ea29b266b7d24cb34d0ff3f1c4631e4d527bfe2d1ef15d17cdb924bf31ef767",
+          "bash53-017": "443b927b45c1558ca72052410f8b8f6e5152b617ed707061a2781d4375b0d1c3",
+          "bash53-018": "ae715d76c50341d7d7095e9a8d2eeed1ca9546152c2ac7289206f90cf30ac697",
+          "bash53-019": "a25c581e4d0057dea3833918438a930e2e86ee4c6dc17fe15267b7f04cbc4e3d",
+          "bash53-020": "df217ed3a9122aa2286d9b67bbe348661b6a9db262b580c29150dae55d532896"
+        },
+        "git_patches": {
+          "bash-5.0-syslog-history-extern.patch": "53be7187ffc85146697f5f99e95a09b6ddad0c0cf1dbe100fa2ac3b97a56b807",
+          "bash-5.3_p20-comsub-export-env-rebuild.patch": "d1f9450068c17d635049ce80746dc1a611fc96490e85ffa980ff8a8640ac235a",
+          "bash-5.3_p9-general-workaround-aliasing-violation-in-REVERSE_LIS.patch": "6d4d950f7ab8e1b4681769cae438b40e252f578eaa1ba02a80703bea54b400a4",
+          "bash-5.3_p9-pid-reuse.patch": "7121684a6e5d74c9013d1c05648ef36077e3bc8df039579cd1cb9659b31981e2"
+        },
+        "manifest_sha256": "00b26005aab75c4b2903de7e158baac57661870ab75defebd38c3d28eea7b28c"
+      },
+      "source_package": "app-shells/bash"
+    },
+    "bzip2": {
+      "file_list_sha256": "4c5df80192b84613070b15cd3d44e1b908481a18f5aa6d97e8fc093bab8dcea7",
+      "files": 1,
+      "source_candidates": {
+        "dist": {
+          "bzip2-1.0.8.tar.gz": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269"
+        },
+        "git_patches": {},
+        "manifest_sha256": "154dd2cec0e596655df16be0ed7f6bb86aba9923d1a8a5194ce114fb93ea7dd0"
+      },
+      "source_package": "app-arch/bzip2"
+    },
+    "cpython-3.14.11": {
+      "file_list_sha256": "fa17404d24d1836f35f977512f0d7b127229d71a8d90aada259a82c6d5f41477",
+      "files": 614,
+      "source_candidates": {
+        "dist": {
+          "Python-3.14.11.tar.xz": "700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335",
+          "python-gentoo-patches-3.14.11.tar.xz": "ca0cabf4898dfae944f62276b6845fb684ed070d003ec23836feeb6eebf008e2"
+        },
+        "git_patches": {},
+        "manifest_sha256": "f0b5276fd23c245109001e5451f5b4443a4c74cf3b4e8ac19d726c270097e97c"
+      },
+      "source_package": "dev-lang/python"
+    },
+    "expat": {
+      "file_list_sha256": "b64d047d80ef4d31732f404e609eb1239fdf1bdb3fa1480ace354a4408166b89",
+      "files": 1,
+      "source_candidates": {
+        "dist": {
+          "expat-2.11.0.tar.xz": "61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa"
+        },
+        "git_patches": {},
+        "manifest_sha256": "901819c19cec9672b610ae9243ee02bdb9aa063ce659a21f64e0f713d84b2d46"
+      },
+      "source_package": "dev-libs/expat"
+    },
+    "gdbm": {
+      "file_list_sha256": "66fe166800ae692b10773e109613c88a1306fc28f8fd35d604693655742e312a",
+      "files": 2,
+      "source_candidates": {
+        "dist": {
+          "gdbm-1.26.tar.gz": "6a24504a14de4a744103dcb936be976df6fbe88ccff26065e54c1c47946f4a5e"
+        },
+        "git_patches": {},
+        "manifest_sha256": "324c222d874f6ed9ff29b555c1522ff3b49060e4ddd207c0200fff06ae84e9d5"
+      },
+      "source_package": "sys-libs/gdbm"
+    },
+    "glibc": {
+      "file_list_sha256": "a865a1b426ade1ac47b0048526b1732667bc2b5534c83b3452273fa3851ee69c",
+      "files": 3,
+      "source_candidates": {
+        "dist": {
+          "glibc-2.44-patches-6.tar.xz": "d0a0f63fcf0cc4ff5bc4b5fecba596a387459edcb7c98e8928bc7b43ec99a1bd",
+          "glibc-2.44.tar.xz": "37f600f2bef3c5e8300147059568b2a2e40a7ad6ccc65ce942556d49429cc667"
+        },
+        "git_patches": {},
+        "manifest_sha256": "872aad0e4bdfacfadbe38b34fd3f7d3a0d8cffb296a30f516ef12e6055ec2e3a"
+      },
+      "source_package": "sys-libs/glibc"
+    },
+    "libffi": {
+      "file_list_sha256": "6c14d193d3e94e868fa0fb628253515ad63c0c5fbff74e5acf7a71b141e1656e",
+      "files": 1,
+      "source_candidates": {
+        "dist": {
+          "libffi-3.8.3.tar.gz": "ec4eced49619165c5a18a66b00a0a501250e74eb1b0e7b6547c8beabf95a98e2"
+        },
+        "git_patches": {},
+        "manifest_sha256": "39f80634934042e5e451d532986eee0851c478f897d9d977602f5466b774859b"
+      },
+      "source_package": "dev-libs/libffi"
+    },
+    "mpdecimal": {
+      "file_list_sha256": "327a4c044775b6b83e0692bf1236295890c6d201d735699bc0b619990626cca4",
+      "files": 1,
+      "source_candidates": {
+        "dist": {
+          "mpdecimal-4.0.1.tar.gz": "96d33abb4bb0070c7be0fed4246cd38416188325f820468214471938545b1ac8"
+        },
+        "git_patches": {},
+        "manifest_sha256": "658efba9360d9fe4eeb846b925d7e738c63605b2c88c2ce88448de0cfc4987b8"
+      },
+      "source_package": "dev-libs/mpdecimal"
+    },
+    "ncurses": {
+      "file_list_sha256": "374d555ece9a25a293bd8d4ddc86cbfb6b3b597d187baa5e7a27cc96be905932",
+      "files": 9,
+      "source_candidates": {
+        "dist": {
+          "ncurses-6.5-20240504.patch.gz": "66ab6dff7e3b8a58d5f9a40b71a2f3126a726f295f407739b4a5ef82b0c8f0e7",
+          "ncurses-6.5-20240511.patch.gz": "0ca7e1749e6c3fd2ff121f1d4ed72ea9601bc8aa2b064661bfee11ad609b09ad",
+          "ncurses-6.5-20240518.patch.gz": "d458f573cab563e13905076cf9c2e74e7d6144f68d5cfec7e6b6da8ccc5c9dd9",
+          "ncurses-6.5-20240519.patch.gz": "830809eb19fb95dacb3d10ee0347f9a1f0c4eca7b7c73eb19d7889412e17e285",
+          "ncurses-6.5-20240525.patch.gz": "75c7006f7a2e1983f5a0af4c47e2867f466b930eabde56d3357c59fd6da72cd9",
+          "ncurses-6.5-20240601.patch.gz": "824d30d6b54f1539f74b89ac74cace92934eb6471e5f3e1d5b50727aeca0b8a4",
+          "ncurses-6.5-20240608.patch.gz": "54560922af4f5419397dffeb0b8d2c0da66a38e0905650108ae6487ad9636662",
+          "ncurses-6.5-20240615.patch.gz": "3426e0ae68bd3eebed318a92b296d3265f80df857d3dfa0600fc9be86def7453",
+          "ncurses-6.5-20240622.patch.gz": "4bf932099c0137933efa6df797fb73b7b46613f2d7dc25fdbf45fa8e91a39eb4",
+          "ncurses-6.5-20240629.patch.gz": "a95a36939e906c894799573d1ed5d0331be91358e0b95e21ebc90459d2130d90",
+          "ncurses-6.5-20240706.patch.gz": "61eccca59e6406ca3d9e0c31424b4ad1f84517a4c5b3a25e6b489c14c04fd516",
+          "ncurses-6.5-20240713.patch.gz": "d24355ac443d65cfaccd56cfc893c0fb0fc0f543c3eee20551be5020a1cf7052",
+          "ncurses-6.5-20240720.patch.gz": "3ce0b2a9f8bf6941017ea6b5c4f35008357e8be938f05c367ecb59354bd3abdc",
+          "ncurses-6.5-20240727.patch.gz": "267960964891d41086b19a558925236828248d5b8aef6acaaad835f9e20f49f2",
+          "ncurses-6.5-20240810.patch.gz": "3666eb8ed5caa1b531c579af3d8a283a13eed99387f57933d4b2dbe757c17199",
+          "ncurses-6.5-20240817.patch.gz": "5742cc5bd090385e42c1b72933bbf272b5b8db37af7a077cb49cb649eec145d2",
+          "ncurses-6.5-20240824.patch.gz": "ddbb4213651f93361a0caabe001a9b8a963b93be8294b00a84a50aab16846cec",
+          "ncurses-6.5-20240831.patch.gz": "d5295d74f181b55fd26fbf9d9ebeddb4894e030ff597cc032b2cb1406fca203b",
+          "ncurses-6.5-20240914.patch.gz": "3a55e4751c505c460b9596da592cc5c2e6f708d08afc1ec88e544f9e60c938fa",
+          "ncurses-6.5-20240922.patch.gz": "8ebed5fe6b3421fef98516cff54d92b8bd2141a63dbc49819be2880bd340264d",
+          "ncurses-6.5-20240928.patch.gz": "dffe2699ae43b1d0f4462bff2ac3c2a2dfe39e29ee4297a88999ed6eeb5e8066",
+          "ncurses-6.5-20241006.patch.gz": "e6a283ea77b85a7725e5a4f5b3183e62708252439447203843ed3440500f9f97",
+          "ncurses-6.5-20241019.patch.gz": "832e34161b350b7e8f4790c2808b81898ccdd3433ae094a32868e5178b188caf",
+          "ncurses-6.5-20241026.patch.gz": "53869ee0e4e5bc918f26dc1fc7322f44cad95f5ed24146a651133ae14982348a",
+          "ncurses-6.5-20241102.patch.gz": "177dfa598b2ad69d86126a8606917a31b4b9125ba264d41a727958dc55dcef38",
+          "ncurses-6.5-20241109.patch.gz": "c9fe2d99b5043d79fa1318fe8e2bac97db3b8ae83e092291b1025b00ee00bf6d",
+          "ncurses-6.5-20241123.patch.gz": "ef4acf678ce5b6e184f6923ace29cfb792420ae3029d0d31be4049635ee18ae3",
+          "ncurses-6.5-20241130.patch.gz": "b718cff8cc0369219de26b7afbe2610856971f05c74ccef217e9990642d45161",
+          "ncurses-6.5-20241207.patch.gz": "f83701e7f551e0472750ee234016c4a006a86d0b73c576bcd9cad1be80f5efb0",
+          "ncurses-6.5-20241214.patch.gz": "c49b9716a8542dfe494d3fce8041a1fc960591e3998601142552ffe4d7356ef4",
+          "ncurses-6.5-20241221.patch.gz": "813c07a7fd3cb0a65b73b6ffb9d21dd874fd7d7df750e59cd6838ade8721fd07",
+          "ncurses-6.5-20241228.patch.gz": "a48046bc81d926383acd6da582091dbbadf67e71b048de1f0660227c00e95030",
+          "ncurses-6.5-20250104.patch.gz": "b837ecc34429710b3ee440bb26986faf795e5c4c9a296ebe3c2e11b1ba7d5870",
+          "ncurses-6.5-20250111.patch.gz": "c41f79178c0390f946fa3bb712268e0b909d9ff9cfe3e7a4fd3dc14360b10e7b",
+          "ncurses-6.5-20250118.patch.gz": "9c6c35908a02fcefa6b051eda2222d69c2883164744c12c8f1a78536431da79a",
+          "ncurses-6.5-20250125.patch.gz": "d52c6b733da9ba919b97fa6d5e377d38216b118443e7e38b92e52c189ec10912",
+          "ncurses-6.5-20250201.patch.gz": "9b6dc35d52fed7c8080d71c896e9f50c00a222a2f82160a3ee4538eb7bb57415",
+          "ncurses-6.5-20250208.patch.gz": "a8f36d7a01777538107292fa6911103a5b32dc7c5f42a4ac7d971b30eb05b91f",
+          "ncurses-6.5-20250215.patch.gz": "9049957127722c2845e3cf5f1b11cb5a69f51a5d33818b74b99b52c4d6746081",
+          "ncurses-6.5-20250216.patch.gz": "aa72925e66a0bbe07c0c484e70d6f2b494fd00b0dda8c9e4d0e2cf284c7b7ee6",
+          "ncurses-6.5-20250222.patch.gz": "30af04dc71ae2c086b493d7c7f27a841c240c1d143fe7952ed1ac51a1b450329",
+          "ncurses-6.5-20250301.patch.gz": "ef6f6f7707aaf642e7c97382f3d622e71aee95032e234aa733555ef7216bba93",
+          "ncurses-6.5-20250308.patch.gz": "f6abb30d815eded3f147489cf24e9fc8def7c9b066cc4e1fb9f5f50cc3127306",
+          "ncurses-6.5-20250315.patch.gz": "1a2d8e6a99118c114d1d2aa3971773df609b8c599412994088b7a12740473c9e",
+          "ncurses-6.5-20250322.patch.gz": "a4d6a79905ef14bc73405b908149d0c8dce1357bf22c1fb18795568d48aba695",
+          "ncurses-6.5-20250329.patch.gz": "76d575001ee04516ed4843a41c2e9c23a10ae5f8ca9eec7df460f33ad6f3bf6e",
+          "ncurses-6.5-20250405.patch.gz": "37766308a6ded2db0aa53a4218483846491a1371dad1018c5bad5bc854108052",
+          "ncurses-6.5-20250412.patch.gz": "1a380b0a6f7c322ffaf52a1b1a541db8f349363adf49d37f7cbd1bce39ff15ba",
+          "ncurses-6.5-20250419.patch.gz": "5a3cf9efd5114ccc732f0f165998e80f10b8eadf7a910cd8d6b8af983f75937c",
+          "ncurses-6.5-20250426.patch.gz": "cc177dd221438db0857bd8373d6c0450f3b74bb8b429b12a962591f3b5bee53b",
+          "ncurses-6.5-20250503.patch.gz": "6595aa75b3cce48c94b2525e77ccdb39b6bfc36f5e7d5ac64167ba90b113da75",
+          "ncurses-6.5-20250510.patch.gz": "f67672e1c540817f256fd00eab82929f20afa3c24eb879663762e8d5a734db8e",
+          "ncurses-6.5-20250517.patch.gz": "73b00b7038ed2b6ebabd3fe14590ddfdb41d8ca2cb7134ef24cd4ea541dff712",
+          "ncurses-6.5-20250524.patch.gz": "b002d6dbe4e50c3c446e7b5e321e52322a1d706bd5285e906b3b6e6f41255e39",
+          "ncurses-6.5-20250531.patch.gz": "3893c9b8bf27dc4f04c52e5a0867d41443c4f640b986c632d4fd612955d89717",
+          "ncurses-6.5-20250614.patch.gz": "aa3611cdf048e6bc9a1b06be34281e6a08482f018398883f04cc44232dea4cff",
+          "ncurses-6.5-20250621.patch.gz": "4701bef89836bbe7e8c4958d0b8f3b477bddd78810c9209ef7ddd959d1f78de4",
+          "ncurses-6.5-20250628.patch.gz": "9d7da684900b2aa920a03dee8addcc1fc3d7ee7bca4fc70dd47e37f0a55ff6bf",
+          "ncurses-6.5-20250705.patch.gz": "b4f815591a6d3a5ba5961572c0b81ad7c32ea68f600802a7b917a13df968bd13",
+          "ncurses-6.5-20250712.patch.gz": "114af0182d6292b27504eb0561f163022bfe3b08f0bc976df6791d75c13018c4",
+          "ncurses-6.5-20250720.patch.gz": "dec306aa1da476a8e455b6856dc825888787015bc1b6d6895742c686e9efd985",
+          "ncurses-6.5-20250726.patch.gz": "3db6f2d2cd11b51f7c6ce32af8b1d30e34debaa23aa20fce8850a5728594097a",
+          "ncurses-6.5-20250802.patch.gz": "dec1f30e438fe991c40f1b72bf1d49320c6903d3307a654b1181e5555eca85d2",
+          "ncurses-6.5-20250809.patch.gz": "3d4bf1b72aa706d2a6b67fd1323443bec0ee7be161010764b2a667ed1116f722",
+          "ncurses-6.5-20250816.patch.gz": "b2082f514a0cb6d9d66ac7831d5c022ff70f3aa94b0d8eb9dbe4c50435abe15c",
+          "ncurses-6.5-20250823.patch.gz": "00f1bf4d6bdabc3b14c28dd6ed143d7addc064e9a2550e123c81022eb29e356c",
+          "ncurses-6.5-20250830.patch.gz": "cf9724369f0edb419a019f2e046ccbf3d5185fcca616a0f89d9ac487f9e67d73",
+          "ncurses-6.5-20250913.patch.gz": "48c1e3fd0372446c0e585836b2c89d1d1bcb12977bb6b07c1e00d91e995a8a77",
+          "ncurses-6.5-20250920.patch.gz": "b3a3a3d659a62fe7a6b91bd6c6201e4b2181d6d7f0ecbb5312de2ce9bde4f31a",
+          "ncurses-6.5-20250927.patch.gz": "30ba7f3236518d01117604b898d939d899b48cb4b6eb01c10c007d37d6fdb886",
+          "ncurses-6.5-20251004.patch.gz": "1969e136ce8806d2e5d2f73c4b0a6f1cace0835aeb277530f2fceeaec9fc614c",
+          "ncurses-6.5-20251010.patch.gz": "bc73a0191ec7286e46daa993ab31a40ce7c5ba11a08374566a243c49fa41fea2",
+          "ncurses-6.5-20251018.patch.gz": "7f746c3a54e89c9cde44aa64b7b6bbc891675f0b920ddb38829dee9010cd1ae5",
+          "ncurses-6.5-20251025.patch.gz": "548c5ae2b1d5da013442b4f87ce1b724aab6cbf8f4a330465748ec9daf112bb4",
+          "ncurses-6.5-20251101.patch.gz": "6f39a7a3ed13e9014d8fa462f78511a4ecae7581cba6bc3cc7f3d5786115d126",
+          "ncurses-6.5-20251115.patch.gz": "c8846b583f880e19dc24c85915aa039776a49fe5654965d36bfae6b91a4726c4",
+          "ncurses-6.5-20251122.patch.gz": "570a1d4b5457f908da388c8a6833ed11799fe641bfb82dc7214ada5fcf7b3753",
+          "ncurses-6.5-20251123.patch.gz": "ddcedc8ffb44f50b819aad1e5f004937f4f5da1113bacf348485cbe534d9ad4e",
+          "ncurses-6.5-20251129.patch.gz": "feead09fd88e2d7026a85eb825f5b8cb48df07359224f65336712c96614e291b",
+          "ncurses-6.5-20251206.patch.gz": "ef2ea5fd1c3714e1668d685313d7f22b99245edd2f41085c598ea3b051e0fe14",
+          "ncurses-6.5-20251213.patch.gz": "2f5ddabe050a92d33b1351cb71c3c7cf12e2b6bd495dde0389aae89064412ece",
+          "ncurses-6.5-20251220.patch.gz": "8da92ca8ed20f5099abed3eae22c2e32812a5baa8b021ea504be01857b0482ed",
+          "ncurses-6.5.tar.gz": "136d91bc269a9a5785e5f9e980bc76ab57428f604ce3e5a5a90cebc767971cc6",
+          "ncurses-6.5_p20251220-patches.tar.xz": "ff5028bfc6b741f74dda617ecd3c5f0a5e50bc8904a93a6db7f9d97d17716f47"
+        },
+        "git_patches": {},
+        "manifest_sha256": "1f556c389e043ab68636e08738e8cebe79e4e1db479c3c7857e5c4d2dee8962b"
+      },
+      "source_package": "sys-libs/ncurses"
+    },
+    "openssl": {
+      "file_list_sha256": "6ab5719c86ddd3ab6c83eb05449c3fc76870f5e6ca07d0b34422349010fc2090",
+      "files": 2,
+      "source_candidates": {
+        "dist": {
+          "openssl-4.1.1.tar.gz": "cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62"
+        },
+        "git_patches": {
+          "openssl-4.0.1-x86-avx2.patch": "743e859f405a399f6856ae601248a97720635ed7fdbb2eb13f30fa290ba8b508"
+        },
+        "manifest_sha256": "d6a58d5dc7f9a40bfea32483e808d0d1cff6d6bac51f6ac2307b357ee0fdb54e"
+      },
+      "source_package": "dev-libs/openssl"
+    },
+    "readline": {
+      "file_list_sha256": "d77dab080bf8ff063390870b2612bffb60274f468edaa1c49b0319d489fcf62d",
+      "files": 1,
+      "source_candidates": {
+        "dist": {
+          "readline-8.3.tar.gz": "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc",
+          "readline83-001": "21f0a03106dbe697337cd25c70eb0edbaa2bdb6d595b45f83285cdd35bac84de",
+          "readline83-002": "e27364396ba9f6debf7cbaaf1a669e2b2854241ae07f7eca74ca8a8ba0c97472",
+          "readline83-003": "72dee13601ce38f6746eb15239999a7c56f8e1ff5eb1ec8153a1f213e4acdb29",
+          "readline83-004": "1f189c4566aa35950964647b9ec3be1a821e42b86048129c63eb7f9d4d2f5a74",
+          "readline83-005": "5481adbe161c9f6ba972c74db9e18c7aa351d3df3035cc4a673a1aa06247d1c6",
+          "readline83-006": "4ebd261a608287796e171af0ea9af5a1e3122e46672accda2484b6698c47c1a4"
+        },
+        "git_patches": {
+          "readline-5.0-no_rpath.patch": "2c82b1b841e2c084a5b31e4befcbc6c04caa21b3d229d53b0a6adbc2b1b3fb96",
+          "readline-7.0-headers.patch": "eb1a94f792eac363e93c968de4386e8aa63461862090ee88e14c9050b6d3a4ea",
+          "readline-8.0-headers.patch": "7acc19f9242e7617003c9d5b5303683e293bdd4122a46ca6c3460b512593e209",
+          "readline-8.3_p6-single-byte-prompt-reprint.patch": "43bc627ed4dbca249ccca11737e6ff03ba9fd74c7ecbdc224d459cf4b5357335"
+        },
+        "manifest_sha256": "b1fe4bee39d0222a146574338bd3605f69da0b3864277cf6dc464954bf7f09ea"
+      },
+      "source_package": "sys-libs/readline"
+    },
+    "sqlite": {
+      "file_list_sha256": "b020def75d9fbef33598fbced86dda1aa3d8b4567fd1f23f9cde04c28375cfde",
+      "files": 1,
+      "source_candidates": {
+        "dist": {
+          "sqlite-src-3540100.zip": "387e7f6cad4797b17848c07d453dc6606917bb356a6cfe5a3abafd38c240c71b"
+        },
+        "git_patches": {
+          "sqlite-3.54.1-changeset.patch": "b90c00300c1c5b849c11097c045fa3b15bb6062a736d1e8696819b967eb50c45",
+          "sqlite-3.54.1-disable-sanitized-tests.patch": "89b8b62fdf7f329f90f242c73e9fd36f873fd0f053f3e2d4e2ff55874e8f71d3"
+        },
+        "manifest_sha256": "ee2a4309c56abd76802637f8dd02525bfb321e03915909277c158ce5f6a58749"
+      },
+      "source_package": "dev-db/sqlite"
+    },
+    "util-linux": {
+      "file_list_sha256": "09f5e4dc6bd169f1eb98fbde9eb97f3e83aed6bb28d45712a59179170b531498",
+      "files": 1,
+      "source_candidates": {
+        "dist": {
+          "util-linux-2.42.4.tar.xz": "fbd62a100ab7bb8746ba0661255c3c48185b1e9021507c624da01fbc696330ec"
+        },
+        "git_patches": {
+          "util-linux-2.41.4-no-AF_ALG.patch": "9b3284e16373e772ce0361a18268433644d38ba4cabae0097bc690edf63b42e4"
+        },
+        "manifest_sha256": "57f73d3576dc567dbae13d7e4bd5163cb4b33e475c9a51f2e88e81408c176e05"
+      },
+      "source_package": "sys-apps/util-linux"
+    },
+    "xz-utils": {
+      "file_list_sha256": "d8b30c586af788c8291d281c1428f90786209686459cd17e5c9b117ab167f784",
+      "files": 1,
+      "source_candidates": {
+        "dist": {
+          "xz-5.8.5.tar.gz": "7393bd41ebac79c9817547f27b599a55db5574978f5902453f5a9e6665fec789"
+        },
+        "git_patches": {},
+        "manifest_sha256": "76065990152f640dcd2812e0909c8f233cc8813c113c15222bbedb91d51a2af1"
+      },
+      "source_package": "app-arch/xz-utils"
+    },
+    "zlib": {
+      "file_list_sha256": "f139a31f8b05c77f8d329dbc6c1c7832f86c2a4e7d49af93f1c727f976792ec1",
+      "files": 1,
+      "source_candidates": {
+        "dist": {
+          "zlib-1.4.tar.xz": "4f11c512053d7bab8d9e9b89bde3575add3e4c50a383b42ef6cb837035fc5a7c"
+        },
+        "git_patches": {
+          "zlib-1.3.1-configure-fix-AR-RANLIB-NM-detection.patch": "2626cf2dd3f78fc7819baab97a4eb12029f8a31bb2071ea3aa7c0101b4ec7c3e",
+          "zlib-1.3.1-configure-fix-AR-libtool-on-darwin.patch": "813e1f0568bddd9a1b46d7cb8f3394e631692fbbf262727195941cf17c37112e",
+          "zlib-1.4-minizip-drop-crypt-header.patch": "c41dfa55bba4848c9343d92ab3e04976929a51989ee383d7d8164cfcba43b5a2"
+        },
+        "manifest_sha256": "8cbea04a73c21bbfe07d0bed8fee202b400f6daa677a0e21b9cac4536a7e14fa"
+      },
+      "source_package": "sys-libs/zlib"
+    },
+    "zstd": {
+      "file_list_sha256": "4ac445de80c7dd3b85362a2ad59e1e246b74bff7f76826aab774d74a31ff2186",
+      "files": 1,
+      "source_candidates": {
+        "dist": {
+          "zstd-1.6.0.tar.gz": "2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8"
+        },
+        "git_patches": {},
+        "manifest_sha256": "efb83e53fa0f0841346a43901e90db910abc58d3f4528706d6baf55b572c2b8d"
+      },
+      "source_package": "app-arch/zstd"
+    }
+  },
+  "kernel_inputs": {
+    "dist": {
+      "genpatches-7.3-10.base.tar.xz": "9647fca1aabfb03aae3305e821eb7142e96c9234f710d7c3ed5e9697de04cad1",
+      "genpatches-7.3-10.extras.tar.xz": "ef555d03e35f900387403da92762a4cf87ee58eba43fbdc9a074977f3acfe28f",
+      "linux-7.3.tar.xz": "87363c24f10e06321eb362765521094e94471f6bff8bce2d6b3e40f39f004953"
+    },
+    "git_patches": {},
+    "manifest_sha256": "a71f1266b984ebd206510c5d1fc974e6566f0762f165044af23ffb71b8ac5570"
+  },
+  "original_evidence_sha256": "9e341df91c54e95240af2970aa338f521db7262f6dbf837f82fee34e3cabda67",
+  "package_provenance_verified": false,
+  "private_libgcc_sha256": "b1bcf9c1dc1730d8714b5f4512ac79431b45c2d3a5d3deb826423cb54ad9c904",
+  "toolchain_verified": false
+}

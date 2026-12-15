@@ -112,3 +112,7 @@ Lesend: `PYTHONPATH=src python deployment/gentoo/offline_vm_runtime_probe.py`; o
 ## v0.11.8-r2 – Runtime-Provisionierung und lesender Manager
 
 Siehe [Runtime-Provisionierungsplan](VM-RUNTIME-v0.11.8-r2.md) und [Manager-Vertrag](VM-MANAGER-v0.11.8-r2.md). `offline_vm_r2_probe.py --qemu-sha256 <beobachteter Digest> --check-pid1-bus` liest nur Kandidatenbytes und PID1-Busidentität; kein Dienststart. `offline_prepare_vm_runtime.py` paketiert ausschließlich separat geprüfte Staging- und Kernel-Assets in ein neues privates Verzeichnis; kein Boot, init bleibt inert. Alle Tests ohne sudo. Keine Host-Mounts oder produktive Ausführung.
+
+## v0.11.8-r3 – Gast-Asset-Vorbereitung
+
+[Arbeitsanleitung](VM-GAST-ASSETS-v0.11.8-r3.md): lesendes Hostinventar, getrennte überprüfte Gastkernel-Quellen, feste Buildpläne, explizite Paketdateizuordnung und Kandidateninventarisierung, materialisiertes Staging und r2-Paketierung. `offline_guest_assets.py` ausschließlich ohne sudo. Keine VM oder Host-Mounts.

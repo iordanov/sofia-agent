@@ -1,0 +1,36 @@
+15.12.2026 · Kandidat v4
+10 unittest-Fälle in test_vm_candidate_review.py bestanden.
+10 getrennte Negativtests an rekonstruierten Assets sowie auf tron bestanden.
+review_v4.py mit 641 rekonstruierten Dateien erfolgreich. Veränderte Shell abgewiesen.
+Gentoo tron · RC1 · Nutzerprotokoll vom 15.12.2026
+Python 3.14.11, unprivilegiert, umask 077
+python3.14 -B -m pytest -q -p no:cacheprovider
+Vorher 57 failed, 1807 passed, 19 skipped in 14.55s
+Nachher 1864 passed, 19 skipped in 14.06s
+SHA256 des angewandten Testpatches
+9269acc083d076a0da389652abf68484505ae9c47b73d0455011c39d2479b2b5
+
+55 ROMFS-Fehler, 1 Manifestabweichung beim simulierten Mount,
+1 unerwartet sichere SQLite-Testdatei. Testobjekte erhalten explizite Rechte.
+19 Skips umfassen 16 Root-/UID-Fälle und 3 Live-Sandbox-Fälle.
+Diese Fälle sind im aktuellen Lauf ungetestet. Keine aktuelle Coverage-Messung.
+Seit dem erfolgreichen Nutzerlauf wurden nur Dokumentation und Prüfsummen
+im Quellpaket ergänzt oder geändert. Keine produktive Ausführung.
+
+Historischer Teststand vom Vortag
+Sofia Agent v0.11.8-r3-draft | 14.12.2026 | SA-VAL-0118-R3
+Baseline: 7108946aa93dcc511560bfe6852c2bc8b8cf443b (r2)
+24/24 changed GitHub blobs match r2 archive; 21/21 prior PDF checksums valid.
+Reference: Linux x86_64, Python 3.13.5; standard suite as nobody.
+Targeted: tests/security/test_vm_guest_assets.py -- 64 passed in 5.55s.
+Initial intermediate full suite (50 added tests): 1840 passed, 19 skipped, 44.39s.
+Final coverage suite: 1854 passed, 19 skipped in 52.76s.
+Command: python -m coverage run --branch --source=sofia -m pytest -q -p no:cacheprovider
+Combined coverage: 90%; 7725 statements, 573 missed, 2594 branches, 351 partial.
+vm_guest_assets.py: 94%; 182 statements, 7 missed, 68 branches, 8 partial.
+Separate UID/root harness: 16 passed in 167.37s. No mounts; actual IPC/UID tests only.
+Unique passed tests: 1854 + 16 = 1870; 64 new compared with r2.
+Skips: 16 UID/root harness cases (run separately); 3 disabled live sandbox cases.
+No QEMU launch, guest kernel build, host mount, cgroup mutation or production execution.
+No actual guest package artifacts provisioned; stage/packer tests use inert synthetic fixtures.
+GitHub changes: none. Signature verification remains a separate local check.

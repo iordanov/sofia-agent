@@ -73,6 +73,8 @@ def test_determinism():
 
 def test_empty_dirs_and_executable_file(tmp_path):
     p=tmp_path/'tree';p.mkdir();(p/'empty').mkdir();write(p/'bin/real',Path('/usr/bin/true').read_bytes(),0o755)
+    for directory in (p, p/'empty', p/'bin'):
+        directory.chmod(0o755)
     with capture(p) as t,builder.build_romfs(t) as i:
         assert i.verify(t)['entries']==3
         assert b'ELF' in raw_bytes(i,t)
@@ -82,12 +84,14 @@ def test_empty_dirs_and_executable_file(tmp_path):
 @pytest.mark.parametrize('mode',[0o400,0o500,0o540,0o450])
 def test_unrepresentable_file_modes(tmp_path,mode):
     p=tmp_path/'tree';p.mkdir();write(p/'private',b'x',mode)
+    p.chmod(0o755)  # Only the file mode should cause rejection.
     with capture(p) as t,pytest.raises(IsolationError):builder.build_romfs(t)
 
 
 @pytest.mark.parametrize('mode',[0o700,0o750])
 def test_unrepresentable_directory_modes(tmp_path,mode):
     p=tmp_path/'tree';p.mkdir(mode=mode)
+    p.chmod(mode)
     with capture(p) as t,pytest.raises(IsolationError):builder.build_romfs(t)
 
 
@@ -172,6 +176,7 @@ def test_no_builder_subprocess_or_mount_and_fail_closed(monkeypatch):
 
 def test_read_only_file_path_replacement(tmp_path):
     p=tmp_path/'root';p.mkdir();write(p/'bin',b'first',0o755)
+    p.chmod(0o755)
     with capture(p) as t,builder.build_romfs(t) as i:
         first=i.verify(t);(p/'bin').unlink();write(p/'bin',b'other',0o755)
         assert i.verify(t)==first

@@ -236,7 +236,9 @@ def test_unsafe_database_file(tmp_path,kind):
     if kind=='symlink': f.symlink_to(target)
     elif kind=='hardlink': os.link(target,f)
     elif kind=='fifo': os.mkfifo(f,0o600)
-    else: f.touch(mode=0o644)
+    else:
+        f.touch(mode=0o600)
+        f.chmod(0o644)  # Deliberately unsafe even with umask 077.
     with pytest.raises(PersistenceError): SQLiteUnitOfWork(p)
 
 @pytest.mark.parametrize('statement',["PRAGMA user_version=999","PRAGMA application_id=123","UPDATE schema_migrations SET checksum='bad' WHERE version=1"])

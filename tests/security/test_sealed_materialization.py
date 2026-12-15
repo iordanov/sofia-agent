@@ -244,7 +244,11 @@ def bundle(tmp_path):
     p=tmp_path/'rootfs';p.mkdir(mode=0o755)
     for name in ('input','work','dev','proc'): (p/name).mkdir(mode=0o755)
     for name,data,mode in [('usr/bin/make',b'INERT make fixture',0o755),('usr/bin/python3',b'INERT python fixture',0o755),('opt/sofia/worker_entry.py',b'# inert fixture',0o644),('usr/lib/libfixture.so',b'INERT library',0o644)]: write(p/name,data,mode)
+    # ROMFS needs 0555 after normalization, including implicit parents.
+    for directory, _, _ in os.walk(p):
+        os.chmod(directory, 0o755)
     h=tmp_path/'launchers';h.mkdir(mode=0o755)
+    h.chmod(0o755)
     write(h/'bwrap',b'INERT bwrap fixture',0o755);write(h/'python3',b'INERT host python fixture',0o755)
     raw=encode_snapshot({'src/main.asm':b'ld a,1\n'})
     def uid(cls,i): return cls(UUID(int=i))

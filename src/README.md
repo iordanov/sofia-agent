@@ -48,3 +48,7 @@ v0.11.3: `integration/fence_sync.py` enthält den Offline-FenceCoordinator und W
 ### v0.11.8-r2
 
 `integration/vm_elf.py`: konservativer ELF64/x86_64-Parser und statische Abhängigkeitsgraphprüfung. `vm_provision_runtime.py`: kanonisches Runtime-Manifest, Kernel-Header-/Repeat-Byte- und Staging-Bindung. `vm_systemd_read.py`: fester read-only Busctl-Adapter, PID1-Busidentität und ausgewählte bestehende Unit-/Slice-Properties. `vm_manager.py`: normalisierte Snapshots, persistente Offline-Barriere, authentifizierter Null-FD-Challenge-Austausch und reine Watchdog-Entscheidung. Keine neue Ausführungsroute oder Datenbankschemaänderung; reale Assets, Loader-/Host-Closure und aktive Manager-/VM-Abnahme offen.
+
+### v0.11.8-r3
+
+`integration/vm_guest_assets.py`: deterministischer deklarativer Kernel-Buildplan, kanonische Paketdateizuordnung, Kandidateninventarisierung, unabhängige Digestbindung und exklusives FD-basiertes Runtime-Staging mit statischer Graphprüfung und erneuter r1-Basisprüfung. Keine tatsächliche Boot- oder Live-Freigabe.

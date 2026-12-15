@@ -325,7 +325,11 @@ def test_inspector_full_path_simulated_mounts(tmp_path,monkeypatch,fault):
             image=stack.enter_context(build_romfs(tree));d=image.verify(tree)
             n=image.duplicate_verified(tree,d['sha256']);stack.callback(os.close,n);images.append(n)
             b=stack.enter_context(open('/dev/null','rb'));blocks.append(b.fileno())
-            path=tmp_path/role;path.mkdir();write(path/'fixture',role.encode());r=stack.enter_context(fd(path));roots.append(r)
+            path=tmp_path/role
+            path.mkdir()
+            path.chmod(0o755)
+            write(path/'fixture',role.encode())
+            r=stack.enter_context(fd(path));roots.append(r)
             specs.append((p.VM_ROOT+'/'+role,d['sha256'],d['bytes'],tree.digest))
         ns=stack.enter_context(open('/proc/thread-self/ns/mnt','rb'))
         rows=m.parse_mountinfo(ROOT+b''.join(f'{10+i} 1 7:{40+i} / {s[0]} ro,nosuid,nodev,noexec - romfs ignored ro\n'.encode() for i,s in enumerate(specs)))

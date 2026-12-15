@@ -59,3 +59,7 @@ Referenz r1: 206 neue Standardtests, 1624 passed / 18 skipped; alle 15 bisherige
 ### v0.11.8-r2
 
 Gezielt: `python -m pytest -v tests/security/test_vm_runtime_provision.py tests/security/test_vm_systemd_read.py tests/security/test_vm_acceptance.py`. Referenz 307 passed, 3 skipped. Standardregression ohne sudo: 1790 passed, 19 skipped (16 UID-/Root-Harness-Fälle und 3 deaktivierte Live-Sandbox-Tests); separat alle 16 UID-/Root-Harness-Fälle in der Referenzumgebung bestanden. 165 neue Standardfälle und ein neuer UID-Harness-Fall gegenüber r1 inklusive Testfix. Optionale reale lokale ELF-Fixtures können auf inkompatiblen Hosts zusätzlich skippen; Prüfung bleibt verpflichtend. Keine VM, kein Host-Mount, keine produktive Ausführung. Journaltest enthält reproduzierbaren Rundungsgrenzfall und abgelaufene Deadline. Keine Aussage über die Ursache des einmaligen historischen Fehlers ohne Traceback.
+
+### v0.11.8-r3
+
+`tests/security/test_vm_guest_assets.py` prüft Buildpläne, kanonische Zuordnungen, Kandidateninventar, Digest- und Pfadbindung, Metadaten, Symlink/Hardlink/FIFO-Abwehr, Wiederholbarkeit, CLI und vollständigen synthetischen Staging-/r2-Packer-Roundtrip. Keine realen Gast-Builds, VM-Starts oder privilegierten Mounts.
