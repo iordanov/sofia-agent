@@ -2,7 +2,13 @@
 
 Gentoo Remote Development and Administration System
 
-## v0.11.8-r3 · Offline-Releasekandidat RC1
+## v0.11.8-r4 · Offline-RC1
+
+[Prüfanleitung](docs/validation/v0.11.8-r4/Offline.md) · [Technischer Bericht D5](docs/releases/v0.11.8-r4/Offline.pdf)
+
+Der neue Prüfer liest die externe v4-Inbox. Der Entwurf enthält getrennte Diagnosequellen und keinen neuen Startpfad. r3 ist der technische Ausgangspunkt. Eine Freigabe als Baseline ist separat zu entscheiden.
+
+## Bisheriger Stand v0.11.8-r3 · Offline-Releasekandidat RC1
 
 Stand 15.12.2026. Profil v4 mit 641 Dateien und 86 ELF-Objekten. Auf Gentoo bestanden nach der Testkorrektur 1.864 Tests, 19 wurden übersprungen. r2 bleibt die genehmigte Offline-Baseline. Keine Start- oder Betriebsfreigabe.
 

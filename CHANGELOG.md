@@ -1,5 +1,37 @@
 # Changelog
 
+## v0.11.8-r4 · Offline-RC1 · 2026-12-15
+
+- D5 auf tron mit 1938 bestandenen Tests und 19 Skips bestätigt.
+- D6 prüft das Kernelpaar und rekonstruiert das inaktive Initramfs im Speicher. Neun neue Tests.
+
+## v0.11.8-r4 · Offline-Entwurf 5 · 2026-12-15
+
+- Synthetische Prüfung der Manager-Limits und sechs Watchdog-Verläufe. 20 neue Tests.
+- D4 auf tron mit 1918 bestandenen Tests und 19 Skips bestätigt.
+
+## v0.11.8-r4 · Offline-Entwurf 4 · 2026-12-15
+
+- Statische ELF-Erreichbarkeit, OpenSSL-Inventar und Terminfo-Basisabschnitte.
+- Die Diagnosequelle prüft cr statt einer festen Spaltenzahl. 19 neue Tests.
+- D3 auf tron mit 1899 bestandenen Tests und 19 Skips bestätigt.
+
+## v0.11.8-r4 · Offline-Entwurf 3 · 2026-12-15
+
+- Statischer CPython-Abgleich der 62 Initialisierer, vier libpython-Exporte und elf Konfigurationsfelder.
+- Synthetischer Vergleich von fünf CPUID-Registern auf zwei vCPUs. 19 neue Offline-Tests.
+- D2 auf tron mit 1880 bestandenen Tests und 19 Skips bestätigt.
+
+## v0.11.8-r4 · Offline-Entwurf 2 · 2026-12-15
+
+- Reines C-Modell für Kindprozesszustände und Zeitgrenzen mit separatem Hosttest.
+- D1 auf tron mit 1880 bestandenen und 19 übersprungenen Tests bestätigt.
+
+## v0.11.8-r4 · Offline-Entwurf 1 · 2026-12-15
+
+- Exakte Bestandsprüfung vor und nach dem v4-Abgleich, feste QEMU-Optionen und Diagnoseplan.
+- Getrennte PID-1- und Python-Quellen ohne Einbau in den Gast. 16 neue Offline-Tests.
+
 ## v0.11.8-r3 · Offline-RC1 · 2026-12-15
 
 - Vier Testdateien setzen Sollrechte für ROMFS, Mount-Simulation und SQLite explizit. Die produktiven Prüfungen bleiben unverändert.

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sofia-agent"
-version = "0.11.8.dev3"
+version = "0.11.8.dev4"
 description = "Offline guest asset staging and reproducible kernel build plans; live execution disabled"
 requires-python = ">=3.11"
 dependencies = []
