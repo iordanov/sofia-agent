@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.11.8-r6 · RC1 · 2026-12-15
+
+- Der Diagnosegast wartet vor dem Python-Start auf den Zufallsgenerator.
+- Fünf Prozesse prüfen 62 native Module und fünf Terminalprofile. Das CPU-Limit bleibt bei acht Sekunden pro Prozess.
+- Die Offline-Prüfung bindet die lokale Kopie des erfolgreichen Gastlaufs an Prüfsummen, Gastquellen und Hostbericht. Der Produktivstart bleibt gesperrt.
+
 ## v0.11.8-r5 · Offline-Entwurf
 
 - Separater Diagnose-Init mit Kindüberwachung, CPU- und Python-Prüfung.

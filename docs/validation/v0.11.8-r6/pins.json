@@ -1,0 +1,17 @@
+{
+  "archive_bytes": 42046976,
+  "binding": "ab6a7621c8e3321e3b2fb3a35596f5bb3e8290584d28d7c80ba9d4f55003ac1f",
+  "independent_review": false,
+  "init": "0ba759c36c17b1b9cf442bd1a057bc7e15257e4623cc3ad53e27c62439e1dba3",
+  "kernel": "2757d70403ba6e959b071ccc478a620dfd834da093baf9837dd13f0dda307d76",
+  "newc": "024ca069a0d7e5b526705b01120b3363bd830df52d5de07a064d31402f11e834",
+  "production_enabled": false,
+  "result": "686d512a58213122e6d788b696f736d9e9a059e28980e4522427fe1741d7ab06",
+  "serial": "a5cf1f78f712a6c1d53209d7f3e79608cefdc9f8f4c9fc18797d3875f2901bfd",
+  "sources": {
+    "init.c": "f427c8af8a47c5d51ac942edcf96e671a25854fdeefc8e0745e33379e862294a",
+    "probe.py": "24fe911ad505481436e5c24488b2f3ea6f9c1259c25599aa03b52353733e5883",
+    "supervise.h": "6eb98aa198cbc2454ec5c934ee883b60414cbdbd240724601097025ab180e1d5"
+  },
+  "timing_script": "a182030f1fba287a914b9338a1dc5ac03920bdcbcef06f70e52d4366638561db"
+}

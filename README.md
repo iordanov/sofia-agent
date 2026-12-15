@@ -2,6 +2,12 @@
 
 Gentoo Remote Development and Administration System
 
+## v0.11.8-r6 · RC1
+
+[Diagnose und Offline-Abnahme](docs/validation/v0.11.8-r6/RC1.md) · [PDF](docs/releases/v0.11.8-r6/Offline-RC1.pdf)
+
+Der Diagnoseboot auf tron bestand alle fünf Gruppen. Die Anwendung startet keine VM. Die unabhängige Sicherheitsprüfung und die Produktionsfreigabe bleiben offen.
+
 ## v0.11.8-r5 · Kontrollierte Gastdiagnose (Offline-Entwurf)
 
 [Prüfplan und Grenzen](docs/validation/v0.11.8-r5/Offline.md). Der Diagnose-Init bleibt vom r4-Basisarchiv getrennt. Kein VM-Start oder automatischer Betrieb.
