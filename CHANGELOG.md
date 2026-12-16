@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.11.8-r7 RC1 · 16.12.2026
+
+- Kontrollierter Make-Auftrag und vier Gasttests mit gebundenem Ergebnis.
+- Gastwurzel, generische Werkzeugkette, Kernel ohne SIT und cgroup-Abschlussprüfung.
+- Getrennte Overlay-Nachweise und automatische Auswertung der Testberichte.
+
+
 ## v0.11.8-r6 · RC1 · 2026-12-15
 
 - Der Diagnosegast wartet vor dem Python-Start auf den Zufallsgenerator.

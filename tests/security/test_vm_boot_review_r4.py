@@ -48,7 +48,17 @@ class Rehearsal(unittest.TestCase):
             self.assertRaises(ProtocolError,m.rehearse,self.fd,{}, {},ROOT,"")
 
     def test_overlay(self):
-        layer,count=m.source_layer(ROOT)
+        import shutil
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td).resolve()
+            shutil.copytree(ROOT/'src',root/'src')
+            for name in m.SCRIPTS:
+                path=root/'deployment/gentoo'/name
+                path.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(ROOT/'deployment/gentoo'/name,path)
+            shutil.copyfile(ROOT/'deployment/gentoo/r7/history/sandbox.r6',
+                            root/'src/sofia/infrastructure/linux/sandbox.py')
+            layer,count=m.source_layer(root)
         self.assertEqual(count,REPORT["overlay_sources"])
         self.assertEqual(sha256(layer).hexdigest(),REPORT["assets"]["overlay"]["sha256"])
 
@@ -59,3 +69,8 @@ class Rehearsal(unittest.TestCase):
             self.assertIs(REPORT[flag],False)
         sizes=REPORT["assets"]
         self.assertEqual(sizes["base"]["bytes"]+sizes["overlay"]["bytes"],sizes["initrd"]["bytes"])
+
+    def test_d63_overlay(self):
+        layer,count=m.source_layer(ROOT)
+        self.assertEqual(count,101)
+        self.assertEqual(sha256(layer).hexdigest(),"5c8ffe3a84c1320bbbad3d7fabe85f78e63b75bb9e419592af82dd43f48aa99c")

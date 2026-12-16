@@ -1,5 +1,13 @@
 # Sofia Agent
 
+## v0.11.8-r7 RC1 · 16.12.2026
+
+[Prüfbericht](docs/releases/v0.11.8-r7/Sofia-Agent-r7-RC1.pdf) · [Prüfanleitung](docs/validation/v0.11.8-r7/RC1.md)
+
+Der isolierte synthetische Make-Lauf und die vier Grenztests auf tron waren erfolgreich.
+Die externe RC1-Prüfung startet keine VM. Produktivbetrieb bleibt gesperrt.
+
+
 Gentoo Remote Development and Administration System
 
 ## v0.11.8-r6 · RC1

@@ -1,5 +1,18 @@
 # Sicherheit
 
+## Sicherheitsstand r7 RC1 · 16.12.2026
+
+Der Anwendungsstart darf keine VM, produktiven Worker oder zahlungspflichtigen
+Modellaufrufe aktivieren. Historische Einmalstarter sind ausschließlich
+Prüfmaterial. Die Gastprofile benötigen gesonderte Freigaben. Der geprüfte
+Netzwerk-Namespace und die beobachteten Grenzwerte gelten für das gemessene
+Testprofil. Die Messung belegt weder vollständige Host-Isolation noch die
+Sicherheit beliebiger Eingaben. Primärprotokolle bleiben privat auf tron.
+Bei Hashabweichungen, unbekannten IDs und unbestätigter Bereinigung anhalten.
+Keine Wiederholung durch Zurücksetzen der Einmalmarkierung.
+Siehe [RC1-Prüfgrenzen](docs/validation/v0.11.8-r7/RC1.md).
+
+
 - Repository zunächst privat halten; keine Geheimnisse einchecken.
 - API-Schlüssel, SSH-Schlüssel und lokale Konfiguration außerhalb der Versionsverwaltung speichern.
 - Agent ohne Root-Rechte; Build- und Testprozesse getrennt isolieren.

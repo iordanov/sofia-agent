@@ -111,6 +111,22 @@ def _empty(job):
     return dict(line.split() for line in (job/'cgroup.events').read_text().splitlines()).get('populated') == '0'
 
 
+def _natural_exit(job):
+    """Only allow accounting lag with no tasks or descendant groups."""
+    until = time.monotonic() + 0.250
+    while True:
+        if (job/'cgroup.procs').read_text().strip() or (job/'cgroup.threads').read_text().strip():
+            return False
+        if any(p.is_dir() for p in job.iterdir()):
+            return False
+        state = [s for s in (job/'cgroup.events').read_text().splitlines() if s.startswith('populated ')]
+        if state == ['populated 0']:
+            return time.monotonic() <= until
+        if state != ['populated 1'] or time.monotonic() >= until:
+            return False
+        time.sleep(0.005)
+
+
 def _kill_and_confirm(job):
     _write(job/'cgroup.kill', '1')
     until = time.monotonic() + 3
@@ -258,7 +274,7 @@ class SandboxWorker:
             os.close(fd)
             fd = None
             observation = _collect(proc, limits)
-            if observation.status == 'pass' and not _empty(job):
+            if observation.status == 'pass' and not _natural_exit(job):
                 observation = Observation('error', None, observation.output_sha256, observation.output_size)
             return observation
         finally:
